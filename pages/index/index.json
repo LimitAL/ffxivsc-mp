@@ -1,0 +1,14 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "ffxivsc-custom-header": "/components/basic/ffxivsc-custom-header/ffxivsc-custom-header",
+    "Detail": "../detail/pageContainer/DetailComponent/DetailComponent",
+    "van-icon": "@vant/weapp/icon/index",
+    "van-tab": "@vant/weapp/tab/index",
+    "van-tabs": "@vant/weapp/tabs/index",
+    "Home": "./components/Home/Home",
+    "Glamour": "/components/views/Glamour/Glamour",
+    "Scene": "/components/views/Scene/Scene",
+    "Activity": "./components/Activity/Activity"
+  }
+}

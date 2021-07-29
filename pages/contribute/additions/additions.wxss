@@ -1,0 +1,15 @@
+/* pages/contribute/additions/additions.wxss */
+.wrapper {
+  padding-bottom: 100px;
+  background-color: var(--background-color-secondary);
+}
+
+.block {
+  margin-top: 5px;
+  padding: 5px 20px;
+  background-color: var(--background-color);
+}
+
+.block-header {
+  font-size: 14px;
+}

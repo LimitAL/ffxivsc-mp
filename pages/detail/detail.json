@@ -1,0 +1,6 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "DetailComponent": "./pageContainer/DetailComponent/DetailComponent"
+  }
+}

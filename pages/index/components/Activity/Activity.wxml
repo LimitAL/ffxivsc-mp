@@ -1,0 +1,40 @@
+<!--pages/index/components/Activity/Activity.wxml-->
+<import src="../../../../templates/activity-item/activity-item.wxml" />
+<scroll-view scroll-y enable-flex class="scroll-view flex-col" style="height: calc(100vh - {{ headHeight }}px)">
+  <view class="container">
+    <!-- 轮播 -->
+    <swiper class="swiper" autoplay indicator-dots>
+      <swiper-item class="demo-swiper swiper1">
+      </swiper-item>
+      <swiper-item class="demo-swiper swiper2"></swiper-item>
+    </swiper>
+    <!-- 活动推荐 -->
+    <view class="block-wrapper flex-col">
+      <view class="block-header flex-row flex-align-center flex-between">
+        <text class="block-header-title">活动推荐</text>
+      </view>
+      <van-skeleton class="block-item" avatar avatar-shape="square" avatar-size="87px" title row="2"
+        wx:for="{{ [0,1,2] }}" wx:key="index" loading="{{ false }}">
+        <template is="activity-item" />
+      </van-skeleton>
+    </view>
+    <!-- 全部活动 -->
+    <view class="block-wrapper flex-col">
+      <view class="block-header flex-row flex-align-center flex-between">
+        <text class="block-header-title">全部活动</text>
+        <view class="block-header-action">
+          <van-tabs active="{{ active }}" bind:change="onTabChange" line-width="20px">
+            <van-tab title="幻化" name="{{ 1 }}"></van-tab>
+            <van-tab title="摄影" name="{{ 2 }}"></van-tab>
+            <van-tab title="站外" name="{{ 3 }}"></van-tab>
+          </van-tabs>
+        </view>
+      </view>
+      <van-skeleton class="block-item" avatar avatar-shape="square" avatar-size="87px" title row="2"
+        wx:for="{{ [0,1,2] }}" wx:key="index" loading="{{ false }}">
+        <template is="activity-item" />
+      </van-skeleton>
+    </view>
+    <view style="text-align:center;color:#999;margin:20px;">别看了，下面没有了！</view>
+  </view>
+</scroll-view>

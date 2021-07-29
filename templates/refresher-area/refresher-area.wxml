@@ -1,0 +1,8 @@
+<template name="refresher-area">
+  <view slot="refresher" class="refresher-area">
+    <view wx:if="{{ status === 0 }}" class="refresher-area-pulling">继续！</view>
+    <view wx:elif="{{ status === 1 }}" class="refresher-area-finished">放手！</view>
+    <view class="sprite" wx:else></view>
+    <!-- <image src="/images/sprite/~271d5c69.png" /> -->
+  </view>
+</template>

@@ -1,0 +1,6 @@
+/* pages/settings/account/account.wxss */
+
+.wrapper {
+  height: 100%;
+  background-color: var(--background-color-secondary);
+}

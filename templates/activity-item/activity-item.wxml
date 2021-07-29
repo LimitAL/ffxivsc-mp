@@ -1,0 +1,18 @@
+<template name="activity-item">
+  <navigator class="flex-row" url="/pages/activityDetail/activityDetail">
+    <van-image class="block-item-image" width="142px" height="87px" radius="6" />
+    <view class="block-item-content flex-row flex-between">
+      <view class="block-item-left flex-col">
+        <view class="block-item-info flex-col">
+          <text class="block-item-title">XXXXXXX</text>
+          <text class="block-item-tag-text">XXX / XX / XXX</text>
+        </view>
+        <text class="block-item-date-time">2021.07.23 ~ 2021.09.01</text>
+      </view>
+      <view class="block-item-right flex-col">
+        <text class="block-item-info block-item-number">999个投稿</text>
+        <text class="block-item-btn-tips">查看活动</text>
+      </view>
+    </view>
+  </navigator>
+</template>

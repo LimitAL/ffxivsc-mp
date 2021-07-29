@@ -1,0 +1,48 @@
+<!--pages/settings/mobile/mobile.wxml-->
+<wxs module="wxs">
+  module.exports = {
+    label: function (str) {
+      return str === 'mobile' ? '手机号' : '邮箱'
+    }
+  }
+</wxs>
+<view class="wrapper flex-col">
+  <!-- 展示状态 -->
+  <block wx:if="{{ step === 0 }}">
+    <view class="mobile flex-col flex-align-center">
+      <image src="/images/icon/{{ type === 'mobile' ? 'iPhoneX' : 'Compose_email' }}.svg" class="mobile-img" />
+      <text class="tips">当前绑定的{{ wxs.label(type) }}</text>
+      <text class="number">XXXXXXXXXXX</text>
+    </view>
+    <view class="btn">
+      <van-button block type="info" round bind:click="onTapChangeDevice">更改{{ wxs.label(type) }}</van-button>
+    </view>
+  </block>
+  <!-- 旧信息验证状态 || 新信息验证状态 -->
+  <block wx:elif="{{ step === 1 || step === 3 }}">
+    <ffxivsc-label-layout class="container" title="输入验证码" subTitle="验证码已发送至 806869597@qq.com">
+      <view>
+        <ffxivsc-password-input bind:submit="onTapDeviceValidate" />
+      </view>
+      <view class="flex-col">
+        <text class="error-tips {{ error ? 'error-tips-show' : ''  }}">验证码输入错误，请重新输入</text>
+        <van-button block round class="btn" type="info">重新获取验证码</van-button>
+      </view>
+    </ffxivsc-label-layout>
+  </block>
+  <!-- 新信息输入状态 -->
+  <block wx:elif="{{ step === 2 }}">
+    <ffxivsc-label-layout class="container" title="绑定新{{ wxs.label(type) }}"
+      subTitle="{{type === 'mobile' ? '目前只支持中国大陆地区手机号绑定' : '推荐使用QQ、163、新浪邮箱' }}">
+      <view class="control flex-col">
+        <ffxivsc-input label="{{ wxs.label(type) }}" placeholder="请输入{{ wxs.label(type) }}"
+          bind:input="handleEmailInput" labelWidth="{{ 40 }}" />
+        <van-button block round class="action-btn" type="info" bind:click="handleNewDeviceValidate">获取验证码</van-button>
+      </view>
+    </ffxivsc-label-layout>
+  </block>
+  <!-- 变更完成状态 -->
+  <block wx:else>
+    A
+  </block>
+</view>

@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "更换绑定信息",
+  "usingComponents": {
+    "ffxivsc-label-layout": "/components/basic/ffxivsc-label-layout/ffxivsc-label-layout",
+    "ffxivsc-input": "/components/base/ffxivsc-input/ffxivsc-input",
+    "ffxivsc-password-input": "/components/base/ffxivsc-password-input/ffxivsc-password-input",
+    "van-button": "@vant/weapp/button/index"
+  }
+}

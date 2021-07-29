@@ -1,0 +1,10 @@
+<!--components/basic/ffxivsc-label-layout/ffxivsc-label-layout.wxml-->
+<view class="ffxivsc-label-layout flex-col flex-align-center">
+  <view class="wrapper">
+    <view class="info flex-col">
+      <text class="title">{{ title }}</text>
+      <text class="sub-title">{{ subTitle }}</text>
+    </view>
+    <slot></slot>
+  </view>
+</view>

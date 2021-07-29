@@ -1,0 +1,58 @@
+/* pages/reportAdditions/reportAdditions.wxss */
+
+.wrapper {
+  height: 100%;
+  background-color: var(--background-color-secondary);
+}
+
+.header {
+  background-color: var(--background-color);
+}
+
+.block-header {
+  margin: 10px 16px;
+  padding: 0 8px;
+  font-size: 14px;
+  background-color: var(--background-color);
+}
+
+.content {
+  padding: 16px;
+  border-top: 1px solid #dfdfdf;
+  background-color: var(--background-color);
+}
+
+.report-type {
+  font-weight: bold;
+}
+
+.textarea {
+  margin: 20px 0;
+  border-radius: 4px;
+  background-color: var(--background-color-secondary);
+}
+
+.footer {
+  flex-wrap: wrap;
+}
+
+.image-wrapper {
+  padding: 20px;
+  background-color: var(--background-color-secondary);
+}
+
+.desc {
+  margin-top: 14px;
+  color: var(--text-color-secondary);
+}
+
+.fixed-btn {
+  position: fixed;
+  bottom: 5px;
+  left: 10px;
+  right: 10px;
+}
+
+.image-icon {
+  color: #ccc;
+}

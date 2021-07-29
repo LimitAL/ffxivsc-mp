@@ -1,0 +1,9 @@
+<!--pages/settings/account/account.wxml-->
+<view class="wrapper">
+  <van-cell title="手机号" isLink url="../security/security?type=mobile" />
+  <van-cell title="邮箱" isLink url="../security/security?type=email" />
+  <van-cell title="修改密码" isLink bind:click="onOpen" />
+</view>
+
+<van-action-sheet title="请选择修改密码的方式" show="{{ show }}" actions="{{ actions }}" bind:close="onClose"
+  bind:select="onSelect" cancel-text="取消" />

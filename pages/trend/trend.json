@@ -1,0 +1,11 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "ffxivsc-custom-header": "/components/basic/ffxivsc-custom-header/ffxivsc-custom-header",
+    "van-icon": "@vant/weapp/icon/index",
+    "van-tab": "@vant/weapp/tab/index",
+    "van-tabs": "@vant/weapp/tabs/index",
+    "Dynamic": "./views/Dynamic/Dynamic",
+    "Message": "./views/Message/Message"
+  }
+}

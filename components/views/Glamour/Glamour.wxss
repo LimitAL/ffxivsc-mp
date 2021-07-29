@@ -1,0 +1,3 @@
+/* pages/index/components/Glamour/Glamour.wxss */
+
+@import '/templates/glamour-item/glamour-item.wxss';

@@ -1,0 +1,18 @@
+/* pages/setting/setting.wxss */
+.wrapper {
+  height: 100%;
+  background-color: var(--background-color-secondary);
+}
+
+.vex-cell-group {
+  margin-bottom: 5px;
+}
+
+.exit-btn {
+  margin-top: 20px;
+  padding: 14px;
+  text-align: center;
+  color: #f00;
+  font-size: 14px;
+  background-color: var(--background-color);
+}

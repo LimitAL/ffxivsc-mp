@@ -1,0 +1,9 @@
+<!--components/base/ffxivsc-scroll-view/ffxivsc-scroll-view.wxml-->
+<import src="/templates/refresher-area/refresher-area.wxml" />
+<scroll-view scroll-y enable-flex class="scroll-view flex-row" style="height: calc(100vh - {{ headHeight }}px)"
+  refresher-threshold="{{ threshold }}" refresher-enabled="{{ true }}" refresher-default-style="none"
+  bindrefresherrefresh="refresherrefresh" refresher-triggered="{{ refresherTriggered }}"
+  bindrefresherpulling="refresherpulling">
+  <template is="refresher-area" data="{{ status }}" />
+  <slot></slot>
+</scroll-view>

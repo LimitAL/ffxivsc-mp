@@ -1,0 +1,95 @@
+.refresher-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 80px;
+  width: 100%;
+  background-color: var(--background-color-secondary);
+}
+
+.refresher-area-pulling {
+  align-self: flex-end;
+  color: var(--text-color-secondary);
+}
+
+.refresher-area-finished {
+  color: var(--text-color-secondary);
+}
+
+.sprite {
+  width: 180px;
+  height: 75.6px;
+  background-image: url(http://static.arinsinfinity.com/ffxiv/~271d5c69.png);
+  background-size: 720px 302.4px;
+  animation: scroll-view-refresher 1s steps(1, start) infinite;
+}
+
+@keyframes scroll-view-refresher {
+  0% {
+    background-position: 0 0;
+  }
+
+  6.25% {
+    background-position: -180px 0;
+  }
+
+  12.5% {
+    background-position: -360px 0;
+  }
+
+  18.75% {
+    background-position: -540px 0;
+  }
+
+  25% {
+    background-position: 0 -75.6px;
+  }
+
+  31.25% {
+    background-position: -180px -75.6px;
+  }
+
+  37.5% {
+    background-position: -360px -75.6px;
+  }
+
+  43.75% {
+    background-position: -540px -75.6px;
+  }
+
+  50% {
+    background-position: 0 -151.2px;
+  }
+
+  56.25% {
+    background-position: -180px -151.2px;
+  }
+
+  62.5% {
+    background-position: -360px -151.2px;
+  }
+
+  68.75% {
+    background-position: -540px -151.2px;
+  }
+
+  75% {
+    background-position: 0 -226.8px;
+  }
+
+  81.25% {
+    background-position: -180px -226.8px;
+  }
+
+  87.5% {
+    background-position: -360px -226.8px;
+  }
+
+  93.75% {
+    background-position: -540px -226.8px;
+  }
+
+  100% {
+    background-position: 0 0;
+  }
+}

@@ -1,0 +1,54 @@
+<!--pages/contribute/create/create.wxml-->
+<wxs module="wxs">
+  module.exports = {
+    styleFunc: function (mode, startIndex, index, dropTop, dropLeft) {
+      return mode && startIndex === index ? ('absolute;top: ' + dropTop + 'px;left: ' + dropLeft + 'px;') : 'relative;'
+    }
+  }
+</wxs>
+<view class="wrapper flex-col">
+  <ffxivsc-custom-header id="ffxivsc-custom-header" before-width="140px">
+    <view class="top-tabbar" slot="before">
+      <van-tabs active="{{ active }}" bind:change="onTabChange" line-width="0">
+        <van-tab title="幻化投稿" title-style="{{ active === 0 ? 'font-size: 14px' : '' }}" name="{{ 0 }}"></van-tab>
+        <van-tab title="摄影投稿" title-style="{{ active === 1 ? 'font-size: 14px' : '' }}" name="{{ 1 }}"></van-tab>
+      </van-tabs>
+    </view>
+  </ffxivsc-custom-header>
+  <view class="flex-col">
+    <van-cell use-label-slot border="{{ false }}">
+      <text slot="title">投稿标题<text class="tips-text">（必填）</text></text>
+      <van-field class="field-control" slot="label" custom-class="vex-field-control" placeholder="填写投稿的标题" />
+    </van-cell>
+    <van-cell title="投稿说明" use-label-slot border="{{ false }}">
+      <van-field class="field-control" slot="label" custom-class="vex-field-control" placeholder="填写投稿的说明"
+        type="textarea" autosize="{{ { minHeight: 60 } }}" show-word-limit maxlength="100" />
+    </van-cell>
+    <van-divider hairline customStyle="margin: 5px 0" />
+    <!-- 投稿信息：摄影投稿特有 -->
+    <block wx:if="{{ active === 1 }}">
+      <van-cell use-label-slot title="投稿信息">
+        <view class="flex-col" slot="label">
+          <van-cell title="地区" isLink value="请选择" border="{{ false }}" />
+          <van-cell title="类型" isLink value="请选择" border="{{ false }}" />
+          <van-cell title="标签" isLink value="请选择" border="{{ false }}" />
+        </view>
+      </van-cell>
+      <van-divider hairline customStyle="margin: 5px 0" />
+    </block>
+    <van-cell use-label-slot border="{{ false }}">
+      <text slot="title">投稿图片<text class="tips-text">（首张封面必传）</text></text>
+      <view slot="label" class=" column">
+        <wxp-drag generic:item="image-item" list-data="{{ images }}" columns="{{ 3 }}"
+          item-height="{{ active === 0 ? 192 : 108 }}" active-mode="{{ active }}" bind:sortend="handleSortEnd">
+        </wxp-drag>
+      </view>
+    </van-cell>
+    <view class="btn">
+      <van-button type="info" block round wx:if="{{ active === 0 }}">下一步</van-button>
+      <van-button type="info" block round wx:else>投稿</van-button>
+    </view>
+    <navigator class="protocols">投稿规则</navigator>
+  </view>
+  <view class="apple-safe-bottom"></view>
+</view>

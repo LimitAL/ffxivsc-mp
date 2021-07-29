@@ -1,0 +1,8 @@
+<!--components/base/ffxivsc-protocol/ffxivsc-protocol.wxml-->
+<view class="protocol">
+  <van-checkbox value="{{ checked }}" bind:change="onProtocolChange">
+    <text class="normal-text">同意光之收藏家</text>
+    <text class="link" catchtap="handleTapProtocol">《注册协议》</text>
+    <text class="link" catchtap="handleTapProtocol">《隐私权政策》</text>
+  </van-checkbox>
+</view>

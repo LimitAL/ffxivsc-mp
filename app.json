@@ -1,0 +1,68 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/sort/sort",
+    "pages/login/login",
+    "pages/logs/logs",
+    "pages/trend/trend",
+    "pages/user/user",
+    "pages/detail/detail",
+    "pages/activityDetail/activityDetail",
+    "pages/contribute/create/create",
+    "pages/contribute/additions/additions",
+    "pages/register/username/username",
+    "pages/register/validate/validate",
+    "pages/register/password/password",
+    "pages/settings/setting/setting",
+    "pages/settings/account/account",
+    "pages/settings/security/security",
+    "pages/settings/resetPwd/resetPwd",
+    "pages/reports/report/report",
+    "pages/reports/reportAdditions/reportAdditions"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "@navBgColor",
+    "navigationBarTitleText": "ffxivsc",
+    "navigationBarTextStyle": "@navTxtStyle"
+  },
+  "tabBar": {
+    "backgroundColor": "@navBgColor",
+    "borderStyle": "@navTxtStyle",
+    "list": [{
+      "pagePath": "pages/index/index",
+      "text": "",
+      "iconPath": "/images/tabbar/home.png",
+      "selectedIconPath": "/images/tabbar/homeSelected.png"
+    }, {
+      "pagePath": "pages/sort/sort",
+      "text": "",
+      "iconPath": "/images/tabbar/tag.png",
+      "selectedIconPath": "/images/tabbar/tagSelected.png"
+    }, {
+      "pagePath": "pages/contribute/create/create",
+      "text": "",
+      "iconPath": "/images/tabbar/contribute.png",
+      "selectedIconPath": "/images/tabbar/contributeSelected.png"
+    }, {
+      "pagePath": "pages/trend/trend",
+      "text": "",
+      "iconPath": "/images/tabbar/trend.png",
+      "selectedIconPath": "/images/tabbar/trendSelected.png"
+    }, {
+      "pagePath": "pages/user/user",
+      "text": "",
+      "iconPath": "/images/tabbar/user.png",
+      "selectedIconPath": "/images/tabbar/userSelected.png"
+    }]
+  },
+  "usingComponents": {
+    "wxCol": "@miniprogram-component-plus/col",
+    "wxRow": "@miniprogram-component-plus/row"
+  },
+  "resizable": true,
+  "darkmode": true,
+  "themeLocation": "configs/theme.json",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

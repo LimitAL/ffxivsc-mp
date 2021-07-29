@@ -1,0 +1,12 @@
+<!--pages/report/report.wxml-->
+<view>
+  <van-cell-group title="内容违规">
+    <van-cell title="使用了修改模型或外观的MOD" isLink />
+    <van-cell title="配装信息非《最终幻想14》中国服内容" isLink />
+    <van-cell title="配装信息与图片不符" isLink />
+    <van-cell title="职能或性别不同无法实际穿戴" isLink />
+  </van-cell-group>
+  <van-cell-group title="侵犯权益">
+    <van-cell title="盗用他人图片进行投稿" isLink />
+  </van-cell-group>
+</view>

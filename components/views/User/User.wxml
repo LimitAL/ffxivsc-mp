@@ -1,0 +1,12 @@
+<!--components/views/User/User.wxml-->
+<view class="contianer">
+  <van-nav-bar fixed>
+    <view slot="left" class="flex-row flex-align-center">
+      <block wx:if="{{ type === 'self' }}">
+        <!-- <van-icon custom-class="vex-nav-icon" name="plus" size="20px" /> -->
+        <van-icon custom-class="vex-nav-icon" name="setting-o" size="20px" />
+      </block>
+      <van-button size="mini" type="info" wx:else>关注</van-button>
+    </view>
+  </van-nav-bar>
+</view>

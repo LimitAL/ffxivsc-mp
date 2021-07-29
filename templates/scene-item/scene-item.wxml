@@ -1,0 +1,21 @@
+<template name="scene-item">
+  <view class="template-glamour-wrapper">
+    <view class="template-glamour-item flex-col">
+      <van-image width="100%" height="{{ height }}px" fit="cover" image-class="vex-template-glamour-item-image"
+        class="template-glamour-item-image" />
+      <view class="template-glamour-item-info flex-col">
+        <view class="template-glamour-item-info-title">标题</view>
+        <view class="template-glamour-item-info-footer flex-row flex-align-center flex-between">
+          <view class="flex-row flex-align-center">
+            <van-image class="template-glamour-item-info-avatar" width="20px" height="20px" round />
+            <text>用户名</text>
+          </view>
+          <view class="template-glamour-item-info-number flex-row flex-align-center">
+            <van-icon name="like" />
+            <text>999</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</template>

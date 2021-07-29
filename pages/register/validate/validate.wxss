@@ -1,0 +1,19 @@
+/* pages/register/validate/validate.wxss */
+
+.error-tips {
+  color: var(--error-color);
+}
+
+.btn,
+.error-tips {
+  margin: 14px 0;
+}
+
+.error-tips {
+  margin-left: 10px;
+  opacity: 0;
+}
+
+.error-tips-show {
+  opacity: 1;
+}

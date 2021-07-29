@@ -1,0 +1,115 @@
+/* pages/detail/components/DetailComponent.wxss */
+.flex-row {
+  display: flex;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-align-center {
+  align-items: center;
+}
+
+.flex-between {
+  justify-content: space-between;
+}
+
+.container {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.vex-nav-bar {
+  background-color: transparent;
+}
+
+.swiper {
+  position: relative;
+}
+
+.swiper,
+.swiper-item {
+  height: 100vh;
+  width: 100vw;
+  background: rgba(0, 0, 0, .3);
+}
+
+.image {
+  background-color: #5cc9f5;
+  height: 100%;
+  width: 80%;
+}
+
+/* 悬浮窗及内部样式 */
+.popup-container,
+.popup-right,
+.popup-items {
+  position: absolute;
+  transition: bottom .1s linear;
+  color: #fff;
+}
+
+.popup-container {
+  left: 0;
+  right: 50px;
+  bottom: 20px;
+  padding: 12px;
+  pointer-events: none;
+  /* background-color: red; */
+}
+
+.popup-left {
+  align-self: flex-end;
+  flex-grow: 1;
+}
+
+.popup-left-flag {
+  color: #FFCB01;
+}
+
+.popup-left-flag-icon {
+  margin-right: 5px;
+}
+
+.popup-left-title {
+  margin: 5px 0;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.popup-left-tags {
+  margin: 20px 0;
+}
+
+.popup-right-action {
+  margin: 10px;
+}
+
+.popup-footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 10px;
+  text-align: center;
+  color: #fff;
+}
+
+.popup-right {
+  bottom: 20px;
+  right: 0;
+  color: #fff;
+  /* background-color: green; */
+}
+
+.popup-left {
+  left: 0;
+}
+
+/* AppleSafe */
+.apple-safe-bottom {
+  height: env(safe-area-inset-bottom);
+}

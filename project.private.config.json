@@ -1,0 +1,108 @@
+{
+  "setting": {},
+  "condition": {
+    "plugin": {
+      "list": []
+    },
+    "game": {
+      "list": []
+    },
+    "gamePlugin": {
+      "list": []
+    },
+    "miniprogram": {
+      "list": [
+        {
+          "name": "pages/login/login",
+          "pathName": "pages/login/login",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "pages/register/username/username",
+          "pathName": "pages/register/username/username",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "pages/register/validate/validate",
+          "pathName": "pages/register/validate/validate",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "pages/register/password/password",
+          "pathName": "pages/register/password/password",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "pages/activityDetail/activityDetail",
+          "pathName": "pages/activityDetail/activityDetail",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "pages/trend/trend",
+          "pathName": "pages/trend/trend",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "pages/settings/setting/setting",
+          "pathName": "pages/settings/setting/setting",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "pages/reports/report/report",
+          "pathName": "pages/reports/report/report",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "pages/sort/sort",
+          "pathName": "pages/sort/sort",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "pages/reports/reportAdditions/reportAdditions",
+          "pathName": "pages/reports/reportAdditions/reportAdditions",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "pages/settings/account/account",
+          "pathName": "pages/settings/account/account",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "pages/settings/security/security",
+          "pathName": "pages/settings/security/security",
+          "query": "type=mobile",
+          "scene": null
+        },
+        {
+          "name": "pages/user/user",
+          "pathName": "pages/user/user",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "pages/contribute/create/create",
+          "pathName": "pages/contribute/create/create",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "pages/contribute/additions/additions",
+          "pathName": "pages/contribute/additions/additions",
+          "query": "",
+          "scene": null
+        }
+      ]
+    }
+  }
+}

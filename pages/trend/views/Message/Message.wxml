@@ -1,0 +1,24 @@
+<!--pages/trend/views/Message/Message.wxml-->
+<view class="wrapper">
+  <van-cell title="收藏" isLink center>
+    <view class="type-icon type-icon-collect" slot="icon">
+      <image class="type-icon-asset" src="/images/icon/heart.svg" />
+    </view>
+    <view class="cell-dot">9</view>
+  </van-cell>
+  <van-cell title="点赞" isLink center>
+    <view class="type-icon type-icon-like" slot="icon">
+      <image class="type-icon-asset" src="/images/icon/like.svg" />
+    </view>
+  </van-cell>
+  <van-cell title="粉丝" isLink center>
+    <view class="type-icon type-icon-fans" slot="icon">
+      <image class="type-icon-asset" src="/images/icon/fans.svg" />
+    </view>
+  </van-cell>
+  <van-cell title="系统消息" isLink center label="系统消息出现系统消息出现系统消息出现">
+    <view class="type-icon type-icon-comment" slot="icon">
+      <image class="type-icon-asset" src="/images/icon/comment.svg" />
+    </view>
+  </van-cell>
+</view>

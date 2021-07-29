@@ -1,0 +1,85 @@
+/* pages/index/components/Activity/Activity.wxss */
+@import '../../../../templates/activity-item/activity-item.wxss';
+
+.flex-row {
+  display: flex;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-align-center {
+  align-items: center;
+}
+
+.flex-between {
+  justify-content: space-between;
+}
+
+.container {
+  padding: 4px 10px;
+}
+
+.scroll-view {
+  width: auto;
+  overflow-x: visible;
+}
+
+.swiper {
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* 演示用滑块 开始 */
+.demo-swiper {
+  width: 100%;
+  height: 190px;
+}
+
+.swiper1 {
+  background-color: #0dc160;
+}
+
+.swiper2 {
+  background-color: #1991ff;
+}
+
+/* 演示用滑块 结束 */
+
+.block-wrapper {
+  margin: 10px 0;
+}
+
+.block-header::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 4px;
+  width: 4px;
+  background-color: var(--primary-color);
+}
+
+.block-header {
+  position: relative;
+  margin: 8px 0;
+  padding: 0 8px;
+}
+
+.block-header-title,
+.block-item-title {
+  font-size: 14px;
+}
+
+.block-item {
+  margin: 5px 0;
+  --skeleton-row-height: 14px;
+}
+
+.block-header-action{
+  position: absolute;
+  right: 0;
+}

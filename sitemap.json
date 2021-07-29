@@ -1,0 +1,13 @@
+{
+  "desc": "关于本文件的更多信息，请参考文档 https://developers.weixin.qq.com/miniprogram/dev/framework/sitemap.html",
+  "rules": [{
+    "page": "pages/contribute/contribute",
+    "action": "disallow"
+  }, {
+    "page": "pages/settings/setting/setting",
+    "action": "disallow"
+  }, {
+    "action": "allow",
+    "page": "*"
+  }]
+}

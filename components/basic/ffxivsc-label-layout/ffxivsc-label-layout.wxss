@@ -1,0 +1,39 @@
+/* components/basic/ffxivsc-label-layout/ffxivsc-label-layout.wxss */
+
+.flex-row {
+  display: flex;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-align-center {
+  align-items: center;
+}
+
+.ffxivsc-label-layout{
+  height: 100%;
+}
+
+.wrapper {
+  flex-grow: 1;
+  padding: 50px 0;
+  width: 300px;
+  text-align: left;
+}
+
+.info {
+  margin-bottom: 50px;
+}
+
+.title {
+  font-size: 25px;
+  color: var(--text-color);
+  font-weight: bold;
+}
+
+.sub-title {
+  color: var(--text-color-secondary);
+}

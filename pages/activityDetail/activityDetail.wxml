@@ -1,0 +1,48 @@
+<!--pages/activityDetail/activityDetail.wxml-->
+<import src="../../templates/glamour-item/glamour-item.wxml" />
+<view class="wrapper">
+  <van-nav-bar left-arrow bind:click-left="onClickLeft" bind:click-right="onClickRight" fixed border="{{ false }}"
+    custom-class="vex-nav-bar" />
+  <view class="header">
+    <van-image width="100%" fit="widthFix" height="100%" />
+    <view class="header-info flex-col">
+      <text class="header-main-text">Main Text</text>
+      <text>SubTitle</text>
+    </view>
+  </view>
+  <view class="block-wrapper flex-col">
+    <view class="count-down flex-col flex-align-center">
+      <text class="count-down-head">距离活动结束还有</text>
+      <van-count-down format="DD 天 HH 时 mm 分 ss 秒" time="{{ time }}" />
+    </view>
+    <view class="block-header flex-row flex-align-center flex-between">
+      <text class="block-header-title">活动规则</text>
+    </view>
+    <view class="activity-rules flex-col">
+      <view class="ul">
+        <view class="li">AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA</view>
+        <view class="li">BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB</view>
+        <view class="li">CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC</view>
+        <view class="li">DDDDDDDDDDDDDDDD</view>
+      </view>
+    </view>
+  </view>
+  <view class="block-wrapper flex-col">
+    <view class="block-header flex-row flex-align-center flex-between">
+      <text class="block-header-title">活动投稿</text>
+      <view class="flex-row">
+        <text class="block-header-tag">热门</text>/
+        <text class="block-header-tag">最新</text>
+      </view>
+    </view>
+    <wxRow>
+      <wxCol class="scroll-item" wx:for="{{ [0,1,2,3,4,5,6,7,8] }}" wx:key="item" xs="12" sm="8" md="6" lg="4" xl="4">
+        <template is="glamour-item" data="{{ resizableRPX }}" />
+      </wxCol>
+    </wxRow>
+  </view>
+  <view class="fixed-btn">
+    <van-button type="info" round block>参与活动</van-button>
+  </view>
+  <view class="apple-safe-bottom"></view>
+</view>

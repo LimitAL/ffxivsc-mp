@@ -1,0 +1,5 @@
+module.exports = {
+  show: function (v, arr) {
+    return arr.indexOf(v) > -1;
+  },
+}

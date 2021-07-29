@@ -1,0 +1,37 @@
+/* pages/login/login.wxss */
+
+.logo {
+  margin: 14px 0;
+  width: 74px;
+  height: 83px;
+}
+
+.application-name {
+  color: var(--text-color);
+  font-size: 25px;
+  font-family: SourceHanSansSC-bold;
+}
+
+.body {
+  flex-grow: 1;
+  margin-top: 55px;
+  width: 300px;
+}
+
+.body-control {
+  margin-top: 27px;
+  width: 100%;
+}
+
+.reset-pwd {
+  margin-top: 12px 0;
+  padding: 14px 0;
+  width: 100%;
+  justify-content: flex-end;
+  color: #999999;
+}
+
+.login-btn {
+  margin-top: 17px;
+  width: 100%;
+}

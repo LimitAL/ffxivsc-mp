@@ -1,0 +1,80 @@
+<!--pages/index/components/Home/Home.wxml-->
+<scroll-view scroll-y enable-flex class="scroll-view flex-col" style="height: calc(100vh - {{ headHeight }}px)">
+  <view class="container">
+    <!-- 轮播 -->
+    <swiper class="swiper" autoplay indicator-dots>
+      <swiper-item class="demo-swiper swiper1">
+      </swiper-item>
+      <swiper-item class="demo-swiper swiper2"></swiper-item>
+    </swiper>
+    <!-- 热门搭配单品 -->
+    <view class="hot-item box-shadow">
+      <view class="hot-item-header flex-row flex-between flex-align-center">
+        <text class="hot-item-header-title">热门搭配单品</text>
+        <view class="header-more">
+          <text>查看全部</text>
+          <van-icon name="arrow" />
+        </view>
+      </view>
+      <view class="ul flex-col">
+        <van-skeleton loading="{{ hotItemSkeleton }}" avatar avatar-size="20px">
+          <view class="li flex-row flex-align-center flex-between" wx:for="{{ [1,2,3,4] }}" wx:key="item">
+            <view class="hot-item-info flex-row flex-align-center">
+              <view class="hot-item-icon"></view>
+              <view class="hot-item-name">休闲外套</view>
+            </view>
+            <view class="hot-item-value">热度99</view>
+          </view>
+        </van-skeleton>
+      </view>
+    </view>
+    <!-- 每周摄影趋势 -->
+    <view class="standard-block flex-col">
+      <view class="standard-header flex-row flex-between flex-align-center">
+        <text class="standard-header-title">每周摄影趋势</text>
+        <view class="header-more">
+          <text>查看全部</text>
+          <van-icon name="arrow" />
+        </view>
+      </view>
+      <view class="scroll-view flex-row flex-align-center">
+        <view class="scroll-item flex-col" wx:for="{{ [1,2,3,4,5,6,7,8] }}" wx:key="item">
+          <van-image fit="cover" class="trend-item-img" height="70px" width="90px" />
+          <view class="trend-item-content flex-col">
+            <text class="trend-item-text van-multi-ellipsis--l2">#文本测试文本测试文本测试文本测试文本测试文本测试</text>
+          </view>
+          <view class="trend-item-footer flex-row flex-align-center">
+            <image class="trend-item-hot-icon" src="/images/icon/antFill-fire.svg" alt="热度1" />
+            <text>热度</text>
+            <text>999</text>
+          </view>
+          <view class="trend-item-sort">{{ index + 1 }}</view>
+        </view>
+      </view>
+    </view>
+    <!-- 推荐收藏家 -->
+    <view class="standard-block flex-col">
+      <view class="standard-header flex-row flex-between flex-align-center">
+        <text class="standard-header-title">推荐收藏家</text>
+        <view class="header-more">
+          <text>刷新</text>
+          <van-icon name="replay" />
+        </view>
+      </view>
+      <van-skeleton avatar avatar-size="68px" title row="1" loading="{{ false }}">
+        <view class="recommend-item flex-row flex-between" wx:for="{{ [1,2,3] }}" wx:key="item">
+          <view class="recommend-item-user flex-row">
+            <van-image width="68px" height="68px" round />
+            <view class="recommend-item-user-info flex-col">
+              <text class="recommend-item-user-name">用户名</text>
+              <text class="recommend-item-user-number">作品999 / 粉丝999</text>
+              <text class="recommend-item-user-desc">这里是简介这里是简介这里是简介这里是简介这里是简介这里是简介这里是简介这里是简介这里是简介这里是简介</text>
+            </view>
+          </view>
+          <van-button class="recommend-item-btn" round plain size="mini" type="info" icon="plus">关注</van-button>
+        </view>
+      </van-skeleton>
+    </view>
+    <view style="text-align:center;color:#999;margin:20px;">别看了，下面没有了！</view>
+  </view>
+</scroll-view>

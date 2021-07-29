@@ -1,0 +1,10 @@
+<!--pages/register/validate/validate.wxml-->
+<ffxivsc-label-layout class="container" title="输入验证码" subTitle="邮件验证码已发送至 806869597@qq.com">
+  <view>
+    <ffxivsc-password-input />
+  </view>
+  <view class="flex-col">
+    <text class="error-tips {{ error ? 'error-tips-show' : ''  }}">验证码输入错误，请重新输入</text>
+    <van-button block round class="btn" type="info">重新获取验证码</van-button>
+  </view>
+</ffxivsc-label-layout>

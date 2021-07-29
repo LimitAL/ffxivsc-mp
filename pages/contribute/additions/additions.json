@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "填写搭配信息",
+  "usingComponents": {
+    "van-cell": "@vant/weapp/cell/index",
+    "van-goods-action": "@vant/weapp/goods-action/index",
+    "van-goods-action-button": "@vant/weapp/goods-action-button/index"
+  }
+}

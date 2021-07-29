@@ -1,0 +1,22 @@
+/* pages/contribute/create/create.wxss */
+
+.top-tabbar {
+  width: 300px;
+}
+
+.tips-text {
+  color: #f00;
+}
+
+.field-control {
+  --cell-background-color: var(--background-color-secondary);
+}
+
+.btn {
+  margin: 20px 20px 0 20px;
+}
+
+.protocols {
+  padding: 20px;
+  text-align: center;
+}

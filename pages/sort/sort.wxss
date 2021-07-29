@@ -1,0 +1,17 @@
+/* pages/sort/sort.wxss */
+
+.top-tabbar {
+  width: 100px;
+}
+
+.van-dropdown-menu {
+  box-shadow: 0 5px 12px rgba(100, 101, 102, .12);
+}
+
+.vex-tree-select-main-item {
+  padding: 0;
+}
+
+.van-dropdown-menu {
+  box-shadow: 0 5px 12px rgba(100, 101, 102, .12) !important;
+}

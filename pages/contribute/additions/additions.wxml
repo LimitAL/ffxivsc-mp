@@ -1,0 +1,29 @@
+<!--pages/contribute/additions/additions.wxml-->
+<view class="wrapper flex-col">
+  <view class="block">
+    <view class="block-header">角色信息</view>
+    <van-cell title="职业" is-link />
+    <van-cell title="种族" is-link />
+    <van-cell title="性别" is-link border="{{ false }}" />
+  </view>
+  <view class="block">
+    <view class="block-header">搭配信息</view>
+    <van-cell title="头部" is-link />
+    <van-cell title="身体" is-link />
+    <van-cell title="手臂" is-link />
+    <van-cell title="腿部" is-link />
+    <van-cell title="脚部" is-link border="{{ false }}" />
+  </view>
+  <view class="block">
+    <van-cell title="耳坠" is-link />
+    <van-cell title="项环" is-link />
+    <van-cell title="手镯" is-link />
+    <van-cell title="戒指" is-link />
+    <van-cell title="戒指" is-link border="{{ false }}" />
+  </view>
+  <van-goods-action>
+    <van-goods-action-button text="存草稿" type="primary" bind:click="onClickButton" plain />
+    <van-goods-action-button text="投稿" type="info" bind:click="onClickButton" />
+  </van-goods-action>
+  <view class="apple-safe-bottom"></view>
+</view>

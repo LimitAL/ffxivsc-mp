@@ -1,0 +1,13 @@
+<!--pages/index/components/Scene/Scene.wxml-->
+<import src="/templates/scene-item/scene-item.wxml" />
+<view class="contianer">
+  <ffxivsc-scroll-view headHeight="{{ headHeight }}">
+    <wxRow>
+      <wxCol class="scroll-item" wx:for="{{ list }}" wx:key="index" xs="12" sm="8" md="6" lg="4" xl="4">
+        <wxCol span="24" wx:for="{{ item }}" wx:key="index">
+          <template is="scene-item" data="{{ resizableRPX, ...{ height: item } }}" />
+        </wxCol>
+      </wxCol>
+    </wxRow>
+  </ffxivsc-scroll-view>
+</view>

@@ -1,0 +1,15 @@
+/* components/base/ffxivsc-protocol/ffxivsc-protocol.wxss */
+.protocol {
+  margin-bottom: env(safe-area-inset-bottom);
+  padding: 10px 0;
+}
+
+.link {
+  color: var(--link-color);
+}
+
+@media (prefers-color-scheme: dark) {
+  .normal-text {
+    color: #eee;
+  }
+}

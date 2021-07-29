@@ -1,0 +1,8 @@
+<!--pages/trend/views/Dynamic/Dynamic.wxml-->
+<import src="/templates/dynamic-item/dynamic-item.wxml" />
+<view class="contianer">
+  <ffxivsc-scroll-view headHeight="{{ headHeight }}">
+    <template is="dynamic-item" />
+    <template is="dynamic-item" />
+  </ffxivsc-scroll-view>
+</view>

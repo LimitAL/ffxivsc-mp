@@ -1,0 +1,58 @@
+/* pages/contribute/create/image-item/image-item.wxss */
+
+.glamour-image-item,
+.glamour-item-img,
+.shoot-image-item,
+.shoot-item-img {
+  position: relative;
+  width: 108px;
+}
+
+.glamour-image-item,
+.glamour-item-img {
+  height: 192px;
+}
+
+.shoot-image-item,
+.shoot-item-img {
+  height: 108px;
+}
+
+.glamour-image-item,
+.shoot-image-item {
+  margin: 5px;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: #f2f2f2;
+}
+
+.image-tips {
+  text-align: center;
+}
+
+.empty-image {
+  display: flex;
+  align-content: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.has-url {
+  padding: 5px;
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.badge {
+  position: absolute;
+  top: 6px;
+  left: -38px;
+  background-color: #f00;
+  color: #fff;
+  width: 100px;
+  text-align: center;
+  transform: rotateZ(-45deg);
+  box-shadow: 2px 2px 2px rgba(250, 250, 250, .5);
+}

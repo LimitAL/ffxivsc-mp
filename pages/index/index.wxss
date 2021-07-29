@@ -1,0 +1,9 @@
+.slogan,
+.slogan-img {
+  width: 70px;
+  height: 40px;
+}
+
+.vex-tab-wrapper {
+  display: none;
+}

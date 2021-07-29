@@ -1,0 +1,10 @@
+<!--pages/register/email/email.wxml-->
+<ffxivsc-label-layout class="container" title="注册光之收藏家" subTitle="推荐使用QQ、163、新浪邮箱">
+  <view class="control flex-col">
+    <view class="action">
+      <ffxivsc-input label="邮箱" placeholder="请输入邮箱" value="{{ email }}" bind:input="handleEmailInput" />
+      <van-button block round class="login-btn" type="info" bind:click="handleClickBtn">获取验证码</van-button>
+    </view>
+    <ffxivsc-protocol checked="{{ checked }}" bind:change="onProtocolChange" />
+  </view>
+</ffxivsc-label-layout>

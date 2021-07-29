@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "ffxivsc-scroll-view": "/components/base/ffxivsc-scroll-view/ffxivsc-scroll-view"
+  }
+}

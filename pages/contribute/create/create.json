@@ -1,0 +1,14 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "ffxivsc-custom-header": "/components/basic/ffxivsc-custom-header/ffxivsc-custom-header",
+    "wxp-drag": "/components/base/drag",
+    "image-item": "./image-item/image-item",
+    "van-tab": "@vant/weapp/tab/index",
+    "van-tabs": "@vant/weapp/tabs/index",
+    "van-cell": "@vant/weapp/cell/index",
+    "van-field": "@vant/weapp/field/index",
+    "van-divider": "@vant/weapp/divider/index",
+    "van-button": "@vant/weapp/button/index"
+  }
+}

@@ -1,0 +1,35 @@
+.block-item-image {
+  margin-right: 12px;
+  width: 142px;
+  height: 87px;
+}
+
+.block-item-content {
+  width: 100%;
+}
+
+.block-item-info {
+  flex-grow: 1;
+}
+
+.block-item-right {
+  flex-shrink: 0;
+  padding-top: 2px;
+  text-align: right;
+}
+
+.block-item-tag-text {
+  font-size: 12px;
+  color: var(--disabled-color);
+}
+
+.block-item-date-time,
+.block-item-btn-tips {
+  font-size: 10px;
+  color: var(--text-color-secondary);
+}
+
+.block-item-number {
+  color: var(--disabled-color);
+  font-size: 10px;
+}

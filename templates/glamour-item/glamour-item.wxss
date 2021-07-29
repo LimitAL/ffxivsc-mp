@@ -1,0 +1,44 @@
+.template-glamour-wrapper {
+  height: 0;
+  padding: 5px 5px 173.49% 5px;
+}
+
+.template-glamour-item {
+  position: relative;
+  border-radius: 8px;
+  padding: 0 0 182% 0;
+  height: 0;
+  box-shadow: var(--box-shadow1);
+  overflow: hidden;
+  /* background-color: #f00; */
+}
+
+.template-glamour-item-image {
+  min-height: 300px;
+}
+
+.template-glamour-item-info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 10px;
+  background-color: var(--background-color);
+}
+
+.template-glamour-item-info-avatar {
+  margin-right: 10px;
+}
+
+.template-glamour-item-info-title {
+  margin-bottom: 15px;
+  font-size: 12px;
+}
+
+.template-glamour-item-info-footer{
+  font-size: 10px;
+}
+
+.template-glamour-item-info-number {
+  color: #999;
+}

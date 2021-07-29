@@ -1,0 +1,3 @@
+/* pages/index/components/Scene/Scene.wxss */
+
+@import '/templates/scene-item/scene-item.wxss';

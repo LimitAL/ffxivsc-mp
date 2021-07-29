@@ -1,0 +1,26 @@
+<!--pages/reportAdditions/reportAdditions.wxml-->
+<view class="wrapper flex-col">
+  <view class="header">
+    <view class="block-header">
+      <text>补充举报信息</text>
+    </view>
+  </view>
+  <view class="content flex-col">
+    <text class="report-type">举报理由：XXXXXXXX</text>
+    <view class="textarea">
+      <van-field type="textarea" placeholder="请描述举报的具体内容，文字和图片至少需有一项" bind:change="onChange" maxlength="100" autosize
+        show-word-limit input-class="vex-field-textarea" custom-style="background-color: transparent;"
+        border="{{ false }}" />
+    </view>
+    <view class="footer flex-row">
+      <view class="image-wrapper">
+        <van-icon class="image-icon" size="50px" name="plus" />
+      </view>
+    </view>
+    <text class="desc">最多可以上传4张图片</text>
+  </view>
+  <view class="fixed-btn">
+    <van-button block round type="info">提交</van-button>
+    <view class="apple-safe-bottom"></view>
+  </view>
+</view>

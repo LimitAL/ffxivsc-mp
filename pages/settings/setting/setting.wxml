@@ -1,0 +1,16 @@
+<!--pages/setting/setting.wxml-->
+<view class="wrapper">
+  <van-cell-group custom-class="vex-cell-group">
+    <van-cell title="账号设置" isLink url="/pages/settings/account/account" />
+  </van-cell-group>
+  <van-cell-group custom-class="vex-cell-group">
+    <van-cell title="隐私" isLink />
+    <van-cell title="用户注册协议" isLink />
+  </van-cell-group>
+  <van-cell-group custom-class="vex-cell-group">
+    <van-cell title="意见反馈" isLink />
+    <van-cell title="版本" isLink />
+    <van-cell title="关于我们" isLink />
+  </van-cell-group>
+  <view class="exit-btn">退出登录</view>
+</view>

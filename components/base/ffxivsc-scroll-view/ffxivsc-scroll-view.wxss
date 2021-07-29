@@ -1,0 +1,8 @@
+/* components/base/ffxivsc-scroll-view/ffxivsc-scroll-view.wxss */
+@import '/templates/refresher-area/refresher-area.wxss';
+
+.scroll-view {
+  height: 100%;
+  flex-wrap: wrap;
+  background-color: var(--background-color-secondary);
+}

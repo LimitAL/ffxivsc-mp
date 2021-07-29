@@ -1,0 +1,9 @@
+/* pages/trend/trend.wxss */
+.wrapper {
+  height: 100%;
+  background-color: var(--background-color-secondary);
+}
+
+.top-tabbar {
+  width: 100px;
+}
