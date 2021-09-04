@@ -7,8 +7,8 @@
 }
 
 .header {
+  min-height: 200px;
   position: relative;
-  height: 233px;
 }
 
 .vex-nav-bar {
@@ -68,7 +68,7 @@
 }
 
 .ul {
-  list-style-type: disc;
+  list-style-type: none;
   list-style-position: inside;
   word-wrap: break-word;
   color: var(--text-color-secondary);

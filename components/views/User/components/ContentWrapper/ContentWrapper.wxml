@@ -1,0 +1,25 @@
+<!--components/views/User/components/ContentWrapper/ContentWrapper.wxml-->
+<view class="flex-col">
+  <view class="block flex-row flex-align-center">
+    <view class="block-header">{{ title }}</view>
+    <navigator url="{{ navigator }}">查看更多
+      <van-icon name="arrow" />
+    </navigator>
+  </view>
+  <view class="block-content flex-row">
+    <navigator class="content-item" wx:for="{{ list }}" wx:key="mkey"
+      url="/pages/detail/detail?id={{ item[idStr] }}&type={{ type }}">
+      <van-image custom-class="vex-image" image-class="vex-image-class"
+        src="{{ item.coverUrl || item.images.imageUrl }}" fit="{{ fit }}" width="250rpx" height="{{ height }}" />
+      <view class="content-info flex-row">
+        <view>
+          <van-icon name="like-o" />
+          <text>{{ item.greatNum }}</text>
+        </view>
+        <view wx:if="{{ item.isVisible !== 1 }}">
+          <van-icon name="clock-o" />
+        </view>
+      </view>
+    </navigator>
+  </view>
+</view>

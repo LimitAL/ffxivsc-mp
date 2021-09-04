@@ -1,0 +1,158 @@
+// pages/contribute/components/glamour-submit/glamour-submit.js
+import { CHAKA_STYLE } from '../../../../configs/options';
+import { api } from '../../../../utils/http';
+const APP = getApp();
+
+Component({
+  properties: {
+    draftId: { // 草稿ID，此项有值时代表页面为草稿编辑模式
+      type: Number,
+      value: 0
+    },
+    editId: { // 编辑ID，此项有值时代表页面为投稿编辑模式
+      type: Number,
+      value: 0
+    },
+    eventTitle: { // 活动标题
+      type: String,
+      value: ''
+    },
+    eventId: { // 活动ID
+      type: Number,
+      value: 0
+    },
+    tagLabel: { // 摄影标签
+      type: String,
+      value: ''
+    },
+    tagId: { // 摄影标签ID
+      type: Number,
+      value: 0
+    },
+    styleLabel: { // 摄影分类
+      type: String,
+      value: ''
+    },
+    styleId: { // 摄影分类ID
+      type: Number,
+      value: 0
+    },
+    active: {
+      type: Number,
+      value: 0
+    },
+    images: {
+      type: Array,
+      value: []
+    },
+    title: {
+      type: String,
+      value: ''
+    },
+    description: {
+      type: String,
+      value: ''
+    }
+  },
+  data: {
+    show: false, // 摄影分类选择面板
+    actions: CHAKA_STYLE
+  },
+  methods: {
+    // 点击下一步（幻化）
+    handleClickNext() {
+      wx.navigateTo({
+        url: '/pages/contribute/additions/additions?draftId=' + this.properties.draftId,
+      });
+    },
+    // 点击图片
+    handleClickImage(e) {
+      const DATA = e.detail.data;
+      wx.chooseImage({
+        count: 1,
+        sizeType: ['original'],
+        sourceType: ['album'],
+        success: e => {
+          if (e.errMsg.indexOf('ok') > -1 && e.tempFilePaths.length > 0) {
+            wx.navigateTo({
+              url: '/pages/contribute/cropper/cropper?url=' + e.tempFilePaths[0] + '&id=' + DATA.dragId + '&type=' + this.data.active,
+            });
+          }
+        }
+      });
+    },
+    // 图片排序改变
+    handleSortEnd(e) {
+      const ITEMS = e.detail.listData.map((item, index) => {
+        if (index === 0) {
+          item.cover = true;
+        } else {
+          item.cover = false;
+        }
+        return item;
+      });
+      this.triggerEvent('imageChange', ITEMS);
+    },
+    // 输入字段
+    handleInputField(e) {
+      this.triggerEvent('fieldChange', {
+        key: e.currentTarget.dataset.key,
+        value: e.detail
+      });
+    },
+    // 关闭摄影分类选择面板
+    onClose() {
+      this.setData({
+        show: false
+      });
+    },
+    // 摄影分类选定
+    onSelect(e) {
+      this.triggerEvent('chakaStyleSelect', e.detail);
+      this.onClose();
+    },
+    // 点击修改摄影分类（打开摄影分类选择面板）
+    handleTapStyle() {
+      this.setData({
+        show: true
+      });
+    },
+    // 提交摄影投稿
+    handleTapChakaSubmit() {
+      wx.showLoading({
+        title: '正在提交',
+        mask: true
+      });
+      api({
+        url: 'works/createChaka',
+        method: 'POST',
+        data: {
+          uid: APP.globalData.userInfo.uid,
+          token: APP.globalData.userInfo.token,
+          title: this.properties.title,
+          description: this.properties.description,
+          eventId: this.properties.eventId,
+          styleId: this.properties.styleId,
+          tagId: this.properties.tagId,
+          imageIds: this.properties.images.filter(item => item.url).map(item => item.id).join(',')
+        }
+      }).then(res => {
+        // console.log(res.data);
+        // wx.hideLoading();
+        wx.showToast({
+          title: res.message,
+          icon: 'success'
+        });
+      }).catch(() => {
+        wx.hideLoading();
+      });
+    },
+    // 点击修改标签
+    handleTapTag() {
+      wx.navigateTo({
+        url: '/pages/selectTag/selectTag'
+      });
+    }
+  }
+
+})

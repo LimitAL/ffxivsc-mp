@@ -1,0 +1,12 @@
+{
+  "component": true,
+  "usingComponents": {
+    "wxp-drag": "/components/base/drag",
+    "image-item": "../image-item/image-item",
+    "van-cell": "@vant/weapp/cell/index",
+    "van-field": "@vant/weapp/field/index",
+    "van-divider": "@vant/weapp/divider/index",
+    "van-button": "@vant/weapp/button/index",
+    "van-action-sheet": "@vant/weapp/action-sheet/index"
+  }
+}

@@ -1,0 +1,41 @@
+/* pages/contribute/eventSelect/eventSelect.wxss */
+
+.skeleton {
+  margin: 10px 0;
+}
+
+.item {
+  margin: 5px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.item-image {
+  display: block;
+  width: 100%;
+  vertical-align: middle;
+}
+
+.vex-image-class {
+  display: block;
+}
+
+.popup {
+  width: 300px;
+  border-radius: 4px;
+}
+
+.active-content{
+  padding: 10px;
+}
+
+.active-title{
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.btn{
+  margin-top: 10px;
+}

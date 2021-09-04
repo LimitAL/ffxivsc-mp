@@ -1,7 +1,7 @@
 <!--pages/settings/account/account.wxml-->
 <view class="wrapper">
-  <van-cell title="手机号" isLink url="../security/security?type=mobile" />
-  <van-cell title="邮箱" isLink url="../security/security?type=email" />
+  <van-cell title="手机号" value="{{ mobile }}" isLink url="../security/security?type=mobile" />
+  <van-cell title="邮箱" value="{{ email }}" isLink url="../security/security?type=email" />
   <van-cell title="修改密码" isLink bind:click="onOpen" />
 </view>
 

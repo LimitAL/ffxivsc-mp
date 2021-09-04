@@ -1,0 +1,49 @@
+const BASE_URL = 'https://test.app.ffxivsc.cn/';
+
+export function api({ url, method, data }) {
+  return new Promise((reslove, reject) => {
+    wx.request({
+      url: BASE_URL + url,
+      method: method || 'GET',
+      data: data || {},
+      header: {
+        'Content-Type': method === 'POST' ? 'application/x-www-form-urlencoded' : 'application/json'
+      },
+      success: res => {
+        if (res.errMsg.indexOf('ok') > -1 && res.statusCode === 200 && res.data.status === 1) {
+          reslove(res.data);
+        } else {
+          wx.showModal({
+            content: res.data.message || res.data.error,
+            showCancel: false
+          });
+          reject(res);
+        }
+      },
+      fail: e => {
+        reject(e);
+      }
+    });
+  });
+}
+
+export function upload({ uid, file, type, zone, token }) {
+  return new Promise((reslove, reject) => {
+    wx.uploadFile({
+      url: BASE_URL + 'update/updateImage',
+      filePath: file,
+      name: 'file',
+      formData: { uid, type, zone, token },
+      success: res => {
+        const DATA = typeof res.data === 'string' ? JSON.parse(res.data) : res.data;
+        console.log(res);
+        if (DATA.status > -1) {
+          reslove(DATA);
+        } else {
+          reject(DATA);
+        }
+      },
+      fail: reject
+    });
+  });
+}

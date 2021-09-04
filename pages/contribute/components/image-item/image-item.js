@@ -25,6 +25,9 @@ Component({
 
   },
   methods: {
-
+    handleTapImage(e) { // 点击上传/编辑资源
+      const dragId = e.currentTarget.dataset.dragid;
+      this.triggerEvent('click', dragId);
+    }
   }
 })

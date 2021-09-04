@@ -1,0 +1,21 @@
+<!--pages/contribute/eventSelect/eventSelect.wxml-->
+<view class="wrapper flex-col">
+  <van-skeleton row="3" custom-class="skeleton" wx:if="{{ skeleton }}" />
+  <view class="item" wx:for="{{ list }}" wx:key="eventId" bindtap="handleTapEvent" data-index="{{ index }}">
+    <van-image class="item-image" custom-class="item-image" image-class="vex-image-class" src="{{ item.coverImageUrl }}"
+      fit="widthFix" width="100%" />
+  </view>
+</view>
+
+<van-popup show="{{ current > -1 }}">
+  <view class="popup flex-col" wx:if="{{ current > -1 }}">
+    <image class="item-image" src="{{ list[current].coverImageUrl }}" mode="widthFix" />
+    <view class="active-content flex-col">
+      <text class="active-title">活动规则</text>
+      <view class="flex-col">
+        <text wx:for="{{ desc }}" wx:key="index">{{ item }}</text>
+      </view>
+      <van-button class="btn" type="info" block round bind:click="handleTapConfirm">参与活动</van-button>
+    </view>
+  </view>
+</van-popup>

@@ -1,66 +1,293 @@
 // pages/contribute/additions/additions.js
+import { JOB, RACE, SEX } from '../../../configs/options';
+import { api } from '../../../utils/http';
+const APP = getApp();
+
 Page({
-
-  /**
-   * 页面的初始数据
-   */
   data: {
-
+    /* Picker */
+    jobShow: false,
+    jobOptions: [{
+      values: JOB,
+      className: 'column1'
+    }, {
+      values: JOB[0].children,
+      className: 'column2'
+    }],
+    raceShow: false,
+    raceOptions: RACE,
+    sexShow: false,
+    sexOptions: SEX,
+    /* 参数 */
+    draftId: 0, // 草稿ID
+    items: {},
+    jobId: 0, // 职业ID
+    jobLabel: '', // 职业名称
+    jobClassJob: '所有职业',
+    raceId: 0, // 种族ID
+    raceLabel: '', // 种族名称
+    sexId: 0, // 性别ID
+    sexLabel: '', // 性别名称
+    /* 搜索参数 */
+    list: [],
+    finished: false,
+    empty: false,
+    loading: false,
+    /* 部位操作 */
+    currentOpretion: 0,
+    /* 按钮状态 */
+    draftLoading: false,
+    submitLoading: false,
+    btnDisabled: false
   },
-
-  /**
-   * 生命周期函数--监听页面加载
-   */
   onLoad: function (options) {
-
+    if (options.draftId !== '0') { // 草稿模式时，获取草稿信息
+      const PAGES = getCurrentPages();
+      const PrevPage = PAGES[PAGES.length - 2];
+      let items = {};
+      PrevPage.originData.item.forEach(item => {
+        items[item.category] = item;
+      });
+      this.setData({
+        draftId: parseInt(options.draftId),
+        jobId: PrevPage.originData.jobId,
+        jobLabel: PrevPage.originData.jobName,
+        raceId: PrevPage.originData.raceId,
+        raceLabel: PrevPage.originData.raceName,
+        sexId: PrevPage.originData.sexId,
+        sexLabel: PrevPage.originData.sexName,
+        items
+      });
+    }
   },
 
-  /**
-   * 生命周期函数--监听页面初次渲染完成
-   */
-  onReady: function () {
-
+  // 存草稿
+  onClickDraftButton() {
+    this.setData({
+      draftLoading: true,
+      btnDisabled: true
+    });
+    let params = this.getBaseParams();
+    let url = '';
+    if (this.options.draftId !== '0') {
+      // 编辑草稿
+      url = 'works/editDraft';
+      params.draftId = this.options.draftId;
+    } else {
+      // 创建草稿
+      url = 'works/createDraft';
+    }
+    api({
+      url,
+      method: 'POST',
+      data: params
+    }).then(() => {
+      wx.navigateBack({
+        delta: 2
+      });
+    }).catch(() => {
+      this.setData({
+        draftLoading: false,
+        btnDisabled: false
+      });
+    });
   },
 
-  /**
-   * 生命周期函数--监听页面显示
-   */
-  onShow: function () {
-
+  // 提交投稿
+  onClickButton() {
+    this.setData({
+      submitLoading: true,
+      btnDisabled: true
+    });
+    let params = this.getBaseParams();
+    let url = '';
+    if (this.options.draftId !== '0') {
+      // 提交草稿
+      url = 'works/releaseDraft';
+      params.draftId = this.options.draftId;
+    } else {
+      // 创建投稿
+      url = 'works/createGlamour';
+    }
+    api({
+      url,
+      method: 'POST',
+      data: params
+    }).then(() => {
+      wx.navigateBack({
+        delta: 2
+      });
+    }).catch(() => {
+      this.setData({
+        submitLoading: false,
+        btnDisabled: false
+      });
+    });
   },
 
-  /**
-   * 生命周期函数--监听页面隐藏
-   */
-  onHide: function () {
-
+  // 构建、获取标准提交参数
+  getBaseParams() {
+    const Pages = getCurrentPages();
+    const PrevPage = Pages[Pages.length - 2];
+    let items = [];
+    for (let i of Object.keys(this.data.items)) {
+      items.push({
+        category: parseInt(i),
+        name: this.data.items[i].name,
+        color: this.data.items[i].color
+      });
+    }
+    return {
+      uid: APP.globalData.userInfo.uid,
+      token: APP.globalData.userInfo.token,
+      title: PrevPage.data.title,
+      description: PrevPage.data.description,
+      eventId: PrevPage.data.eventId,
+      jobId: this.data.jobId,
+      raceId: this.data.raceId,
+      sexId: this.data.sexId,
+      glamourUrls: PrevPage.data.images.filter(item => item.url).map(item => item.url).join(','),
+      items: JSON.stringify(items)
+    };
   },
 
-  /**
-   * 生命周期函数--监听页面卸载
-   */
-  onUnload: function () {
-
+  // 搜索道具
+  handleSearchItem(e) {
+    this.setData({
+      loading: true
+    });
+    api({
+      url: 'search/searchItemList',
+      data: {
+        uid: APP.globalData.userInfo.uid,
+        keyword: e.detail,
+        category: this.data.currentOpretion,
+        classJob: this.data.jobClassJob,
+        page: 1,
+        pageSize: 20
+      }
+    }).then(res => {
+      this.setData({
+        list: res.data.list,
+        finished: res.data.isLastPage,
+        loading: false,
+        empty: res.data.size === 0 && res.data.pageNum === 1
+      });
+      if (this.data.empty) {
+        wx.showToast({
+          title: '没有搜索到符合条件的道具',
+          icon: 'none'
+        });
+      }
+    });
   },
 
-  /**
-   * 页面相关事件处理函数--监听用户下拉动作
-   */
-  onPullDownRefresh: function () {
-
+  // 点击确认切换道具
+  handleTapItem(e) {
+    let items = this.data.items;
+    items[this.data.currentOpretion] = {
+      name: e.currentTarget.dataset.name,
+      color: ''
+    }
+    this.setData({ items, currentOpretion: '' });
   },
 
-  /**
-   * 页面上拉触底事件的处理函数
-   */
-  onReachBottom: function () {
-
+  // 点击打开装备、染剂搜索弹层
+  handleTapChangeItem(e) {
+    // console.log(e.currentTarget.dataset);
+    this.setData({
+      currentOpretion: e.currentTarget.dataset.category
+    });
   },
 
-  /**
-   * 用户点击右上角分享
-   */
-  onShareAppMessage: function () {
+  // 装备、染剂搜索弹层事件冒泡拦截
+  handleItemPickerLayoutCatch(e) {
+    console.log('catch');
+  },
 
+  // 关闭装备、染剂搜索弹层
+  handleItemPickerLayout() {
+    this.setData({
+      currentOpretion: ''
+    });
+  },
+
+  // 打开职业选择器
+  handleTapJobCell() {
+    this.setData({
+      jobShow: true
+    });
+  },
+
+  // 职业选择器列变更
+  onJobPickerChange(e) {
+    if (e.detail.index === 0) {
+      this.setData({
+        'jobOptions[1].values': e.detail.value[0].children
+      });
+    }
+  },
+
+  // 职业选择器确认
+  onJobPickerConfirm(e) {
+    this.setData({
+      jobId: e.detail.value[1].id,
+      jobLabel: e.detail.value[1].text,
+      jobClassJob: e.detail.value[1].classJob
+    });
+    this.onJobPickerCancel();
+  },
+
+  // 职业选择器取消
+  onJobPickerCancel() {
+    this.setData({
+      jobShow: false
+    });
+  },
+
+  // 打开种族选择器
+  handleTapRaceCell() {
+    this.setData({
+      raceShow: true
+    });
+  },
+
+  // 种族选择器确认
+  onRacePickerConfirm(e) {
+    this.setData({
+      raceId: e.detail.index,
+      raceLabel: e.detail.value
+    });
+    this.onRacePickerCancel();
+  },
+
+  // 种族选择器取消
+  onRacePickerCancel() {
+    this.setData({
+      raceShow: false
+    });
+  },
+
+  // 打开性别选择器
+  handleTapSexCell() {
+    this.setData({
+      sexShow: true
+    });
+  },
+
+  // 性别选择器确认
+  onSexPickerConfirm(e) {
+    this.setData({
+      sexId: e.detail.index,
+      sexLabel: e.detail.value
+    });
+    this.onSexPickerCancel();
+  },
+
+  // 性别选择器取消
+  onSexPickerCancel() {
+    this.setData({
+      sexShow: false
+    });
   }
 })

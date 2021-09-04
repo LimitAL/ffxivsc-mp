@@ -1,0 +1,21 @@
+/* pages/user/index/index.wxss */
+
+.wrapper {
+  height: 100%;
+  background-color: var(--background-color-secondary);
+}
+
+.vex-cell-group {
+  margin-bottom: 5px;
+}
+
+.avatar {
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+}
+
+.vex-cell-value {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

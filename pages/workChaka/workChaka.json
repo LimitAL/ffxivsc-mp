@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "摄影作品",
+  "usingComponents": {
+    "ffxivsc-scroll-view": "/components/base/ffxivsc-scroll-view/ffxivsc-scroll-view",
+    "chaka-dropdown": "/components/base/chaka-dropdown/chaka-dropdown",
+    "van-image": "@vant/weapp/image/index",
+    "van-icon": "@vant/weapp/icon/index"
+  }
+}

@@ -1,0 +1,28 @@
+<!--pages/collection/collection.wxml-->
+<page-meta>
+  <navigation-bar title="{{ type === 1 ? '幻化' : '摄影' }}收藏夹" />
+</page-meta>
+
+<view class="container flex-col">
+  <view class="content">
+    <van-cell icon="arrow" wx:for="{{ list }}" wx:key="favoriteId"
+      url="/pages/collectionContent/collectionContent?type={{ type }}&id={{ item.favoriteId }}">
+      <view class="title" slot="title">
+        <text>{{ item.favoriteName }}</text>
+        <text class="collection-number">{{ item.collectionNumber }}</text>
+      </view>
+      <van-icon slot="right-icon" name="ellipsis" catchtap="handleTapExtra" wx:if="{{ item.favoriteId !== 0 }}"
+        data-index="{{ index }}" />
+    </van-cell>
+  </view>
+
+  <view class="btn">
+    <van-button type="info" block round bind:click="handleTapCreate">新建收藏夹</van-button>
+    <view class="apple-safe-bottom"></view>
+  </view>
+</view>
+
+<van-action-sheet show="{{ show }}" actions="{{ actions }}" bind:close="onClose" bind:select="onSelect" cancel-text="取消"
+  bind:cancel="onClose" />
+
+<van-dialog id="van-dialog" />

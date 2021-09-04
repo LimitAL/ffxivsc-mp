@@ -1,0 +1,9 @@
+<!--pages/trend/list/fansMsgList/fansMsgList.wxml-->
+<view class="contianer">
+  <ffxivsc-scroll-view class="scroll-view" headHeight="{{ headHeight }}" bind:onload="handleGetData"
+    finished="{{ finished }}" empty="{{ empty }}">
+    <van-cell wx:for="{{ list }}" wx:key="index" title="{{ item.name }}" label="关注了你" center>
+      <image slot="icon" class="image" src="{{ item.avatar }}" />
+    </van-cell>
+  </ffxivsc-scroll-view>
+</view>

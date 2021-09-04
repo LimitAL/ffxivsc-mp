@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "幻化收藏夹",
+  "usingComponents": {
+    "van-cell": "@vant/weapp/cell/index",
+    "van-icon": "@vant/weapp/icon/index",
+    "van-button": "@vant/weapp/button/index",
+    "van-action-sheet": "@vant/weapp/action-sheet/index",
+    "van-dialog": "@vant/weapp/dialog/index"
+  }
+}

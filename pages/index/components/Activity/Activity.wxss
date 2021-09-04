@@ -32,6 +32,10 @@
   overflow: hidden;
 }
 
+.swiper-asset {
+  width: 100%;
+}
+
 /* 演示用滑块 开始 */
 .demo-swiper {
   width: 100%;
@@ -79,7 +83,7 @@
   --skeleton-row-height: 14px;
 }
 
-.block-header-action{
+.block-header-action {
   position: absolute;
   right: 0;
 }

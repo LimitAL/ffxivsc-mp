@@ -1,0 +1,26 @@
+<!--pages/collectionContent/collectionContent.wxml-->
+<page-meta>
+  <navigation-bar title="{{ type === 1 ? '幻化' : '摄影' }}收藏列表" />
+</page-meta>
+<view class="wrapper">
+  <ffxivsc-scroll-view wx:if="{{ type > 0 }}" class="scroll-view" headHeight="{{ headHeight }}"
+    bind:onload="handleGetData" finished="{{ finished }}" empty="{{ empty }}">
+    <view class="block-content flex-row">
+      <navigator class="content-item" wx:for="{{ list }}" wx:key="chakaId"
+        url="/pages/detail/detail?id={{ item.chakaId || item.glamourId }}&type={{ type === 1 ? 'glamour' : 'chaka' }}">
+        <van-image custom-class="vex-image" image-class="vex-image-class"
+          src="{{ item.coverUrl || item.images.imageUrl }}" fit="{{ type === 1 ? 'widthFix' : 'cover' }}" width="250rpx"
+          height="{{ type === 1 ? null : '250rpx' }}" />
+        <view class="content-info flex-row">
+          <view>
+            <van-icon name="like-o" />
+            <text>{{ item.greatNum }}</text>
+          </view>
+          <view wx:if="{{ item.isVisible !== 1 }}">
+            <van-icon name="clock-o" />
+          </view>
+        </view>
+      </navigator>
+    </view>
+  </ffxivsc-scroll-view>
+</view>

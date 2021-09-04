@@ -1,2 +1,3 @@
 <!--pages/user/user.wxml-->
-<User type="self1" />
+<User type="self" wx:if="{{ uid }}" />
+<Empty wx:else />

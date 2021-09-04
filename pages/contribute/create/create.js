@@ -1,8 +1,26 @@
 // pages/contribute/create/create.js
-import {
-  getElemHeight
-} from '../../../utils/util';
+import { getElemHeight } from '../../../utils/util';
 const APP = getApp();
+
+// 获取图片组件空数据结构 https://pic.imgdb.cn/item/610b8b085132923bf8058cba.png https://pic.imgdb.cn/item/611234265132923bf8427248.png https://pic.imgdb.cn/item/612c398744eaada7392a4121.png
+function getBaseImages() {
+  return [{
+    id: 0,
+    dragId: 0,
+    url: '',
+    cover: true
+  }, {
+    id: 0,
+    dragId: 1,
+    url: '',
+    cover: false
+  }, {
+    id: 0,
+    dragId: 2,
+    url: '',
+    cover: false
+  }];
+}
 
 Page({
   data: {
@@ -13,20 +31,16 @@ Page({
     resizable: 0, // 屏幕方向 [0:纵向] [1:横向]
     resizableRPX: true, // RPX兼容模式
     span: 'xs', // 栅格类型
-    // 数据参数
-    images: [{
-      dragId: 0,
-      url: '',
-      cover: true
-    }, {
-      dragId: 1,
-      url: '',
-      cover: false
-    }, {
-      dragId: 2,
-      url: '',
-      cover: false
-    }]
+    // 数据字段
+    title: '',
+    description: '',
+    eventTitle: '',
+    eventId: 0,
+    styleId: 0, // 摄影分类ID
+    styleLabel: '', // 摄影分类文本
+    tagId: 0, // 摄影标签ID
+    tagLabel: '', // 摄影标签文本
+    images: getBaseImages(),
   },
   onLoad: function (options) {
     let resizableRPX = true;
@@ -51,22 +65,37 @@ Page({
     actived.add(e.detail.name);
     this.setData({
       active: e.detail.name,
-      actived: [...actived]
+      actived: [...actived],
+      eventTitle: '',
+      eventId: 0,
+      images: getBaseImages()
     });
   },
 
-  // 图片排序改变
-  handleSortEnd(e) {
-    const ITEMS = e.detail.listData.map((item, index) => {
-      if (index === 0) {
-        item.cover = true;
-      } else {
-        item.cover = false;
-      }
-      return item;
-    });
+  handleImageChange(e) {
     this.setData({
-      images: ITEMS
+      images: e.detail
+    });
+  },
+
+  // 输入字段
+  handleInputField(e) {
+    this.setData({
+      [e.detail.key]: e.detail.value
+    });
+  },
+
+  // 摄影分类选择
+  handleChakaStyleSelect(e) {
+    this.setData({
+      styleId: e.detail.value,
+      styleLabel: e.detail.name
+    });
+  },
+
+  handleTapDraft() {
+    wx.navigateTo({
+      url: '/pages/contribute/draft/draft',
     });
   }
 })

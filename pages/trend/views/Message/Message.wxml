@@ -1,22 +1,24 @@
 <!--pages/trend/views/Message/Message.wxml-->
 <view class="wrapper">
-  <van-cell title="收藏" isLink center>
+  <van-cell title="收藏" isLink center url="/pages/trend/list/collectionsMsgList/collectionsMsgList">
     <view class="type-icon type-icon-collect" slot="icon">
       <image class="type-icon-asset" src="/images/icon/heart.svg" />
     </view>
-    <view class="cell-dot">9</view>
+    <view class="cell-dot" hidden="{{ !collectionMessageCount }}">{{ collectionMessageCount }}</view>
   </van-cell>
-  <van-cell title="点赞" isLink center>
+  <van-cell title="点赞" isLink center url="/pages/trend/list/greatMsgList/greatMsgList">
     <view class="type-icon type-icon-like" slot="icon">
       <image class="type-icon-asset" src="/images/icon/like.svg" />
     </view>
+    <view class="cell-dot" hidden="{{ !greatMessageCount }}">{{ greatMessageCount }}</view>
   </van-cell>
-  <van-cell title="粉丝" isLink center>
+  <van-cell title="粉丝" isLink center url="/pages/trend/list/fansMsgList/fansMsgList">
     <view class="type-icon type-icon-fans" slot="icon">
       <image class="type-icon-asset" src="/images/icon/fans.svg" />
     </view>
+    <view class="cell-dot" hidden="{{ !fansMessageCount }}">{{ fansMessageCount }}</view>
   </van-cell>
-  <van-cell title="系统消息" isLink center label="系统消息出现系统消息出现系统消息出现">
+  <van-cell title="系统消息" isLink center label="{{ appMessage ? appMessage.title : '' }}" url="/pages/trend/list/appMsgList/appMsgList">
     <view class="type-icon type-icon-comment" slot="icon">
       <image class="type-icon-asset" src="/images/icon/comment.svg" />
     </view>

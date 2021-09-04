@@ -4,9 +4,9 @@
   <view class="container">
     <!-- 轮播 -->
     <swiper class="swiper" autoplay indicator-dots>
-      <swiper-item class="demo-swiper swiper1">
+      <swiper-item wx:for="{{ swipers }}" wx:key="id">
+        <image src="{{ item.coverUrl }}" class="swiper-asset" mode="widthFix" />
       </swiper-item>
-      <swiper-item class="demo-swiper swiper2"></swiper-item>
     </swiper>
     <!-- 活动推荐 -->
     <view class="block-wrapper flex-col">
@@ -14,8 +14,8 @@
         <text class="block-header-title">活动推荐</text>
       </view>
       <van-skeleton class="block-item" avatar avatar-shape="square" avatar-size="87px" title row="2"
-        wx:for="{{ [0,1,2] }}" wx:key="index" loading="{{ false }}">
-        <template is="activity-item" />
+        wx:for="{{ recommendEventList }}" wx:key="eventId" loading="{{ recommendEventSkeleton }}">
+        <template is="activity-item" wx:if="{{ item }}" data="{{ ...item }}" />
       </van-skeleton>
     </view>
     <!-- 全部活动 -->
@@ -31,8 +31,8 @@
         </view>
       </view>
       <van-skeleton class="block-item" avatar avatar-shape="square" avatar-size="87px" title row="2"
-        wx:for="{{ [0,1,2] }}" wx:key="index" loading="{{ false }}">
-        <template is="activity-item" />
+        wx:for="{{ eventList }}" wx:key="eventId" loading="{{ eventSkeleton }}">
+        <template is="activity-item" wx:if="{{ item }}" data="{{ ...item }}" />
       </van-skeleton>
     </view>
     <view style="text-align:center;color:#999;margin:20px;">别看了，下面没有了！</view>

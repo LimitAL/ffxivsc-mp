@@ -1,0 +1,8 @@
+<!--pages/trend/list/appMsgList/appMsgList.wxml-->
+<view class="container">
+  <ffxivsc-scroll-view class="scroll-view" headHeight="{{ 0 }}" bind:onload="handleGetData" finished="{{ finished }}"
+    empty="{{ empty }}">
+    <van-skeleton custom-class="vex-skeleton" wx:if="{{ skeleton }}" row="6" />
+    <van-cell wx:for="{{ list }}" wx:key="messageId" title="{{ item.title }}" label="{{ item.content }}" />
+  </ffxivsc-scroll-view>
+</view>

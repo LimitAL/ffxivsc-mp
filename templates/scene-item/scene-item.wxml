@@ -1,18 +1,18 @@
 <template name="scene-item">
   <view class="template-glamour-wrapper">
     <view class="template-glamour-item flex-col">
-      <van-image width="100%" height="{{ height }}px" fit="cover" image-class="vex-template-glamour-item-image"
-        class="template-glamour-item-image" />
+      <van-image width="100%" fit="widthFix" image-class="vex-template-glamour-item-image"
+        class="template-glamour-item-image"  src="{{ images.imageUrl }}" />
       <view class="template-glamour-item-info flex-col">
-        <view class="template-glamour-item-info-title">标题</view>
+        <view class="template-glamour-item-info-title">{{ title }}</view>
         <view class="template-glamour-item-info-footer flex-row flex-align-center flex-between">
           <view class="flex-row flex-align-center">
-            <van-image class="template-glamour-item-info-avatar" width="20px" height="20px" round />
-            <text>用户名</text>
+            <van-image class="template-glamour-item-info-avatar" width="20px" height="20px" round src="{{ avatar }}" />
+            <text>{{ name }}</text>
           </view>
           <view class="template-glamour-item-info-number flex-row flex-align-center">
-            <van-icon name="like" />
-            <text>999</text>
+            <van-icon name="like-o" style="margin-right: 2px" />
+            <text>{{ collectionNumber }}</text>
           </view>
         </view>
       </view>

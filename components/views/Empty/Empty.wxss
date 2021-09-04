@@ -1,0 +1,15 @@
+/* components/views/Empty/Empty.wxss */
+.empty-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.vex-empty{
+  height: 100vh;
+}
+
+.vex-empty-btn {
+  width: 200px;
+}

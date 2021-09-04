@@ -13,3 +13,50 @@
 .block-header {
   font-size: 14px;
 }
+
+.item-picker-layout {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(0, 0, 0, .7);
+  overflow: hidden;
+  transition: bottom .15s linear;
+}
+
+.item-picker-layout-show {
+  bottom: 0;
+}
+
+.item-picker-layout-hide {
+  bottom: 100vh;
+}
+
+.item-picker-search {
+  align-items: center;
+  padding-bottom: 5px;
+  background-color: var(--background-color);
+}
+
+.item-picker-search-control {
+  flex-grow: 1;
+}
+
+.vex-item-picker-search {
+  --search-padding: 2px 4px;
+}
+
+.item-picker-search-btn {
+  flex-shrink: 1;
+  padding: 10px;
+  height: 100%;
+}
+
+.vex-item-picker-search-btn {
+  height: 100%;
+  border-radius: 6px;
+}
+
+.item-picker-scroll-view {
+  height: calc(100vh - 81px);
+}

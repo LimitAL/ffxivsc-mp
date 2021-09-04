@@ -6,3 +6,13 @@
   flex-wrap: wrap;
   background-color: var(--background-color-secondary);
 }
+
+.vex-loading {
+  margin: 20px 0;
+  width: 100%;
+}
+
+.finished {
+  padding: 10px 0;
+  text-align: center;
+}

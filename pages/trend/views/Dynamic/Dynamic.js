@@ -1,3 +1,5 @@
+import { api } from "../../../../utils/http"
+
 // pages/trend/views/Dynamic/Dynamic.js
 Component({
   properties: {
@@ -9,7 +11,14 @@ Component({
   data: {
 
   },
-  methods: {
+  lifetimes: {
 
+  },
+  methods: {
+    getData() {
+      api({
+        url:''
+      })
+    }
   }
 })

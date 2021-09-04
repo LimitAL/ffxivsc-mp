@@ -1,10 +1,11 @@
 <!--pages/index/components/Glamour/Glamour.wxml-->
 <import src="/templates/glamour-item/glamour-item.wxml" />
 <view class="contianer">
-  <ffxivsc-scroll-view headHeight="{{ headHeight }}">
+  <ffxivsc-scroll-view class="scroll-view" headHeight="{{ headHeight }}" bind:onload="handleGetData"
+    finished="{{ finished }}" empty="{{ empty }}">
     <wxRow>
-      <wxCol class="scroll-item" wx:for="{{ [0,1,2,3,4,5,6,7,8] }}" wx:key="item" xs="12" sm="8" md="6" lg="4" xl="4">
-        <template is="glamour-item" data="{{ resizableRPX }}" />
+      <wxCol class="scroll-item" wx:for="{{ list }}" wx:key="glamourId" xs="12" sm="8" md="6" lg="4" xl="4">
+        <template is="glamour-item" data="{{ resizableRPX, ...item }}" />
       </wxCol>
     </wxRow>
   </ffxivsc-scroll-view>

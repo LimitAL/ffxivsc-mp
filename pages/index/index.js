@@ -1,7 +1,5 @@
 // index.js
-import {
-  getElemHeight
-} from '../../utils/util';
+import { getElemHeight } from '../../utils/util';
 const APP = getApp();
 
 Page({

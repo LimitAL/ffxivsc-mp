@@ -1,0 +1,43 @@
+/* pages/contribute/draft/draft.wxss */
+
+.container {
+  font-size: 12px;
+}
+
+.time {
+  font-size: 12px;
+  color: var(--disabled-color);
+}
+
+.category-name {
+  margin: 12px 0;
+  color: #03A9F4;
+  font-size: 12px;
+}
+
+.category-name>text {
+  margin: 0 5px;
+}
+
+.glamour-images {
+  width: 30%;
+}
+
+.actions {
+  font-size: 14px;
+}
+
+.action {
+  padding: 5px 0;
+  justify-content: center;
+  flex-grow: 1;
+  line-height: 30px;
+}
+
+.publish {
+  color: #03A9F4;
+}
+
+.delete {
+  color: #FF3A30;
+}

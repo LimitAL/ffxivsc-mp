@@ -1,6 +1,7 @@
 {
   "navigationStyle": "custom",
   "usingComponents": {
-    "User": "/components/views/User/User"
+    "User": "/components/views/User/User",
+    "Empty": "/components/views/Empty/Empty"
   }
 }

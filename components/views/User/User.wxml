@@ -1,12 +1,74 @@
 <!--components/views/User/User.wxml-->
-<view class="contianer">
-  <van-nav-bar fixed>
+<view class="contianer flex-col">
+  <van-nav-bar fixed custom-class="vex-nav-bar" border="{{ false }}">
     <view slot="left" class="flex-row flex-align-center">
       <block wx:if="{{ type === 'self' }}">
-        <!-- <van-icon custom-class="vex-nav-icon" name="plus" size="20px" /> -->
-        <van-icon custom-class="vex-nav-icon" name="setting-o" size="20px" />
+        <navigator url="/pages/settings/setting/setting">
+          <!-- <van-icon custom-class="vex-nav-icon" name="plus" size="20px" /> -->
+          <van-icon custom-class="vex-nav-icon" name="setting-o" size="20px" />
+        </navigator>
       </block>
       <van-button size="mini" type="info" wx:else>关注</van-button>
     </view>
   </van-nav-bar>
+  <!-- 用户顶图 -->
+  <view class="user-head">
+    <image class="user-head-image" mode="aspectFill"
+      src="{{ headImageUrl || 'http://static.arinsinfinity.com/ffxiv/ffxivsc/H87b0eeeb4c3344d6a908bda4947f578cg.jpg' }}" />
+  </view>
+  <!-- 用户信息面板 -->
+  <!-- <van-sticky bind:scroll="handleStickyScroll"> -->
+  <view class="user-content">
+    <view class="user-plane flex-col">
+      <view class="user-plane-first flex-row">
+        <view class="user-plane-avatar {{ isFixed ? 'user-plane-avatar-fixed' : '' }}">
+          <image class="user-plane-avatar-asset" src="{{ avatar }}" />
+        </view>
+        <view class="user-plane-numbers flex-row">
+          <view class="user-plane-number flex-col flex-align-center">
+            <text class="user-plane-number-value">{{ worksNum }}</text>
+            <text>作品</text>
+          </view>
+          <view class="user-plane-number flex-col flex-align-center">
+            <text class="user-plane-number-value">{{ forkNum }}</text>
+            <text>关注</text>
+          </view>
+          <view class="user-plane-number flex-col flex-align-center">
+            <text class="user-plane-number-value">{{ fansNum }}</text>
+            <text>粉丝</text>
+          </view>
+        </view>
+      </view>
+      <view class="user-plane-second flex-col">
+        <text class="user-plane-username">{{ name }}</text>
+        <text class="user-plane-signature">{{ signature }}</text>
+        <view class="flex-row user-plane-second-number">
+          <text class="user-plane-second-value">{{ beGreatNum }}</text>
+          <text class="user-plane-second-label">获赞</text>
+          <text class="user-plane-second-value">{{ beCollectionNum }}</text>
+          <text class="user-plane-second-label">获收</text>
+        </view>
+      </view>
+      <view class="user-plane-actions">
+        <navigator url="/pages/user/index/index">
+          <van-button block plain size="small">修改主页</van-button>
+        </navigator>
+      </view>
+    </view>
+    <!-- </van-sticky> -->
+  </view>
+  <van-tabs active="{{ active }}" bind:change="onChange">
+    <van-tab title="作品" name="{{ 0 }}">
+      <view class="flex-col">
+        <ContentWrapper list="{{ glamourData }}" title="幻化" navigator="/pages/workGlamour/workGlamour" />
+        <ContentWrapper list="{{ chakaData }}" title="摄影" type="chaka" mkey="chakaId" idStr="chakaId" height="250rpx"
+          navigator="/pages/workChaka/workChaka" fit="cover" />
+      </view>
+    </van-tab>
+    <van-tab title="收藏" name="{{ 1 }}">
+      <ContentWrapper list="{{ cGlamourData }}" title="幻化" navigator="/pages/collection/collection?type=1" />
+      <ContentWrapper list="{{ cChakaData }}" title="摄影" type="chaka" mkey="chakaId" idStr="chakaId" height="250rpx"
+        navigator="/pages/collection/collection?type=2" fit="cover" />
+    </van-tab>
+  </van-tabs>
 </view>

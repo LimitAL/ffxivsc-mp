@@ -1,0 +1,9 @@
+<!--pages/trend/list/greatMsgList/greatMsgList.wxml-->
+<import src="/templates/dynamic-item/dynamic-item.wxml" />
+<view class="contianer">
+  <ffxivsc-scroll-view class="scroll-view" headHeight="{{ headHeight }}" bind:onload="handleGetData"
+    finished="{{ finished }}" empty="{{ empty }}">
+    <template is="dynamic-item" wx:for="{{ list }}" wx:key="index"
+      data="{{ label: '点赞了我的作品', avatar: item.avatar, cover: item.coverUrl, title: item.title, name: item.name, time: item.createdTime, description: item.description }}" />
+  </ffxivsc-scroll-view>
+</view>

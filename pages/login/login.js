@@ -1,3 +1,7 @@
+import { api } from "../../utils/http";
+
+const APP = getApp();
+
 // pages/login/login.js
 Page({
 
@@ -5,13 +9,54 @@ Page({
    * 页面的初始数据
    */
   data: {
+    account: '',
+    password: '',
     checked: false
+  },
+
+  handleSubmit() {
+    if (!this.data.checked) {
+      return wx.showToast({
+        title: '请先查看并同意用户协议',
+        icon: 'none'
+      });
+    }
+    api({
+      url: 'user/login',
+      method: 'POST',
+      data: {
+        account: this.data.account,
+        password: this.data.password
+      }
+    }).then(res => {
+      APP.updateUserInfo(Object.assign(APP.globalData.userInfo, {
+        uid: res.data.uid,
+        token: res.data.token
+      }));
+      wx.switchTab({
+        url: '/pages/index/index'
+      });
+    });
   },
 
   // 切换协议许可状态
   onProtocolChange(e) {
     this.setData({
       checked: e.detail
+    });
+  },
+
+  // 输入账号
+  handleInputAccount(e) {
+    this.setData({
+      account: e.detail.value
+    });
+  },
+
+  // 输入密码
+  handleInputPassword(e) {
+    this.setData({
+      password: e.detail.value
     });
   }
 })

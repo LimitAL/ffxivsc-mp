@@ -24,6 +24,9 @@
 
 .vex-nav-bar {
   background-color: transparent;
+  text-shadow: 1px 1px 2px #666;
+  --nav-bar-title-text-color: #fff;
+  --nav-bar-icon-color: #fff;
 }
 
 .swiper {
@@ -40,7 +43,13 @@
 .image {
   background-color: #5cc9f5;
   height: 100%;
-  width: 80%;
+  width: 100%;
+}
+
+.avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
 }
 
 /* 悬浮窗及内部样式 */
@@ -50,6 +59,7 @@
   position: absolute;
   transition: bottom .1s linear;
   color: #fff;
+  text-shadow: 1px 1px 2px #666;
 }
 
 .popup-container {
@@ -96,6 +106,7 @@
   padding: 10px;
   text-align: center;
   color: #fff;
+  text-shadow: 1px 1px 2px #666;
 }
 
 .popup-right {

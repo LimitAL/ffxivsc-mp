@@ -1,0 +1,14 @@
+<!--pages/collectionActions/collectionActions.wxml-->
+<page-meta>
+  <navigation-bar title="{{ id === 0 ? '创建' : '编辑'}}{{ type === 1 ? '幻化' : '摄影' }}收藏夹" />
+</page-meta>
+
+<ffxivsc-label-layout class="container" title="{{ id === 0 ? '创建' : '编辑'}}{{ type === 1 ? '幻化' : '摄影' }}收藏夹"
+  subTitle="{{ id === 0 ? '最多不超过16个字' : ('正在编辑' + name) }}">
+  <view class="control flex-col">
+    <ffxivsc-input label="收藏夹名称" placeholder="请输入收藏夹名称" bind:input="handleInput" labelWidth="{{ 60 }}"
+      max-length="{{ 16 }}" value="{{ value }}" />
+    <van-button block round class="action-btn" type="info" bind:click="handleSubmit" loading="{{ loading }}">确定
+    </van-button>
+  </view>
+</ffxivsc-label-layout>

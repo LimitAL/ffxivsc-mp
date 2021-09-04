@@ -1,3 +1,4 @@
 export default {
-  DEVICE_INFO: 'DeviceInfo'
+  DEVICE_INFO: 'DeviceInfo',
+  USER_INFO: 'UserInfo'
 }

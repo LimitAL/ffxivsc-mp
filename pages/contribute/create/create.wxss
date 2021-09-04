@@ -4,19 +4,22 @@
   width: 300px;
 }
 
-.tips-text {
-  color: #f00;
+.draft {
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  width: 50px;
+  height: 50px;
+  border: 1px solid #dfdfdf;
+  border-radius: 50%;
+  background-color: var(--background-color-secondary);
+  box-shadow: var(--box-shadow1);
+  color: var(--text-color-secondary);
 }
 
-.field-control {
-  --cell-background-color: var(--background-color-secondary);
-}
-
-.btn {
-  margin: 20px 20px 0 20px;
-}
-
-.protocols {
-  padding: 20px;
-  text-align: center;
+.draft-icon{
+  width: 20px;
+  height: 20px;
 }

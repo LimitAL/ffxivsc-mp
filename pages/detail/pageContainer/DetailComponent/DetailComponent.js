@@ -1,13 +1,36 @@
+import {
+  api
+} from "../../../../utils/http";
+
 // pages/detail/components/DetailComponent.js
 const APP = getApp();
 let startX = 0; // 手指初始坐标
 let startY = 0;
 
+const URL = {
+  glamour: 'glamour/glamourInfo',
+  chaka: 'chaka/chakaInfo'
+};
+
 Component({
   properties: {
-
+    glamourId: {
+      type: Number,
+      value: 0,
+      observer: function (val) {
+        console.log(val);
+        if (val) {
+          this.getData(val);
+        }
+      }
+    },
+    type: {
+      type: String,
+      value: 'glamour'
+    }
   },
   data: {
+    data: null, // 幻化数据
     current: 0,
     bottom: 0, // 浮窗底部偏移量
     position: 0, // 当前滑动位置[0:信息位][1:道具位]
@@ -17,10 +40,28 @@ Component({
     attached() {
       this.setData({
         windowHeight: APP.globalData.deviceInfo.windowHeight
-      })
+      });
     }
   },
   methods: {
+    getData(id) { // 获取幻化详情数据
+      let data = {
+        uid: APP.globalData.userInfo.uid
+      };
+      if (this.properties.type === 'glamour') {
+        data.glamourId = id;
+      } else {
+        data.chakaId = id;
+      }
+      api({
+        url: URL[this.properties.type],
+        data
+      }).then(res => {
+        this.setData({
+          data: res.data
+        });
+      });
+    },
     // swiper切换
     handleSwiperChange(e) {
       this.setData({
@@ -29,22 +70,17 @@ Component({
     },
     // 返回
     onClickLeft() {
-      // this.pageRouter.navigateBack();
       wx.navigateBack();
     },
     // 滑动相关
-    // onTouchStart
     onTouchStart(e) {
-      // console.log('start', e)
       startX = e.changedTouches[0].pageX;
       startY = e.changedTouches[0].pageY;
     },
     // onTouchmove
     onTouchmove(e) {
       // 计算移动距离
-      // const moveX = e.changedTouches[0].pageX - startX;
       const moveY = e.changedTouches[0].pageY - startY;
-      // console.log('move', moveX, moveY);
       if (this.data.position === 0 && moveY < 0 && moveY >= -300) {
         this.setData({
           bottom: -moveY + (this.data.position * APP.globalData.deviceInfo.windowHeight)
@@ -58,7 +94,6 @@ Component({
     },
     // onTouchEnd
     onTouchEnd(e) {
-      // startX = e.changedTouches[0].pageX;
       if (
         (this.data.position === 0 && this.data.bottom >= 100) ||
         (this.data.position === 1 && this.data.bottom >= APP.globalData.deviceInfo.windowHeight - 100)

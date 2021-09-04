@@ -2,9 +2,6 @@
 import {
   getElemHeight
 } from '../../utils/util';
-import {
-  JOB
-} from '../../configs/options';
 const APP = getApp();
 
 Page({
@@ -19,26 +16,22 @@ Page({
     resizable: 0, // 屏幕方向 [0:纵向] [1:横向]
     resizableRPX: true, // RPX兼容模式
     span: 'xs', // 栅格类型
-    /* TreeSelect */
-    jobOptions: JOB,
-    mainActiveIndex: 0,
+    glamourQuery: {
+      jobId: 0, // 职业ID
+      jobType: 0, // 职业类型
+      raceId: 0, // 种族ID
+      sexId: 0, // 性别ID
+      timeType: 0, // 时间排序方式 1二十四小时 2本周 3本月 默认0
+      sortType: 0, // 排序方式 0时间 1收藏 2点赞 默认0
+    },
+    sceneQuery: {
+      tagId: 0, // 标签ID
+      styleId: 0, // 主题ID
+      timeType: 0,
+      sortType: 0,
+    },
     activeId: null,
-    /* DropDown */
-    race: 0,
-    raceOptions: [{
-      text: '种族',
-      value: 0
-    }],
-    sex: 0,
-    sexOptions: [{
-      text: '性别',
-      value: 0
-    }],
-    sort: 0,
-    sortOptions: [{
-      text: '排序',
-      value: 0
-    }]
+
   },
   canIUsePageContianer: wx.canIUse('page-container'),
 
@@ -72,20 +65,20 @@ Page({
     });
   },
 
-  onClickNav({
-    detail = {}
-  }) {
+  handleGlamourDropdownChange(e) {
     this.setData({
-      mainActiveIndex: detail.index || 0,
+      glamourQuery: e.detail
     });
+    const COMPONENT = this.selectComponent('#glamour');
+    COMPONENT.triggerRefresh();
   },
 
-  onClickItem({
-    detail = {}
-  }) {
-    const activeId = this.data.activeId === detail.id ? null : detail.id;
+  handleChakaDropdownChange(e) {
     this.setData({
-      activeId
+      sceneQuery: e.detail
     });
+    const COMPONENT = this.selectComponent('#scene');
+    COMPONENT.triggerRefresh();
   },
+
 })

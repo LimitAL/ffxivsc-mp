@@ -1,4 +1,7 @@
 {
   "component": true,
-  "usingComponents": {}
+  "usingComponents": {
+    "ffxivsc-empty": "../../basic/ffxivsc-empty/ffxivsc-empty",
+    "van-loading": "@vant/weapp/loading/index"
+  }
 }

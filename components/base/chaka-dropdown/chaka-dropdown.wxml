@@ -1,0 +1,9 @@
+<!--components/base/chaka-dropdown/chaka-dropdown.wxml-->
+<van-dropdown-menu>
+  <van-dropdown-item title="标签">标签</van-dropdown-item>
+  <van-dropdown-item title="分类">分类</van-dropdown-item>
+  <van-dropdown-item title="{{ !sceneQuery.sortType ? '排序' : null }}" value="{{ sceneQuery.sortType }}"
+    options="{{ sortOptions }}" bind:change="handleSceneSortChange"></van-dropdown-item>
+  <van-dropdown-item title="{{ !sceneQuery.timeType ? '时间' : null }}" value="{{ sceneQuery.timeType }}"
+    options="{{ timeOptions }}" bind:change="handleSceneTimeChange"></van-dropdown-item>
+</van-dropdown-menu>

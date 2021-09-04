@@ -1,2 +1,2 @@
 <!--pages/detail/detail.wxml-->
-<DetailComponent />
+<DetailComponent glamourId="{{ glamourId }}" type="{{ type }}" />

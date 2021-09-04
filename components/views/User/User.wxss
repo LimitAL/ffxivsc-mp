@@ -13,6 +13,119 @@
   align-items: center;
 }
 
+.flex-between {
+  justify-content: space-between;
+}
+
+.vex-nav-bar {
+  --nav-bar-background-color: transparent;
+}
+
 .vex-nav-icon {
   margin-right: 10px;
+}
+
+.sticky-nav-placeholder {
+  background-color: var(--background-color);
+}
+
+.user-head {
+  height: 120px;
+  width: 100%;
+  background-color: #999;
+}
+
+.user-head-image {
+  width: 100%;
+  height: 140px;
+}
+
+.user-content {
+  padding-top: 10px;
+  border-radius: 14px;
+  background-color: var(--background-color);
+}
+
+.user-plane {
+  position: relative;
+  padding: 10px 16px;
+  background-color: var(--background-color);
+}
+
+.user-plane-fixed {
+  display: none;
+}
+
+.user-plane-first {
+  margin-bottom: 10px;
+  padding-left: 140px;
+}
+
+.user-plane-avatar {
+  position: absolute;
+  top: -30px;
+  left: 10px;
+  width: 80px;
+  height: 80px;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background-color: #5cc9f5;
+  transition: all .5s linear;
+  overflow: hidden;
+}
+
+.user-plane-avatar-asset {
+  width: 100%;
+  height: 100%;
+}
+
+.user-plane-avatar-fixed {
+  top: 5px;
+  width: 40px;
+  height: 40px;
+}
+
+.user-plane-numbers {
+  width: 100%;
+  justify-content: space-around;
+}
+
+.user-plane-number {
+  margin: 0 5px;
+}
+
+.user-plane-number-value {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.user-plane-username {
+  font-size: 16px;
+  font-weight: bold;
+  transition: all .5s linear;
+}
+
+.user-plane-signature {
+  margin: 8px 0;
+  color: var(--text-color-secondary);
+  max-height: 100px;
+}
+
+.user-plane-second-number {
+  align-items: baseline;
+}
+
+.user-plane-second-value {
+  margin: 0 4px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.user-plane-second-label {
+  margin-right: 10px;
+  color: var(--text-color-secondary);
+}
+
+.user-plane-actions {
+  margin-top: 16px;
 }

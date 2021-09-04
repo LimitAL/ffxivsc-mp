@@ -1,0 +1,18 @@
+<!--pages/lead/lead.wxml-->
+<view class="container flex-col flex-align-center">
+  <view class="slogan flex-col flex-align-center">
+    <image src="/images/common/logo.png" class="slogan-logo" mode="heightFix" />
+    <text class="slogan-title">成为收藏家</text>
+    <text class="slogn-sub-title">选择你最喜欢的幻化搭配</text>
+  </view>
+  <view class="footer flex-col flex-align-center">
+    <navigator class="btn" url="/pages/login/login">
+      <van-button class="btn" round type="info" block>立即登录</van-button>
+    </navigator>
+    <navigator class="btn" url="/pages/register/username/username">
+      <van-button class="btn" round block color="transparent" custom-style="border-color: #fff">注册账号</van-button>
+    </navigator>
+    <text>登录注册代表同意《用户协议》《隐私政策》</text>
+  </view>
+  <view class="apple-safe-bottom"></view>
+</view>

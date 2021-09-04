@@ -1,0 +1,124 @@
+import { api } from "../../utils/http"
+const APP = getApp();
+
+// pages/selectTag/selectTag.js
+Page({
+
+  /**
+   * 页面的初始数据
+   */
+  data: {
+    key: '',
+    hotTags: [],
+    hotLoading: true,
+    hotEmpty: false,
+    hotFinished: false,
+    myTags: [],
+    myLoading: true,
+    myEmpty: false,
+    myFinished: false
+  },
+
+  hotPage: 1,
+
+  /**
+   * 生命周期函数--监听页面加载
+   */
+  onLoad: function (options) {
+    this.getHotTags();
+  },
+
+  onShow() {
+    this.getMyTags();
+  },
+
+  // 获取我创建的标签
+  getMyTags() {
+    api({
+      url: 'chaka/myTagList',
+      data: {
+        sortType: 2,
+        tagContent: this.data.key,
+        uid: APP.globalData.userInfo.token,
+        page: 1,
+        pageSize: 6
+      }
+    }).then(res => {
+      this.setData({
+        myTags: res.data.list,
+        myLoading: false,
+        myEmpty: res.data.total === 0,
+        myFinished: res.data.isLastPage
+      });
+    });
+  },
+
+  // 获取热门标签
+  getHotTags() {
+    wx.showLoading({
+      title: '正在获取',
+    });
+    api({
+      url: 'chaka/chakaTagList',
+      data: {
+        sortType: 2,
+        tagContent: this.data.key,
+        uid: APP.globalData.userInfo.token,
+        page: this.hotPage,
+        pageSize: 6
+      }
+    }).then(res => {
+      this.setData({
+        hotTags: res.data.list,
+        hotLoading: false,
+        hotEmpty: res.data.total === 0,
+        hotFinished: res.data.isLastPage
+      }, () => {
+        wx.hideLoading();
+      });
+    }).catch(() => {
+      wx.hideLoading();
+    });
+  },
+
+  // 刷新热门标签
+  handleRefresh() {
+    if (this.data.hotFinished) {
+      this.hotPage = 1;
+    } else {
+      this.hotPage++;
+    }
+    this.getHotTags();
+  },
+
+  handleKeyChange(e) {
+    this.setData({
+      key: e.detail
+    });
+  },
+
+  handleTapSearch() {
+    this.hotPage = 1;
+    this.getHotTags();
+    this.getMyTags();
+  },
+
+  handleSearch(e) {
+    this.setData({
+      key: e.detail,
+    });
+    this.handleTapSearch();
+  },
+
+  handleTapTag(e) {
+    const ID = e.currentTarget.dataset.id;
+    const NAME = e.currentTarget.dataset.name;
+    const PAGES = getCurrentPages();
+    const PrevPage = PAGES[PAGES.length - 2];
+    PrevPage.setData({
+      tagId: ID,
+      tagLabel: NAME
+    });
+    wx.navigateBack();
+  }
+})

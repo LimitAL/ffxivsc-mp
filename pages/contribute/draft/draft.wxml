@@ -1,0 +1,39 @@
+<!--pages/contribute/draft/draft.wxml-->
+<wxs src="../../../utils/utils.wxs" module="wxs" />
+<view class="container">
+  <ffxivsc-scroll-view class="scroll-view" headHeight="{{ 0 }}" bind:onload="handleGetData" finished="{{ finished }}"
+    empty="{{ empty }}" immediate-load="{{ false }}">
+    <van-cell wx:for="{{ list }}" wx:key="draftId" use-label-slot>
+      <view slot="title" class="flex-row flex-between">
+        <text>{{ item.title }}</text>
+        <text class="time">{{ wxs.getDateTime(item.createdTime) }}</text>
+      </view>
+      <view slot="label" class="flex-col">
+        <text>{{ item.description }}</text>
+        <view class="category-name flex-row">
+          <text>{{ item.jobName }}</text>/
+          <text>{{ item.raceName }}</text>/
+          <text>{{ item.sexName }}</text>
+        </view>
+        <view class="flex-row">
+          <image class="glamour-images" wx:for="{{ item.glamourUrls }}" wx:key="item" src="{{ item }}"
+            mode="widthFix" />
+        </view>
+        <view class="flex-row actions">
+          <view class="action flex-row flex-align-center publish" bindtap="handleTapPublish"
+            data-id="{{ item.draftId }}" data-index="{{ index }}">
+            <van-icon name="sign" size="16px" color="#03A9F4" />发布
+          </view>
+          <navigator class="action flex-row flex-align-center update"
+            url="/pages/contribute/draftEdit/draftEdit?id={{ item.draftId }}">
+            <van-icon name="edit" size="16px" />编辑
+          </navigator>
+          <view class="action flex-row flex-align-center delete" bindtap="handleTapDelete" data-id="{{ item.draftId }}"
+            data-index="{{ index }}">
+            <van-icon name="delete-o" size="16px" color="#FF3A30" />删除
+          </view>
+        </view>
+      </view>
+    </van-cell>
+  </ffxivsc-scroll-view>
+</view>

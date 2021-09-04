@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "修改幻化草稿",
+  "usingComponents": {
+    "glamour-submit": "../components/glamour-submit/glamour-submit"
+  }
+}

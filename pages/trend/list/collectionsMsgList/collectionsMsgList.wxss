@@ -1,0 +1,3 @@
+/* pages/trend/list/collectionsMsgList/collectionsMsgList.wxss */
+
+@import '/templates/dynamic-item/dynamic-item.wxss';

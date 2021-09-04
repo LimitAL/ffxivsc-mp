@@ -1,0 +1,17 @@
+<!--components/base/glamour-dropdown/glamour-dropdown.wxml-->
+<van-dropdown-menu>
+  <van-dropdown-item id="dropdown-item" title="{{ mainActiveName }}">
+    <van-tree-select items="{{ jobOptions }}" main-active-index="{{ mainActiveIndex }}"
+      active-id="{{ glamourQuery.jobId }}" bind:click-nav="onClickNav" bind:click-item="onClickItem"
+      main-item-class="vex-tree-select-main-item" />
+  </van-dropdown-item>
+  <van-dropdown-item title="{{ !glamourQuery.raceId ? '种族' : null }}" value="{{ glamourQuery.raceId }}"
+    options="{{ raceOptions }}" bind:change="handleRaceChange" />
+  <van-dropdown-item title="{{ !glamourQuery.sexId ? '性别' : null }}" value="{{ glamourQuery.sexId }}"
+    options="{{ sexOptions }}" bind:change="handleSexChange" />
+  <van-dropdown-item title="{{ !glamourQuery.sortType ? '排序' : null }}" value="{{ glamourQuery.sortType }}"
+    options="{{ sortOptions }}" bind:change="handleSortChange" />
+  <van-dropdown-item title="{{ !glamourQuery.timeType ? '时间' : null }}" value="{{ glamourQuery.timeType }}"
+    options="{{ timeOptions }}" bind:change="handleTimeChange">
+  </van-dropdown-item>
+</van-dropdown-menu>

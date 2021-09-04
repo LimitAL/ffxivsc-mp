@@ -1,0 +1,5 @@
+<view class="wrapper">
+  <van-search placeholder="请输入搜索关键字" use-action-slot>
+    <van-button slot="action" size="small" round type="info">搜索</van-button>
+  </van-search>
+</view>

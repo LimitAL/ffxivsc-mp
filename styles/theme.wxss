@@ -1,5 +1,5 @@
 page {
-  /* Light风格样式变量  */
+  /* Light分类样式变量  */
   --background-color: #fff;
   --background-color-secondary: #f5f5f5;
   --primary-color: #1890ff;

@@ -1,11 +1,12 @@
 <!--pages/index/components/Scene/Scene.wxml-->
 <import src="/templates/scene-item/scene-item.wxml" />
 <view class="contianer">
-  <ffxivsc-scroll-view headHeight="{{ headHeight }}">
+  <ffxivsc-scroll-view class="scroll-view" headHeight="{{ headHeight }}" bind:onload="handleGetData"
+    finished="{{ finished }}" empty="{{ empty }}">
     <wxRow>
       <wxCol class="scroll-item" wx:for="{{ list }}" wx:key="index" xs="12" sm="8" md="6" lg="4" xl="4">
         <wxCol span="24" wx:for="{{ item }}" wx:key="index">
-          <template is="scene-item" data="{{ resizableRPX, ...{ height: item } }}" />
+          <template is="scene-item" data="{{ resizableRPX, ...item }}" />
         </wxCol>
       </wxCol>
     </wxRow>

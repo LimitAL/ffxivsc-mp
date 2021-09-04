@@ -1,0 +1,6 @@
+/* pages/trend/list/appMsgList/appMsgList.wxss */
+
+.vex-skeleton {
+  padding: 20px 5px;
+  background-color: var(--background-color);
+}

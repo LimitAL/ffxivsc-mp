@@ -1,0 +1,46 @@
+/* components/views/User/components/ContentWrapper/ContentWrapper.wxss */
+
+/* 通用标题及其伪元素 */
+.block-header {
+  position: relative;
+  margin: 8px 0;
+  padding: 0 12px;
+}
+
+.block-header::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 4px;
+  width: 4px;
+  background-color: var(--primary-color);
+}
+
+.block {
+  justify-content: space-between;
+  padding: 8px 16px;
+}
+
+.block-content {
+  flex-wrap: wrap;
+}
+
+.vex-image {
+  vertical-align: middle;
+}
+
+.content-item {
+  position: relative;
+}
+
+.content-info {
+  justify-content: space-between;
+  position: absolute;
+  bottom: 2px;
+  left: 4px;
+  right: 4px;
+  color: #fff;
+  text-shadow: 1px 1px 2px #000;
+}

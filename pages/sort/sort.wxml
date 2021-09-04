@@ -2,7 +2,9 @@
 <wxs src="../../utils/utils.wxs" module="wxs" />
 <view class="container">
   <ffxivsc-custom-header id="ffxivsc-custom-header">
-    <van-icon slot="before" name="search" size="20px"></van-icon>
+    <navigator slot="before" url="/pages/search/main/main">
+      <van-icon name="search" size="20px"></van-icon>
+    </navigator>
     <view class="top-tabbar" slot="title">
       <van-tabs active="{{ active }}" bind:change="onTabChange" line-width="20px">
         <van-tab title="幻化" title-style="{{ active === 0 ? 'font-size:14px' : '' }}" name="{{ 0 }}"></van-tab>
@@ -10,33 +12,20 @@
       </van-tabs>
     </view>
     <block wx:if="{{ active === 0 }}">
-      <van-dropdown-menu>
-        <van-dropdown-item title="职业">
-          <van-tree-select items="{{ jobOptions }}" main-active-index="{{ mainActiveIndex }}" active-id="{{ activeId }}"
-            bind:click-nav="onClickNav" bind:click-item="onClickItem" main-item-class="vex-tree-select-main-item" />
-        </van-dropdown-item>
-        <van-dropdown-item value="{{ race }}" options="{{ raceOptions }}" />
-        <van-dropdown-item value="{{ sex }}" options="{{ sexOptions }}" />
-        <van-dropdown-item value="{{ sort }}" options="{{ sortOptions }}" />
-        <van-dropdown-item title="时间">时间</van-dropdown-item>
-      </van-dropdown-menu>
+      <glamour-dropdown glamour-query="{{ glamourQuery }}" bind:change="handleGlamourDropdownChange" />
     </block>
     <block wx:else>
-      <van-dropdown-menu>
-        <van-dropdown-item title="标签">标签</van-dropdown-item>
-        <van-dropdown-item title="风格">风格</van-dropdown-item>
-        <van-dropdown-item title="排序">排序</van-dropdown-item>
-        <van-dropdown-item title="时间">时间</van-dropdown-item>
-      </van-dropdown-menu>
+      <chaka-dropdown scene-query="{{ sceneQuery }}" bind:change="handleChakaDropdownChange" />
     </block>
   </ffxivsc-custom-header>
   <!-- 页面1 - 幻化 -->
   <view hidden="{{ active !== 0 }}" wx:if="{{ wxs.show(0, actived) }}">
-    <Glamour headHeight=" {{ headHeight }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}" />
+    <Glamour id="glamour" headHeight="{{ headHeight }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}"
+      url="glamour/filterGlamourList" extra-data="{{ glamourQuery }}" />
   </view>
   <!-- 页面2 - 摄影 -->
   <view hidden="{{ active !== 1 }}" wx:if="{{ wxs.show(1, actived) }}">
-    <Scene headHeight=" {{ headHeight }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}"
-      span="{{ span }}" />
+    <Scene id="scene" headHeight=" {{ headHeight }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}"
+      span="{{ span }}" url="chaka/filterChakaList" extra-data="{{ sceneQuery }}" />
   </view>
 </view>

@@ -1,0 +1,27 @@
+/* pages/contribute/components/glamour-submit/glamour-submit.wxss */
+
+.flex-row {
+  display: flex;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.tips-text {
+  color: #f00;
+}
+
+.field-control {
+  --cell-background-color: var(--background-color-secondary);
+}
+
+.btn {
+  margin: 20px 20px 0 20px;
+}
+
+.protocols {
+  padding: 20px;
+  text-align: center;
+}

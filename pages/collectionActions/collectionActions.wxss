@@ -1,0 +1,5 @@
+/* pages/collectionActions/collectionActions.wxss */
+
+.action-btn{
+  margin-top: 50px;
+}

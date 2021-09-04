@@ -1,0 +1,6 @@
+<!--pages/contribute/draftEdit/draftEdit.wxml-->
+<view class="wrapper">
+  <glamour-submit active="{{ active }}" images="{{ images }}" title="{{ title }}" description="{{ description }}"
+    eventTitle="{{ eventTitle }}" eventId="{{ eventId }}" draftId="{{ draftId }}" bind:imageChange="handleImageChange"
+    bind:fieldChange="handleInputField" />
+</view>

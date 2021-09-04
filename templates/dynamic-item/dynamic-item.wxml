@@ -1,18 +1,23 @@
+<wxs src="../../utils/utils.wxs" module="wxs" />
 <template name="dynamic-item">
   <view class="dynamic-item flex-col">
     <view class="flex-row">
-      <view class="dynamic-item-avatar"></view>
+      <view class="dynamic-item-avatar">
+        <image class="dynamic-item-avatar-image" src="{{ avatar }}" />
+      </view>
       <view class="dynamic-item-user flex-col">
-        <text class="dynamic-item-user-name">用户名</text>
-        <text class="dynamic-item-datetime">2021年1月1日 00:00:00</text>
+        <text class="dynamic-item-user-name">{{ name }}</text>
+        <text class="dynamic-item-datetime">{{ wxs.getDateTime(time, 1) }}</text>
       </view>
     </view>
-    <view class="dynamic-item-content">进行了投稿</view>
+    <view class="dynamic-item-content">{{ label }}</view>
     <view class="dynamic-item-extra flex-row">
-      <view class="dynamic-item-extra-image"></view>
+      <view class="dynamic-item-extra-image">
+        <image class="dynamic-item-extra-image-asset" src="{{ cover }}" mode="aspectFill" />
+      </view>
       <view class="dynamic-item-extra-wrapper flex-col">
-        <text class="dynamic-item-extra-title">标题</text>
-        <text class="dynamic-item-extra-desc van-multi-ellipsis--l2">内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容</text>
+        <text class="dynamic-item-extra-title">{{ title }}</text>
+        <text class="dynamic-item-extra-desc van-multi-ellipsis--l2">{{ description }}</text>
       </view>
     </view>
   </view>

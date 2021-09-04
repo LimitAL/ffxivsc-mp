@@ -1,6 +1,6 @@
 <wxs module="handler" src="./index.wxs"></wxs>
 
-<view class="item-wrap item-wrap-class" list="{{list}}" style="{{wrapStyle}}" baseData="{{baseData}}"
+<view class="item-wrap item-wrap-class" list="{{list}}" style="{{ wrapStyle }}" baseData="{{baseData}}"
 	change:list="{{handler.listObserver}}" change:baseData="{{handler.baseDataObserver}}">
 
 	<view class="item" wx:for="{{list}}" wx:key="id" data-index="{{index}}" style="width: {{100/columns}}%"
@@ -14,6 +14,5 @@
 			<item data-index="{{index}}" columns="{{columns}}" item-data="{{item.data}}" height="{{ itemHeight }}"
 				active-mode="{{ activeMode }}" origin-items="{{ listData[index] }}" bind:click="itemClick" />
 		</block>
-
 	</view>
 </view>

@@ -1,7 +1,12 @@
 // pages/index/components/Glamour/Glamour.js
+import {
+  api
+} from '../../../utils/http.js';
+const APP = getApp();
 Component({
   options: {
-    styleIsolation: 'apply-shared'
+    styleIsolation: 'apply-shared',
+    pureDataPattern: /^_/, // 指定所有 _ 开头的数据字段为纯数据字段
   },
   properties: {
     headHeight: { // 导航高度，凭此计算剩余可用空间
@@ -15,12 +20,42 @@ Component({
     resizableRPX: { // RPX兼容模式
       type: Boolean,
       value: true
+    },
+    url: { // 接口地址
+      type: String,
+      value: 'glamour/recommendGlamourList'
+    },
+    extraData: { // 扩展查询参数
+      type: Object,
+      value: {}
     }
   },
   data: {
-    refresherTriggered: false, // 下拉刷新状态
+    list: [],
+    finished: false,
+    empty: false
   },
   methods: {
-    
+    handleGetData(e) {
+      api({
+        url: this.properties.url,
+        data: Object.assign({
+          uid: APP.globalData.userInfo.uid
+        }, e.detail, this.properties.extraData)
+      }).then(res => {
+        this.setData({
+          list: e.detail.page === 1 ? res.data.list : this.data.list.concat(res.data.list),
+          finished: res.data.isLastPage,
+          empty: e.detail.page === 1 && res.data.list.length === 0
+        }, () => {
+          const scroll = this.selectComponent('.scroll-view');
+          scroll.loadingFinished();
+        });
+      });
+    },
+    triggerRefresh() {
+      const scroll = this.selectComponent('.scroll-view');
+      scroll.customRefresh();
+    }
   }
 })
