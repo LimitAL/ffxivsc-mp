@@ -6,17 +6,17 @@
 <view class="container flex-col">
   <view class="content">
     <van-cell icon="arrow" wx:for="{{ list }}" wx:key="favoriteId"
-      url="/pages/collectionContent/collectionContent?type={{ type }}&id={{ item.favoriteId }}">
+      url="/pages/collectionContent/collectionContent?type={{ type }}&id={{ item.favoriteId }}&authorId={{ authorId }}">
       <view class="title" slot="title">
         <text>{{ item.favoriteName }}</text>
         <text class="collection-number">{{ item.collectionNumber }}</text>
       </view>
-      <van-icon slot="right-icon" name="ellipsis" catchtap="handleTapExtra" wx:if="{{ item.favoriteId !== 0 }}"
-        data-index="{{ index }}" />
+      <van-icon slot="right-icon" name="ellipsis" catchtap="handleTapExtra"
+        wx:if="{{ !authorId && item.favoriteId !== 0 }}" data-index="{{ index }}" />
     </van-cell>
   </view>
 
-  <view class="btn">
+  <view class="btn" wx:if="{{ !authorId }}">
     <van-button type="info" block round bind:click="handleTapCreate">新建收藏夹</van-button>
     <view class="apple-safe-bottom"></view>
   </view>

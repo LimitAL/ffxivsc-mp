@@ -5,6 +5,7 @@ const APP = getApp();
 
 Page({
   data: {
+    authorId: '',
     list: [],
     type: 1,
     show: false,
@@ -16,22 +17,40 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad: function (options) {
+    const TYPE = parseInt(options.type);
     this.setData({
-      type: parseInt(options.type)
-    })
+      type: TYPE,
+      list: options.authorId ? [] : APP.globalData.collection[TYPE === 1 ? 'glamour' : 'chaka'],
+      authorId: options.authorId
+    });
   },
 
   onShow() {
-    this.getData();
+    console.log(this.data.authorId);
+    if (this.data.authorId) {
+      this.getAuthorData(this.data.authorId);
+    } else {
+      this.getData();
+    }
   },
 
   getData() {
+    APP.getCollection(this.data.type).then(res => {
+      this.setData({
+        list: res
+      });
+    });
+  },
+
+  // 获取作者收藏夹数据
+  getAuthorData(authorId) {
     api({
-      url: 'collection/myFavoriteList',
+      url: 'collection/authorFavoriteList',
       data: {
         uid: APP.globalData.userInfo.uid,
         token: APP.globalData.userInfo.token,
-        type: this.data.type
+        type: this.data.type,
+        authorId
       }
     }).then(res => {
       this.setData({
@@ -91,6 +110,7 @@ Page({
       wx.showToast({
         title: '删除成功',
       });
+      APP.resetCollection(this.data.type === 1 ? 'glamour' : 'chaka');
       this.getData();
     }).catch(() => {
       wx.hideLoading();

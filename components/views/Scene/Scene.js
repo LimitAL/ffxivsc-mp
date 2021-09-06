@@ -86,6 +86,7 @@ Component({
         }, () => {
           const scroll = this.selectComponent('.scroll-view');
           scroll.loadingFinished();
+          console.log(this.data);
         });
         // console.log(this.data.list, this.data.heights);
       });

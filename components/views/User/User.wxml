@@ -8,7 +8,8 @@
           <van-icon custom-class="vex-nav-icon" name="setting-o" size="20px" />
         </navigator>
       </block>
-      <van-button size="mini" type="info" wx:else>关注</van-button>
+      <!-- <van-button size="mini" type="info" wx:else>关注</van-button> -->
+      <van-icon custom-class="vex-nav-icon" name="arrow-left" size="20px" color="#fff" bind:click="handleTapReturn" />
     </view>
   </van-nav-bar>
   <!-- 用户顶图 -->
@@ -50,9 +51,16 @@
         </view>
       </view>
       <view class="user-plane-actions">
-        <navigator url="/pages/user/index/index">
+        <navigator url="/pages/user/index/index" wx:if="{{ type === 'self' }}">
           <van-button block plain size="small">修改主页</van-button>
         </navigator>
+        <view wx:else>
+          <van-button block plain size="small">
+            <text wx:if="{{ forkState === 0 }}">关注</text>
+            <text wx:if="{{ forkState === 1 }}">已关注</text>
+            <text wx:if="{{ forkState === 2 }}">互相关注</text>
+          </van-button>
+        </view>
       </view>
     </view>
     <!-- </van-sticky> -->
@@ -60,15 +68,17 @@
   <van-tabs active="{{ active }}" bind:change="onChange">
     <van-tab title="作品" name="{{ 0 }}">
       <view class="flex-col">
-        <ContentWrapper list="{{ glamourData }}" title="幻化" navigator="/pages/workGlamour/workGlamour" />
+        <ContentWrapper list="{{ glamourData }}" title="幻化"
+          navigator="/pages/workGlamour/workGlamour?authorId={{ authorId }}" />
         <ContentWrapper list="{{ chakaData }}" title="摄影" type="chaka" mkey="chakaId" idStr="chakaId" height="250rpx"
-          navigator="/pages/workChaka/workChaka" fit="cover" />
+          navigator="/pages/workChaka/workChaka?authorId={{ authorId }}" fit="cover" />
       </view>
     </van-tab>
     <van-tab title="收藏" name="{{ 1 }}">
-      <ContentWrapper list="{{ cGlamourData }}" title="幻化" navigator="/pages/collection/collection?type=1" />
+      <ContentWrapper list="{{ cGlamourData }}" title="幻化"
+        navigator="/pages/collection/collection?type=1&authorId={{ authorId }}" />
       <ContentWrapper list="{{ cChakaData }}" title="摄影" type="chaka" mkey="chakaId" idStr="chakaId" height="250rpx"
-        navigator="/pages/collection/collection?type=2" fit="cover" />
+        navigator="/pages/collection/collection?type=2&authorId={{ authorId }}" fit="cover" />
     </van-tab>
   </van-tabs>
 </view>

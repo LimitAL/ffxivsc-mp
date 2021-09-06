@@ -6,8 +6,8 @@ import {
 import {
   api
 } from './utils/http';
-
-const CHECK = true;
+const ENV = wx.getAccountInfoSync();
+const CHECK = ENV.miniProgram.envVersion === 'develop' ? false : true;
 
 App({
   globalData: {
@@ -27,6 +27,13 @@ App({
       name: '',
       signature: ''
     },
+    collection: { // 用户收藏夹
+      _glamour: false,
+      glamour: [],
+      _chaka: false,
+      chaka: []
+    },
+    collectionChaka: [], // 用户收藏夹
     deviceInfo: {
       deviceOrientation: 'portrait', // 屏幕方向
       windowWidth: 375, // 设备窗口宽度
@@ -71,6 +78,7 @@ App({
                 console.log('reset');
                 this.globalData.userInfo.uid = '';
                 this.globalData.userInfo.token = '';
+                wx.removeStorage({ key: field.USER_INFO });
               });
             } else {
               reslove(this.globalData.userInfo);
@@ -87,6 +95,15 @@ App({
       key: field.USER_INFO,
       data: this.globalData.userInfo
     });
+  },
+  // 更新用户收藏夹
+  updateCollection(key, data) {
+    this.globalData.collection['_' + key] = true;
+    this.globalData.collection[key] = data;
+  },
+  // 重置用户收藏夹状态
+  resetCollection(key) {
+    this.globalData.collection['_' + key] = false;
   },
   // 初始化、并重设设备信息
   initDeviceInfo() {
@@ -114,5 +131,26 @@ App({
       }
     });
   },
+  // 获取并更新收藏夹数据
+  getCollection(type) {
+    const KEY = type === 1 ? 'glamour' : 'chaka';
+    return new Promise((relove, reject) => {
+      if (this.globalData.collection['_' + KEY]) {
+        relove(this.globalData.collection[KEY]);
+      } else {
+        api({
+          url: 'collection/myFavoriteList',
+          data: {
+            uid: this.globalData.userInfo.uid,
+            token: this.globalData.userInfo.token,
+            type
+          }
+        }).then(res => {
+          this.updateCollection(KEY, res.data);
+          relove(res.data);
+        }).catch(reject);
+      }
+    });
+  }
 
 })

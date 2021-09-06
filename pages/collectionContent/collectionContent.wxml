@@ -3,7 +3,7 @@
   <navigation-bar title="{{ type === 1 ? '幻化' : '摄影' }}收藏列表" />
 </page-meta>
 <view class="wrapper">
-  <ffxivsc-scroll-view wx:if="{{ type > 0 }}" class="scroll-view" headHeight="{{ headHeight }}"
+  <ffxivsc-scroll-view wx:if="{{ ready && type > 0 }}" class="scroll-view" headHeight="{{ headHeight }}"
     bind:onload="handleGetData" finished="{{ finished }}" empty="{{ empty }}">
     <view class="block-content flex-row">
       <navigator class="content-item" wx:for="{{ list }}" wx:key="chakaId"

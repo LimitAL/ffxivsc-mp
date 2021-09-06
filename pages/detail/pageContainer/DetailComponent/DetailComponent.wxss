@@ -41,7 +41,7 @@
 }
 
 .image {
-  background-color: #5cc9f5;
+  background-color: rgba(0, 0, 0, 0.5);
   height: 100%;
   width: 100%;
 }
@@ -54,12 +54,22 @@
 
 /* 悬浮窗及内部样式 */
 .popup-container,
-.popup-right,
-.popup-items {
+.popup-right {
   position: absolute;
   transition: bottom .1s linear;
   color: #fff;
   text-shadow: 1px 1px 2px #666;
+}
+
+.popup-items {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  transition: bottom .1s linear;
+}
+
+.item-cell {
+  width: 100%;
 }
 
 .popup-container {
@@ -67,7 +77,7 @@
   right: 50px;
   bottom: 20px;
   padding: 12px;
-  pointer-events: none;
+  /* pointer-events: none; */
   /* background-color: red; */
 }
 
@@ -95,15 +105,23 @@
 }
 
 .popup-right-action {
+  position: relative;
   margin: 10px;
+}
+
+.fork-status-icon {
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #f00;
 }
 
 .popup-footer {
   position: absolute;
-  bottom: 0;
   left: 0;
-  right: 0;
-  padding: 10px;
+  bottom: 0;
+  width: 100vw;
   text-align: center;
   color: #fff;
   text-shadow: 1px 1px 2px #666;
@@ -118,6 +136,45 @@
 
 .popup-left {
   left: 0;
+}
+
+.van-popup-title {
+  padding: 10px 5px 0 15px;
+  border-bottom: 1px solid #f9f9f9;
+}
+
+.van-popup-title-main {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.van-popup-title-sub {
+  color: var(--text-color-secondary);
+}
+
+.scroll-view {
+  max-height: 300px;
+}
+
+.vex-cell-class {
+  margin: 2px 0;
+  border-radius: 7px;
+}
+
+.color {
+  margin-right: 5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid #dfdfdf;
+}
+
+.item-icon {
+  margin-right: 10px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
 }
 
 /* AppleSafe */

@@ -4,6 +4,8 @@ const APP = getApp();
 
 Page({
   data: {
+    ready: false,
+    authorId: '',
     headHeight: 40,
     list: [],
     finished: false,
@@ -19,16 +21,26 @@ Page({
   },
 
   onLoad: function (options) {
-
+    this.setData({
+      authorId: options.authorId,
+      ready: true
+    });
   },
 
   handleGetData(e) {
+    let url, data = Object.assign({
+      uid: APP.globalData.userInfo.uid,
+      token: APP.globalData.userInfo.token
+    }, e.detail, this.data.glamourQuery);
+    if (this.data.authorId) {
+      url = 'works/authorGlamourList';
+      data.authorId = this.data.authorId;
+    } else {
+      url = 'works/myGlamourList';
+    }
     api({
-      url: 'works/myGlamourList',
-      data: Object.assign({
-        uid: APP.globalData.userInfo.uid,
-        token: APP.globalData.userInfo.token
-      }, e.detail, this.data.glamourQuery)
+      url,
+      data
     }).then(res => {
       this.setData({
         list: e.detail.page === 1 ? res.data.list : this.data.list.concat(res.data.list),

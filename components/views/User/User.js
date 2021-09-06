@@ -17,6 +17,10 @@ Component({
     glamour: {
       type: String,
       value: ''
+    },
+    authorId: {
+      type: String,
+      value: ''
     }
   },
   data: {
@@ -31,6 +35,7 @@ Component({
     fansNum: 0,
     forkNum: 0,
     worksNum: 0,
+    forkState: -1,
     headImageUrl: '',
     name: '',
     signature: '',
@@ -48,6 +53,11 @@ Component({
       let params = {
         menuBtnHeight: MenuBtnInfo.top
       }
+      let query = {
+        uid: APP.globalData.userInfo.uid,
+        token: APP.globalData.userInfo.token,
+        showSize: 6
+      };
       if (this.properties.type === 'self') {
         params = Object.assign(params, {
           avatar: APP.globalData.userInfo.avatar,
@@ -61,22 +71,31 @@ Component({
           name: APP.globalData.userInfo.name,
           signature: APP.globalData.userInfo.signature
         });
-      }
-      this.setData(params);
-      this.getBaseInfo();
-      this.getGlamourData();
-      this.getChakaData();
-    },
-  },
-  methods: {
-    getBaseInfo() { // 获取基本信息
-      api({
-        url: this.properties.url,
-        data: {
+        this.setData(params);
+        this.getBaseInfo({
           uid: APP.globalData.userInfo.uid,
           token: APP.globalData.userInfo.token,
           showType: 'detail'
-        }
+        });
+        this.getWorksData('works/myWorks', query);
+        this.getCollectionData('collection/myCollections', query);
+      } else {
+        query.authorId = this.properties.authorId;
+        this.getBaseInfo({
+          uid: APP.globalData.userInfo.uid,
+          token: APP.globalData.userInfo.token,
+          authorId: this.properties.authorId
+        });
+        this.getWorksData('works/authorWorks', query);
+        this.getCollectionData('collection/authorCollections', query);
+      }
+    },
+  },
+  methods: {
+    getBaseInfo(data) { // 获取基本信息
+      api({
+        url: this.properties.url,
+        data
       }).then(res => {
         const DATA = {
           avatar: res.data.avatar,
@@ -84,6 +103,7 @@ Component({
           beGreatNum: res.data.beGreatNum,
           collectionNum: res.data.collectionNum,
           fansNum: res.data.fansNum,
+          forkState: res.data.forkState,
           forkNum: res.data.forkNum,
           worksNum: res.data.worksNum,
           headImageUrl: res.data.headImageUrl,
@@ -93,18 +113,14 @@ Component({
           phone: res.data.mobile,
         }
         this.setData(DATA);
-        APP.updateUserInfo(DATA);
+        this.properties.type === 'self' && APP.updateUserInfo(DATA);
       });
     },
-    // 获取我的投稿
-    getGlamourData() {
+    // 获取投稿
+    getWorksData(url, data) {
       api({
-        url: 'works/myWorks',
-        data: {
-          uid: APP.globalData.userInfo.uid,
-          token: APP.globalData.userInfo.token,
-          showSize: 6
-        }
+        url,
+        data
       }).then(res => {
         this.setData({
           glamourData: res.data.glamour,
@@ -112,15 +128,11 @@ Component({
         });
       });
     },
-    // 获取我的收藏
-    getChakaData() {
+    // 获取收藏
+    getCollectionData(url, data) {
       api({
-        url: 'collection/myCollections',
-        data: {
-          uid: APP.globalData.userInfo.uid,
-          token: APP.globalData.userInfo.token,
-          showSize: 6
-        }
+        url,
+        data
       }).then(res => {
         this.setData({
           cGlamourData: res.data.glamour,
@@ -133,6 +145,9 @@ Component({
         isFixed: e.detail.isFixed
       });
       // console.log(e.detail, this.data.opacity);
+    },
+    handleTapReturn() {
+      wx.navigateBack();
     }
   }
 })

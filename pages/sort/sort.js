@@ -30,14 +30,13 @@ Page({
       timeType: 0,
       sortType: 0,
     },
+    tagLabel: '标签',
     activeId: null,
 
   },
   canIUsePageContianer: wx.canIUse('page-container'),
+  needRefresh: false,
 
-  /**
-   * 生命周期函数--监听页面加载
-   */
   onLoad: function (options) {
     let resizableRPX = true;
     if (APP.globalData.deviceInfo.windowWidth >= 768) {
@@ -55,6 +54,14 @@ Page({
     });
   },
 
+  onShow() {
+    if (this.needRefresh) {
+      const COMPONENT = this.selectComponent('#scene');
+      COMPONENT.triggerRefresh();
+      this.needRefresh = false;
+    }
+  },
+
   // Tabs切换
   onTabChange(e) {
     let actived = new Set(this.data.actived);
@@ -62,6 +69,13 @@ Page({
     this.setData({
       active: e.detail.name,
       actived: [...actived]
+    });
+  },
+
+  // 切换标签事件
+  handleTapSelectTag() {
+    wx.navigateTo({
+      url: '/pages/selectTag/selectTag'
     });
   },
 
@@ -80,5 +94,22 @@ Page({
     const COMPONENT = this.selectComponent('#scene');
     COMPONENT.triggerRefresh();
   },
+
+  setTag(tagId, tagLabel) {
+    this.setData({
+      'sceneQuery.tagId': tagId,
+      tagLabel: tagLabel
+    });
+    this.needRefresh = true;
+  },
+
+  handleClearTag() {
+    this.setData({
+      'sceneQuery.tagId': 0,
+      tagLabel: '标签'
+    });
+    const COMPONENT = this.selectComponent('#scene');
+    COMPONENT.triggerRefresh();
+  }
 
 })

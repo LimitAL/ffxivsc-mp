@@ -50,6 +50,7 @@ Page({
       method: 'POST',
       data
     }).then(() => {
+      APP.resetCollection(this.data.type === 1 ? 'glamour' : 'chaka');
       wx.hideLoading();
       wx.navigateBack();
     }).catch(() => {

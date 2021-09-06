@@ -15,7 +15,8 @@
       <glamour-dropdown glamour-query="{{ glamourQuery }}" bind:change="handleGlamourDropdownChange" />
     </block>
     <block wx:else>
-      <chaka-dropdown scene-query="{{ sceneQuery }}" bind:change="handleChakaDropdownChange" />
+      <chaka-dropdown scene-query="{{ sceneQuery }}" tag-label="{{ tagLabel }}" bind:change="handleChakaDropdownChange"
+        bind:tapSelectTag="handleTapSelectTag" bind:clearTag="handleClearTag" />
     </block>
   </ffxivsc-custom-header>
   <!-- 页面1 - 幻化 -->
@@ -25,7 +26,7 @@
   </view>
   <!-- 页面2 - 摄影 -->
   <view hidden="{{ active !== 1 }}" wx:if="{{ wxs.show(1, actived) }}">
-    <Scene id="scene" headHeight=" {{ headHeight }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}"
+    <Scene id="scene" headHeight="{{ headHeight }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}"
       span="{{ span }}" url="chaka/filterChakaList" extra-data="{{ sceneQuery }}" />
   </view>
 </view>

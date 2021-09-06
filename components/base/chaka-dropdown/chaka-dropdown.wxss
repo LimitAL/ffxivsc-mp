@@ -1,1 +1,5 @@
 /* components/base/chaka-dropdown/chaka-dropdown.wxss */
+
+.vex-dropdown-item {
+  display: none;
+}

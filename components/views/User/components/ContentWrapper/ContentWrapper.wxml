@@ -21,5 +21,8 @@
         </view>
       </view>
     </navigator>
+    <view wx:if="{{ list.length === 0 }}" class="empty">
+      <van-empty description="啥也没有" />
+    </view>
   </view>
 </view>

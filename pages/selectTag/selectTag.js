@@ -115,10 +115,21 @@ Page({
     const NAME = e.currentTarget.dataset.name;
     const PAGES = getCurrentPages();
     const PrevPage = PAGES[PAGES.length - 2];
-    PrevPage.setData({
-      tagId: ID,
-      tagLabel: NAME
-    });
+    if (PrevPage.setTag) {
+      PrevPage.setTag(ID, NAME);
+    } else {
+      PrevPage.setData({
+        tagId: ID,
+        tagLabel: NAME
+      });
+    }
+    wx.navigateBack();
+  },
+
+  handleClear() {
+    const PAGES = getCurrentPages();
+    const PrevPage = PAGES[PAGES.length - 2];
+    PrevPage.setTag(0, '标签');
     wx.navigateBack();
   }
 })

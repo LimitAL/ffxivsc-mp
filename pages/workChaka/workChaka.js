@@ -4,6 +4,7 @@ const APP = getApp();
 
 Page({
   data: {
+    ready: false,
     headHeight: 40,
     list: [],
     finished: false,
@@ -17,16 +18,26 @@ Page({
   },
 
   onLoad: function (options) {
-
+    this.setData({
+      authorId: options.authorId,
+      ready: true
+    });
   },
 
   handleGetData(e) {
+    let url, data = Object.assign({
+      uid: APP.globalData.userInfo.uid,
+      token: APP.globalData.userInfo.token
+    }, e.detail, this.data.sceneQuery);
+    if (this.data.authorId) {
+      url = 'works/authorChakaList';
+      data.authorId = this.data.authorId;
+    } else {
+      url = 'works/myChakaList';
+    }
     api({
-      url: 'works/myChakaList',
-      data: Object.assign({
-        uid: APP.globalData.userInfo.uid,
-        token: APP.globalData.userInfo.token
-      }, e.detail, this.data.glamourQuery)
+      url,
+      data
     }).then(res => {
       this.setData({
         list: e.detail.page === 1 ? res.data.list : this.data.list.concat(res.data.list),

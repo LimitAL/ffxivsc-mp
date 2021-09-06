@@ -1,6 +1,7 @@
 import {
   api
 } from "../../../../utils/http";
+import { getElemHeight } from "../../../../utils/util";
 
 // pages/detail/components/DetailComponent.js
 const APP = getApp();
@@ -11,6 +12,16 @@ const URL = {
   glamour: 'glamour/glamourInfo',
   chaka: 'chaka/chakaInfo'
 };
+
+const GREAT_URL = {
+  glamour: 'great/greatGlamour',
+  chaka: 'great/greatChaka'
+};
+
+const COLL_URL = {
+  glamour: 'collection/collectionGlamour',
+  chaka: 'collection/collectionChaka'
+}
 
 Component({
   properties: {
@@ -27,6 +38,10 @@ Component({
     type: {
       type: String,
       value: 'glamour'
+    },
+    favorite: {
+      type: Array,
+      value: []
     }
   },
   data: {
@@ -35,31 +50,139 @@ Component({
     bottom: 0, // 浮窗底部偏移量
     position: 0, // 当前滑动位置[0:信息位][1:道具位]
     windowHeight: 750, // 设备高度
+    show: false, // 收藏夹选择面板
+    showAction: true, // 操作面板显示控制
+    popupHeight: 0, // 投稿信息元素高度
+    positonHeight: 0, // 有效位置
+    menuBtnBottom: 0,
   },
   lifetimes: {
     attached() {
       this.setData({
         windowHeight: APP.globalData.deviceInfo.windowHeight
       });
+      // 获取胶囊信息
+      const MenuBtnInfo = wx.getMenuButtonBoundingClientRect();
+      this.setData({
+        menuBtnBottom: MenuBtnInfo.bottom,
+      });
     }
   },
   methods: {
-    getData(id) { // 获取幻化详情数据
+    renderParams(id) { // 生成请求参数
       let data = {
-        uid: APP.globalData.userInfo.uid
+        uid: APP.globalData.userInfo.uid,
+        token: APP.globalData.userInfo.token
       };
       if (this.properties.type === 'glamour') {
-        data.glamourId = id;
+        data.glamourId = id || this.data.data.glamourId;
       } else {
-        data.chakaId = id;
+        data.chakaId = id || this.data.data.chakaId;
       }
+      return data;
+    },
+    renderReturn(data) { // 处理返回值（字段差异问题）
+      if (data.greatNumber || data.greatNum) {
+        data.greatNumber = data.greatNum || data.greatNumber;
+        data.greatStatus = data.greatStatus || data.greatState || 0;
+        Reflect.deleteProperty(data, 'greatNum');
+      }
+      if (data.shareNumber || data.shareNum) {
+        data.shareNumber = data.shareNum || data.shareNumber;
+        data.shareStatus = data.shareStatus || data.shareState || 0;
+        Reflect.deleteProperty(data, 'shareNum');
+      }
+      if (data.collectionNumber || data.collectionNum) {
+        data.collectionNumber = data.collectionNum || data.collectionNumber;
+        data.collectionStatus = data.collectionStatus || data.collectionState || 0;
+        Reflect.deleteProperty(data, 'collectionNum');
+      }
+      return data;
+    },
+    getData(id) { // 获取幻化详情数据
       api({
         url: URL[this.properties.type],
-        data
+        data: this.renderParams(id)
       }).then(res => {
         this.setData({
-          data: res.data
+          data: this.renderReturn(res.data)
+        }, () => {
+          getElemHeight('#popup-area', this).then(height => {
+            this.setData({
+              popupHeight: height,
+              positonHeight: APP.globalData.deviceInfo.windowHeight - height - this.data.menuBtnBottom,
+            });
+          });
         });
+      });
+    },
+    // 点赞
+    handleTapGreat() {
+      if (!APP.globalData.userInfo.uid) {
+        return wx.showModal({
+          content: '请先登录',
+          showCancel: false
+        });
+      }
+      wx.showLoading({
+        title: '正在处理'
+      });
+      api({
+        url: GREAT_URL[this.properties.type],
+        method: 'POST',
+        data: this.renderParams()
+      }).then(res => {
+        this.setData({
+          data: Object.assign(this.data.data, this.renderReturn(res.data))
+        }, wx.showToast.bind(this, {
+          title: res.message || '操作成功',
+        }));
+      }).catch(() => {
+        wx.hideLoading();
+      });
+    },
+    // 点击收藏
+    handleTapCollection() {
+      if (!APP.globalData.userInfo.uid) {
+        return wx.showModal({
+          content: '请先登录',
+          showCancel: false
+        });
+      }
+      if (this.data.data.collectionStatus === 1) {
+        this.handleTapCollectionAction({ currentTarget: { id: 0 } });
+      } else {
+        this.setData({
+          show: true
+        });
+      }
+    },
+    // 关闭收藏面板
+    onClose() {
+      this.setData({
+        show: false
+      });
+    },
+    // 收藏执行
+    handleTapCollectionAction(e) {
+      const ID = e.currentTarget.id;
+      wx.showLoading({
+        title: '正在处理'
+      });
+      api({
+        url: COLL_URL[this.properties.type],
+        method: 'POST',
+        data: Object.assign(this.renderParams(), { favoriteId: ID })
+      }).then(res => {
+        this.setData({
+          data: Object.assign(this.data.data, this.renderReturn(res.data)),
+          show: false
+        }, wx.showToast.bind(this, {
+          title: res.message || '操作成功',
+        }));
+        this.triggerEvent('collectionChange');
+      }).catch(() => {
+        wx.hideLoading();
       });
     },
     // swiper切换
@@ -74,40 +197,48 @@ Component({
     },
     // 滑动相关
     onTouchStart(e) {
-      startX = e.changedTouches[0].pageX;
-      startY = e.changedTouches[0].pageY;
+      if (this.properties.type === 'glamour') {
+        startX = e.changedTouches[0].pageX;
+        startY = e.changedTouches[0].pageY;
+      }
     },
     // onTouchmove
     onTouchmove(e) {
-      // 计算移动距离
-      const moveY = e.changedTouches[0].pageY - startY;
-      if (this.data.position === 0 && moveY < 0 && moveY >= -300) {
-        this.setData({
-          bottom: -moveY + (this.data.position * APP.globalData.deviceInfo.windowHeight)
-        });
-      }
-      if (this.data.position === 1 && moveY > 0 && moveY <= 300) {
-        this.setData({
-          bottom: -moveY + (this.data.position * APP.globalData.deviceInfo.windowHeight)
-        });
+      if (this.properties.type === 'glamour') {
+        // 计算移动距离
+        const moveY = e.changedTouches[0].pageY - startY;
+        if (this.data.position === 0 && moveY < 0 && moveY >= -300) {
+          this.setData({
+            bottom: -moveY + (this.data.position * this.data.positonHeight)
+          });
+        }
+        if (this.data.position === 1 && moveY > 0 && moveY <= 300) {
+          this.setData({
+            bottom: -moveY + (this.data.position * this.data.positonHeight)
+          });
+        }
       }
     },
     // onTouchEnd
-    onTouchEnd(e) {
-      if (
-        (this.data.position === 0 && this.data.bottom >= 100) ||
-        (this.data.position === 1 && this.data.bottom >= APP.globalData.deviceInfo.windowHeight - 100)
-      ) {
-        this.setData({
-          bottom: APP.globalData.deviceInfo.windowHeight,
-          position: 1
-        })
-      } else {
-        this.setData({
-          bottom: 0,
-          position: 0
-        });
+    onTouchEnd() {
+      if (this.properties.type === 'glamour') {
+        if (
+          (this.data.position === 0 && this.data.bottom >= 100) ||
+          (this.data.position === 1 && this.data.bottom >= APP.globalData.deviceInfo.windowHeight - 100)
+        ) {
+          this.setData({
+            bottom: this.data.positonHeight,
+            showAction: false,
+            position: 1
+          })
+        } else {
+          this.setData({
+            bottom: 0,
+            showAction: true,
+            position: 0
+          });
+        }
       }
-    }
+    },
   }
 })

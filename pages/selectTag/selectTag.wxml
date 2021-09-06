@@ -1,5 +1,5 @@
 <!--pages/selectTag/selectTag.wxml-->
-<view class="wrapper flex-col">
+<view class="flex-col">
   <van-search value="{{ key }}" placeholder="请搜索标签关键字" use-action-slot bind:search="handleSearch"
     bind:change="handleKeyChange">
     <van-button slot="action" size="small" round type="info" bind:click="handleTapSearch">搜索</van-button>
@@ -51,8 +51,9 @@
     </view>
   </van-cell>
 
-  <view class="fixed-btn">
-    <van-button type="info" round block>创建标签</van-button>
+  <!-- <view class="fixed-btn">
+    <van-button type="info" round block style="margin: 10px 0;">创建标签</van-button>
+    <van-button type="info" round block bind:click="handleClear">清空选择</van-button>
     <view class="apple-safe-bottom"></view>
-  </view>
+  </view> -->
 </view>
