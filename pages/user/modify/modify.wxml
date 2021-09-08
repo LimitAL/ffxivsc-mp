@@ -1,0 +1,16 @@
+<!--pages/user/modify/modify.wxml-->
+<page-meta>
+  <navigation-bar title="修改个人信息" />
+</page-meta>
+
+<ffxivsc-label-layout class="container" title="{{ base.title }}" subTitle="{{ base.message }}">
+  <view class="control flex-col">
+    <!-- <ffxivsc-input label="收藏夹名称" placeholder="请输入收藏夹名称" bind:input="handleInput" labelWidth="{{ 60 }}"
+      max-length="{{ 16 }}" value="{{ value }}" /> -->
+    <van-field type="{{ base.type }}" class="field" placeholder="{{ placeholder }}" maxlength="{{ base.maxLength }}"
+      bind:change="handleInput" value="{{ value }}" autosize="{{ { maxHeight: 100, minHeight: 50 }  }}"
+      show-word-limit />
+    <van-button block round class="action-btn" type="info" bind:click="handleSubmit" loading="{{ loading }}">保存
+    </van-button>
+  </view>
+</ffxivsc-label-layout>

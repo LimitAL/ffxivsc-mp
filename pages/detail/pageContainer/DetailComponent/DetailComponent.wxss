@@ -114,7 +114,6 @@
   bottom: -5px;
   left: 50%;
   transform: translateX(-50%);
-  color: #f00;
 }
 
 .popup-footer {

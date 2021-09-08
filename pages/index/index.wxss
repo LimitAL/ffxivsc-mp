@@ -12,3 +12,7 @@
   padding: 0 4px;
   background-color: var(--background-color-secondary);
 }
+
+.swiper{
+  width: 100vw;
+}

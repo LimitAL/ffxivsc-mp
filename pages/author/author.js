@@ -5,6 +5,7 @@ Page({
   },
 
   onLoad: function (options) {
+    console.log(options);
     this.setData({
       uid: options.id
     });

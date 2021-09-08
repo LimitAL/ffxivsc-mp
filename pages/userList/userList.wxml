@@ -1,0 +1,38 @@
+<!--pages/userList/userList.wxml-->
+<view class="contianer">
+  <van-tabs active="{{ page }}" bind:change="onTabChange" class="van-tabs">
+    <van-tab title="关注" name="{{ 1 }}"></van-tab>
+    <van-tab title="粉丝" name="{{ 2 }}"></van-tab>
+    <van-tab title="黑名单" name="{{ 3 }}" wx:if="{{ isSelf }}"></van-tab>
+  </van-tabs>
+  <swiper style="height: calc(100vh - {{ headHeight }}px);" current="{{ page - 1 }}" bindchange="handleSwiperChange">
+    <swiper-item>
+      <ffxivsc-scroll-view class="scroll-view-fork" bind:onload="handleGetDataFork" finished="{{ fork.finished }}"
+        empty="{{ fork.empty }}">
+        <van-cell wx:for="{{ fork.list }}" wx:key="index" title="{{ item.name }}" use-label-slot center is-link
+          url="/pages/author/author?id={{ item.userId }}">
+          <image slot="icon" class="image" src="{{ item.avatar }}" />
+          <view slot="label" class="vex-cell-value van-ellipsis">{{ item.signature }}</view>
+        </van-cell>
+      </ffxivsc-scroll-view>
+    </swiper-item>
+    <swiper-item>
+      <ffxivsc-scroll-view class="scroll-view-fans" bind:onload="handleGetDataFans" finished="{{ fans.finished }}"
+        empty="{{ fans.empty }}">
+        <van-cell wx:for="{{ fans.list }}" wx:key="index" title="{{ item.name }}" use-label-slot center is-link
+          url="/pages/author/author?id={{ item.userId }}">
+          <image slot="icon" class="image" src="{{ item.avatar }}" />
+          <view slot="label" class="vex-cell-value van-ellipsis">{{ item.signature }}</view>
+        </van-cell>
+      </ffxivsc-scroll-view>
+    </swiper-item>
+    <swiper-item wx:if="{{ isSelf }}">
+      <ffxivsc-scroll-view class="scroll-view-black" bind:onload="handleGetDataBlack" finished="{{ black.finished }}"
+        empty="{{ black.empty }}">
+        <van-cell wx:for="{{ black.list }}" wx:key="index" title="{{ item.name }}" center>
+          <image slot="icon" class="image" src="{{ item.avatar }}" />
+        </van-cell>
+      </ffxivsc-scroll-view>
+    </swiper-item>
+  </swiper>
+</view>

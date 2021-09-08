@@ -1,4 +1,5 @@
 // app.js
+import 'umtrack-wx';
 import field from './configs/field';
 import {
   getColSpan
@@ -10,6 +11,17 @@ const ENV = wx.getAccountInfoSync();
 const CHECK = ENV.miniProgram.envVersion === 'develop' ? false : true;
 
 App({
+  umengConfig: {
+    appKey: '613821f43776cb0e717b458d', //由友盟分配的APP_KEY
+    // 使用Openid进行统计，此项为false时将使用友盟+uuid进行用户统计。
+    // 使用Openid来统计微信小程序的用户，会使统计的指标更为准确，对系统准确性要求高的应用推荐使用Openid。
+    useOpenid: true,
+    // 使用openid进行统计时，是否授权友盟自动获取Openid，
+    // 如若需要，请到友盟后台"设置管理-应用信息"(https://mp.umeng.com/setting/appset)中设置appId及secret
+    autoGetOpenid: true,
+    debug: false, //是否打开调试模式
+    uploadUserInfo: true // 自动上传用户信息，设为false取消上传，默认为false
+  },
   globalData: {
     userInfo: { // 用户基本信息
       token: '',
@@ -25,7 +37,12 @@ App({
       worksNum: 0,
       headImageUrl: 'http://static.arinsinfinity.com/ffxiv/ffxivsc/H87b0eeeb4c3344d6a908bda4947f578cg.jpg',
       name: '',
-      signature: ''
+      nickname: '',
+      homePage: '',
+      worldId: 0,
+      characterName: '',
+      signature: '',
+      isDownload: 0
     },
     collection: { // 用户收藏夹
       _glamour: false,
@@ -33,7 +50,6 @@ App({
       _chaka: false,
       chaka: []
     },
-    collectionChaka: [], // 用户收藏夹
     deviceInfo: {
       deviceOrientation: 'portrait', // 屏幕方向
       windowWidth: 375, // 设备窗口宽度

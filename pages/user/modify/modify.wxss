@@ -1,0 +1,9 @@
+/* pages/user/modify/modify.wxss */
+
+.field {
+  --cell-background-color: var(--background-color-secondary);
+}
+
+.action-btn{
+  margin-top: 50px;
+}

@@ -1,5 +1,30 @@
 <view class="wrapper">
-  <van-search placeholder="请输入搜索关键字" use-action-slot>
-    <van-button slot="action" size="small" round type="info">搜索</van-button>
+  <van-search placeholder="请输入搜索关键字" value="{{ key }}" bind:change="handleSearchChange" bind:search="handleSearch"
+    use-action-slot>
+    <van-button slot="action" size="small" round type="info" bind:click="handleSearch">搜索</van-button>
   </van-search>
+
+  <view class="flex-col" wx:if="{{ !globalEmpty }}">
+    <view class="flex-col">
+      <view class="block flex-row flex-align-center">
+        <view class="block-header">道具</view>
+        <navigator url="/pages/search/item/item?key={{ key }}">查看更多
+          <van-icon name="arrow" />
+        </navigator>
+      </view>
+      <view class="block-content flex-col">
+        <van-cell wx:for="{{ itemList }}" wx:key="itemId" title="{{ item.itemName }}" is-link center
+          url="/pages/search/glamourByItem/glamourByItem?key={{ item.itemName }}">
+          <image slot="icon" class="item-icon" src="https://img.ffxivsc.cn/FFxivSCImage/zh/{{ item.itemName }}.png" />
+        </van-cell>
+        <view wx:if="{{ list.length === 0 }}" class="empty">
+          <van-empty description="啥也没有" />
+        </view>
+      </view>
+    </view>
+
+    <ContentWrapper list="{{ glamourList }}" title="幻化" navigator="/pages/search/glamour/glamour?key={{ key }}" />
+    <ContentWrapper list="{{ chakaList }}" title="摄影" type="chaka" mkey="chakaId" idStr="chakaId" height="250rpx"
+      navigator="/pages/search/scene/scene?key={{ key }}" fit="cover" />
+  </view>
 </view>

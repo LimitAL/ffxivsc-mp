@@ -1,66 +1,64 @@
 // pages/search/glamour/glamour.js
+import { api } from "../../../utils/http";
+const APP = getApp();
+
 Page({
-
-  /**
-   * 页面的初始数据
-   */
   data: {
-
+    key: '',
+    ready: false,
+    authorId: '',
+    headHeight: 40,
+    list: [],
+    finished: false,
+    empty: false,
+    glamourQuery: {
+      jobId: 0, // 职业ID
+      jobType: 0, // 职业类型
+      raceId: 0, // 种族ID
+      sexId: 0, // 性别ID
+      timeType: 0, // 时间排序方式 1二十四小时 2本周 3本月 默认0
+      sortType: 0, // 排序方式 0时间 1收藏 2点赞 默认0
+    },
   },
 
-  /**
-   * 生命周期函数--监听页面加载
-   */
   onLoad: function (options) {
-
+    wx.setNavigationBarTitle({
+      title: options.key,
+    });
+    this.setData({
+      key: options.key,
+      ready: true
+    });
   },
 
-  /**
-   * 生命周期函数--监听页面初次渲染完成
-   */
-  onReady: function () {
-
+  handleGetData(e) {
+    api({
+      url: 'search/searchGlamourList',
+      data: Object.assign({
+        uid: APP.globalData.userInfo.uid,
+        keyword: this.data.key
+      }, e.detail, this.data.glamourQuery)
+    }).then(res => {
+      this.setData({
+        list: e.detail.page === 1 ? res.data.list : this.data.list.concat(res.data.list),
+        finished: res.data.isLastPage,
+        empty: e.detail.page === 1 && res.data.list.length === 0
+      }, () => {
+        const scroll = this.selectComponent('.scroll-view');
+        scroll.loadingFinished();
+      });
+    });
   },
 
-  /**
-   * 生命周期函数--监听页面显示
-   */
-  onShow: function () {
-
+  handleGlamourDropdownChange(e) {
+    this.setData({
+      glamourQuery: e.detail
+    });
+    this.triggerRefresh();
   },
 
-  /**
-   * 生命周期函数--监听页面隐藏
-   */
-  onHide: function () {
-
-  },
-
-  /**
-   * 生命周期函数--监听页面卸载
-   */
-  onUnload: function () {
-
-  },
-
-  /**
-   * 页面相关事件处理函数--监听用户下拉动作
-   */
-  onPullDownRefresh: function () {
-
-  },
-
-  /**
-   * 页面上拉触底事件的处理函数
-   */
-  onReachBottom: function () {
-
-  },
-
-  /**
-   * 用户点击右上角分享
-   */
-  onShareAppMessage: function () {
-
+  triggerRefresh() {
+    const scroll = this.selectComponent('.scroll-view');
+    scroll.customRefresh();
   }
 })

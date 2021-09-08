@@ -18,6 +18,10 @@ Page({
     raceOptions: RACE,
     sexShow: false,
     sexOptions: SEX,
+    search: {
+      item: '',
+      color: ''
+    },
     /* 参数 */
     draftId: 0, // 草稿ID
     items: {},
@@ -156,6 +160,9 @@ Page({
     this.setData({
       loading: true
     });
+    wx.showLoading({
+      title: '正在搜索',
+    });
     api({
       url: 'search/searchItemList',
       data: {
@@ -163,6 +170,7 @@ Page({
         keyword: e.detail,
         category: this.data.currentOpretion,
         classJob: this.data.jobClassJob,
+        searchType: e.currentTarget.dataset.id,
         page: 1,
         pageSize: 20
       }
@@ -179,17 +187,37 @@ Page({
           icon: 'none'
         });
       }
+      wx.hideLoading();
+    }).catch(() => {
+      wx.hideLoading();
     });
   },
 
   // 点击确认切换道具
   handleTapItem(e) {
+    const SEARCH = this.data.search;
+    SEARCH[e.currentTarget.dataset.key] = e.currentTarget.dataset.name;
+    this.setData({
+      search: SEARCH,
+      list: [],
+      finished: false,
+      empty: false,
+      loading: false,
+    });
+  },
+
+  // 确认道具、染剂
+  handleTapConfirm() {
     let items = this.data.items;
     items[this.data.currentOpretion] = {
-      name: e.currentTarget.dataset.name,
-      color: ''
-    }
-    this.setData({ items, currentOpretion: '' });
+      name: this.data.search.item,
+      color: this.data.search.color
+    };
+    this.setData({
+      items,
+      currentOpretion: '',
+      search: { item: '', color: '' }
+    });
   },
 
   // 点击打开装备、染剂搜索弹层

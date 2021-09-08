@@ -1,2 +1,23 @@
 <!--pages/search/scene/scene.wxml-->
-<text>pages/search/scene/scene.wxml</text>
+<view class="wrapper">
+  <chaka-dropdown scene-query="{{ sceneQuery }}" bind:change="handleChakaDropdownChange" />
+  <ffxivsc-scroll-view wx:if="{{ ready }}" class="scroll-view" headHeight="{{ headHeight }}" bind:onload="handleGetData"
+    finished="{{ finished }}" empty="{{ empty }}">
+    <view class="block-content flex-row">
+      <navigator class="content-item" wx:for="{{ list }}" wx:key="chakaId"
+        url="/pages/detail/detail?id={{ item.chakaId }}&type=chaka">
+        <van-image custom-class="vex-image" image-class="vex-image-class" src="{{ item.images.imageUrl }}" fit="cover"
+          width="250rpx" height="250rpx" />
+        <view class="content-info flex-row">
+          <view>
+            <van-icon name="like-o" />
+            <text>{{ item.greatNum }}</text>
+          </view>
+          <view wx:if="{{ item.isVisible !== 1 }}">
+            <van-icon name="clock-o" />
+          </view>
+        </view>
+      </navigator>
+    </view>
+  </ffxivsc-scroll-view>
+</view>

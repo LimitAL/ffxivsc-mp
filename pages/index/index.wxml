@@ -8,31 +8,34 @@
     <navigator slot="before" url="/pages/search/main/main">
       <van-icon name="search" size="20px"></van-icon>
     </navigator>
-    <van-tabs active="{{ active }}" bind:change="onTabChange" line-width="20px">
+    <van-tabs active="{{ active }}" bind:change="onTabChange" line-width="20px" swipeable animated>
       <!-- <van-tab title="推荐" title-style="{{ active === 0 ? 'font-size:14px' : '' }}"></van-tab> -->
       <van-tab title="幻化" title-style="{{ active === 1 ? 'font-size:14px' : '' }}" name="{{ 1 }}"></van-tab>
       <van-tab title="摄影" title-style="{{ active === 2 ? 'font-size:14px' : '' }}" name="{{ 2 }}"></van-tab>
       <van-tab title="活动" title-style="{{ active === 3 ? 'font-size:14px' : '' }}" name="{{ 3 }}"></van-tab>
     </van-tabs>
   </ffxivsc-custom-header>
-  <!-- 页面1 - 推荐 -->
-  <view hidden="{{ active !== 0 }}" wx:if="{{ wxs.show(0, actived) }}">
+  <swiper class="swiper" style="height:calc(100vh - {{ headHeight }}px)" current="{{ active - 1 }}"
+    bindchange="handleSwiperChange">
+    <!-- 页面1 - 推荐 -->
+    <!-- <view hidden="{{ active !== 0 }}" wx:if="{{ wxs.show(0, actived) }}">
     <Home headHeight=" {{ headHeight }}" />
-  </view>
-  <!-- 页面2 - 幻化 -->
-  <view hidden="{{ active !== 1 }}" wx:if="{{ wxs.show(1, actived) }}" class="glamour-wrapper">
-    <Glamour headHeight=" {{ headHeight }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}"
-      bind:onTapItem="handleTapGlamourItem" />
-  </view>
-  <!-- 页面3 - 摄影 -->
-  <view hidden="{{ active !== 2 }}" wx:if="{{ wxs.show(2, actived) }}">
-    <Scene headHeight=" {{ headHeight }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}"
-      span="{{ span }}" />
-  </view>
-  <!-- 页面4 - 活动 -->
-  <view hidden="{{ active !== 3 }}" wx:if="{{ wxs.show(3, actived) }}">
-    <Activity headHeight=" {{ headHeight }}" />
-  </view>
+  </view> -->
+    <!-- 页面2 - 幻化 -->
+    <swiper-item class="glamour-wrapper swiper-item">
+      <Glamour headHeight="{{ headHeight }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}"
+        bind:onTapItem="handleTapGlamourItem" />
+    </swiper-item>
+    <!-- 页面3 - 摄影 -->
+    <swiper-item class="swiper-item">
+      <Scene wx:if="{{ wxs.show(2, actived) }}" headHeight="{{ headHeight }}" resizable="{{ resizable }}"
+        resizableRPX="{{ resizableRPX }}" span="{{ span }}" />
+    </swiper-item>
+    <!-- 页面4 - 活动 -->
+    <swiper-item class="swiper-item">
+      <Activity wx:if="{{ wxs.show(3, actived) }}" headHeight="{{ headHeight }}" />
+    </swiper-item>
+  </swiper>
 </view>
 
 <page-container wx:if="{{ canIUsePageContianer }}" show="{{ pageContainerShow }}" custom-style="height:100%">

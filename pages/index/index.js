@@ -41,6 +41,11 @@ Page({
     });
   },
 
+  // Swiper切换
+  handleSwiperChange(e) {
+    this.onTabChange({ detail: { name: e.detail.current + 1 } });
+  },
+
   // 窗口尺寸变更事件
   onResize(res) {
     console.log('resize', res);

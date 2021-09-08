@@ -60,3 +60,16 @@
 .item-picker-scroll-view {
   height: calc(100vh - 81px);
 }
+
+.item-icon {
+  margin-right: 10px;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+}
+
+.item-color {
+  border-radius: 4px;
+  height: 10px;
+  width: 100px;
+}

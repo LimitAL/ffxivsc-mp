@@ -12,5 +12,5 @@
     <van-cell title="版本" isLink bind:click="handleTapText" />
     <van-cell title="关于我们" isLink bind:click="handleTapText" />
   </van-cell-group>
-  <view class="exit-btn" bindtap="handleTapText">退出登录</view>
+  <view class="exit-btn" bindtap="handleTapExit">退出登录</view>
 </view>

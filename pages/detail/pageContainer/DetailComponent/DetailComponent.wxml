@@ -47,9 +47,11 @@
   <!-- 右侧功能区域 -->
   <view class="popup-right flex-col flex-align-center" wx:if="{{ showAction }}">
     <!-- 作者信息 -->
-    <navigator class="popup-right-action flex-col flex-align-center" url="/pages/author/author?id={{ data.uid }}">
+    <navigator class="popup-right-action flex-col flex-align-center"
+      url="/pages/author/author?id={{ data.uid || data.userId }}">
       <image class="avatar" src="{{ data.avatar }}" />
-      <van-icon class="fork-status-icon" name="{{ data.forkStatus === 0 ? 'add' : 'exchange' }}" size="16px" />
+      <van-icon class="fork-status-icon" name="{{ data.forkStatus === 0 ? 'add' : 'exchange' }}" size="16px"
+        wx:if="{{ data.forkStatus !== 1 }}" color="{{ data.forkStatus === 0 ? '#f00' : '#0dc160' }}" />
     </navigator>
     <!-- 分享 -->
     <view class="popup-right-action flex-col flex-align-center">
@@ -75,9 +77,11 @@
   <!-- 悬浮框 - 道具 -->
   <view class="popup-items flex-col flex-align-center" hidden="{{ popupHeight === 0 }}"
     style="top:  {{ position === 0 ? (windowHeight + popupHeight + bottom) : (windowHeight - positonHeight + 30) }}px">
-    <scroll-view class="popup-scroll-view" style="height: {{ windowHeight - (popupHeight + menuBtnBottom) }}px;" scroll-y>
+    <scroll-view class="popup-scroll-view" style="height: {{ windowHeight - (popupHeight + menuBtnBottom) }}px;"
+      scroll-y>
       <van-cell class="item-cell" custom-class="vex-cell-class" wx:for="{{ data.item }}" wx:key="category"
-        title="{{ item.name }}" value="{{ item.label }}" is-link center use-label-slot>
+        title="{{ item.name }}" value="{{ item.label }}" is-link center use-label-slot
+        url="/pages/search/glamourByItem/glamourByItem?key={{ item.name }}">
         <image slot="icon" class="item-icon" src="https://img.ffxivsc.cn/FFxivSCImage/zh/{{ item.name }}.png" />
         <view slot="label" class="flex-row flex-align-center" wx:if="{{ item.color }}">
           <view class="color" style="background-color: {{ item.colorCode }};"></view>

@@ -1,6 +1,7 @@
 import {
   api
 } from "../../../utils/http";
+import Dialog from '../../../miniprogram_npm/@vant/weapp/dialog/dialog';
 const APP = getApp();
 
 // components/views/User/User.js
@@ -27,6 +28,7 @@ Component({
     menuBtnHeight: 24,
     isFixed: false,
     active: 0,
+    blackState: 0,
     // 个人信息
     avatar: '',
     beCollectionNum: 0,
@@ -69,7 +71,6 @@ Component({
           worksNum: APP.globalData.userInfo.worksNum,
           headImageUrl: APP.globalData.userInfo.headImageUrl,
           name: APP.globalData.userInfo.name,
-          signature: APP.globalData.userInfo.signature
         });
         this.setData(params);
         this.getBaseInfo({
@@ -111,6 +112,14 @@ Component({
           signature: res.data.signature,
           email: res.data.email,
           phone: res.data.mobile,
+          blackState: res.data.blackState,
+          nickname: res.data.nickname,
+          worldId: res.data.worldId,
+          characterName: res.data.characterName,
+          homePage: res.data.homePage,
+          nickname: res.data.nickname,
+          signature: res.data.signature,
+          isDownload: res.data.isDownload
         }
         this.setData(DATA);
         this.properties.type === 'self' && APP.updateUserInfo(DATA);
@@ -138,6 +147,65 @@ Component({
           cGlamourData: res.data.glamour,
           cChakaData: res.data.chaka
         });
+      });
+    },
+    // 关注交互
+    handleTapFork() {
+      wx.showLoading({
+        title: '正在处理',
+      });
+      api({
+        url: 'user/fork',
+        method: 'POST',
+        data: {
+          uid: APP.globalData.userInfo.uid,
+          token: APP.globalData.userInfo.token,
+          authorId: this.properties.authorId,
+        }
+      }).then(res => {
+        this.setData({
+          forkState: res.data.currentForkStatus
+        }, wx.showToast.bind(this, {
+          title: res.message || '操作成功',
+        }));
+      }).catch(() => {
+        wx.hideLoading();
+      });
+    },
+    // 黑名单交互
+    handleTapBlack() {
+      if (this.data.blackState === 0) {
+        Dialog.confirm({
+          title: '拉黑用户',
+          message: '确定要拉黑此人吗？',
+          context: this
+        }).then(() => {
+          this.sendBlackStateSwitch();
+        });
+      } else {
+        this.sendBlackStateSwitch();
+      }
+    },
+    sendBlackStateSwitch() {
+      wx.showLoading({
+        title: '正在处理',
+      });
+      api({
+        url: 'user/black',
+        method: 'POST',
+        data: {
+          uid: APP.globalData.userInfo.uid,
+          token: APP.globalData.userInfo.token,
+          authorId: this.properties.authorId,
+        }
+      }).then(res => {
+        this.setData({
+          blackState: res.data.currentBlackStatus
+        }, wx.showToast.bind(this, {
+          title: res.message || '操作成功',
+        }));
+      }).catch(() => {
+        wx.hideLoading();
       });
     },
     handleStickyScroll(e) { // 滚动事件

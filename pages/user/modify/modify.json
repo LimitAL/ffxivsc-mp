@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "修改个人信息",
+  "usingComponents": {
+    "ffxivsc-label-layout": "/components/basic/ffxivsc-label-layout/ffxivsc-label-layout",
+    "van-field": "@vant/weapp/field/index",
+    "van-button": "@vant/weapp/button/index"
+  }
+}

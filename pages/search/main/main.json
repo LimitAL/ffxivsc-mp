@@ -1,7 +1,10 @@
 {
   "navigationBarTitleText": "搜索",
   "usingComponents": {
+    "ContentWrapper": "/components/views/User/components/ContentWrapper/ContentWrapper",
     "van-search": "@vant/weapp/search/index",
-    "van-button": "@vant/weapp/button/index"
+    "van-button": "@vant/weapp/button/index",
+    "van-cell": "@vant/weapp/cell/index",
+    "van-icon": "@vant/weapp/icon/index"
   }
 }

@@ -1,1 +1,17 @@
 /* pages/search/main/main.wxss */
+
+.block {
+  justify-content: space-between;
+  padding: 8px 16px;
+}
+
+.block-content {
+  flex-wrap: wrap;
+}
+
+.item-icon {
+  margin-right: 10px;
+  border-radius: 50%;
+  height: 30px;
+  width: 30px;
+}

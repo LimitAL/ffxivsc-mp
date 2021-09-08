@@ -22,6 +22,6 @@
   <!-- <button catchtap='upload'>确定</button> -->
   <view>点击裁剪框中间确认</view>
   <view class="button">
-    <van-button round block type="info" bind:click="clickcut">确认上传</van-button>
+    <!-- <van-button round block type="info" bind:click="clickcut">确认上传</van-button> -->
   </view>
 </view>

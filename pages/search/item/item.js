@@ -1,66 +1,57 @@
 // pages/search/item/item.js
+import { api } from "../../../utils/http";
+const APP = getApp();
+
 Page({
-
-  /**
-   * 页面的初始数据
-   */
   data: {
-
+    key: '',
+    ready: false,
+    authorId: '',
+    headHeight: 40,
+    list: [],
+    finished: false,
+    empty: false,
   },
 
-  /**
-   * 生命周期函数--监听页面加载
-   */
   onLoad: function (options) {
-
+    wx.setNavigationBarTitle({
+      title: options.key,
+    });
+    this.setData({
+      key: options.key,
+      ready: true
+    });
   },
 
-  /**
-   * 生命周期函数--监听页面初次渲染完成
-   */
-  onReady: function () {
-
+  handleGetData(e) {
+    api({
+      url: 'search/searchItemList',
+      data: Object.assign({
+        uid: APP.globalData.userInfo.uid,
+        keyword: this.data.key,
+        searchType: -1
+      }, e.detail)
+    }).then(res => {
+      this.setData({
+        list: e.detail.page === 1 ? res.data.list : this.data.list.concat(res.data.list),
+        finished: res.data.isLastPage,
+        empty: e.detail.page === 1 && res.data.list.length === 0
+      }, () => {
+        const scroll = this.selectComponent('.scroll-view');
+        scroll.loadingFinished();
+      });
+    });
   },
 
-  /**
-   * 生命周期函数--监听页面显示
-   */
-  onShow: function () {
-
+  handleGlamourDropdownChange(e) {
+    this.setData({
+      glamourQuery: e.detail
+    });
+    this.triggerRefresh();
   },
 
-  /**
-   * 生命周期函数--监听页面隐藏
-   */
-  onHide: function () {
-
-  },
-
-  /**
-   * 生命周期函数--监听页面卸载
-   */
-  onUnload: function () {
-
-  },
-
-  /**
-   * 页面相关事件处理函数--监听用户下拉动作
-   */
-  onPullDownRefresh: function () {
-
-  },
-
-  /**
-   * 页面上拉触底事件的处理函数
-   */
-  onReachBottom: function () {
-
-  },
-
-  /**
-   * 用户点击右上角分享
-   */
-  onShareAppMessage: function () {
-
+  triggerRefresh() {
+    const scroll = this.selectComponent('.scroll-view');
+    scroll.customRefresh();
   }
 })

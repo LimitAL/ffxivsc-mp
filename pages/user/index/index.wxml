@@ -2,19 +2,23 @@
 <view class="wrapper flex-col">
   <van-cell-group custom-class="vex-cell-group">
     <van-cell title="头像" center is-link bind:click="handleTapTest">
-      <image class="avatar" src="{{ avatar }}" />
+      <image class="avatar" src="{{ params.avatar }}" />
     </van-cell>
   </van-cell-group>
   <van-cell-group custom-class="vex-cell-group">
-    <van-cell title="昵称" is-link value="{{ name }}" bind:click="handleTapTest" />
-    <van-cell title="签名" is-link value="{{ signature }}" value-class="vex-cell-value" bind:click="handleTapTest" />
+    <van-cell title="昵称" is-link value="{{ params.nickname }}" url="/pages/user/modify/modify?key=nickname" />
+    <van-cell title="签名" is-link value="{{ params.signature }}" value-class="vex-cell-value"
+      url="/pages/user/modify/modify?key=signature" />
   </van-cell-group>
   <van-cell-group custom-class="vex-cell-group">
-    <van-cell title="服务器" is-link bind:click="handleTapTest" />
-    <van-cell title="角色名" is-link bind:click="handleTapTest" />
+    <van-cell title="服务器" is-link value="{{ params.worldName }}" bind:click="handleTapTest" />
+    <van-cell title="角色名" is-link value="{{ params.characterName }}" bind:click="handleTapTest" />
   </van-cell-group>
   <van-cell-group custom-class="vex-cell-group">
-    <van-cell title="微博" is-link bind:click="handleTapTest" />
-    <van-cell title="QQ" is-link bind:click="handleTapTest" />
+    <van-cell title="图片是否允许被下载" center bind:click="handleTapTest">
+      <van-switch checked="{{ params.isDownload === 1 }}" size="24px" bind:change="onDownloadChange" />
+    </van-cell>
+    <!-- <van-cell title="微博" is-link bind:click="handleTapTest" />
+    <van-cell title="QQ" is-link bind:click="handleTapTest" /> -->
   </van-cell-group>
 </view>
