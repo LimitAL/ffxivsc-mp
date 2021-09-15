@@ -4,8 +4,10 @@
     <view slot="left" class="flex-row flex-align-center">
       <block wx:if="{{ type === 'self' }}">
         <navigator url="/pages/settings/setting/setting">
-          <!-- <van-icon custom-class="vex-nav-icon" name="plus" size="20px" /> -->
           <van-icon custom-class="vex-nav-icon" name="setting-o" size="20px" color="#fff" />
+        </navigator>
+        <navigator url="/pages/search/main/main">
+          <van-icon custom-class="vex-nav-icon" name="plus" size="20px" color="#fff" />
         </navigator>
       </block>
       <!-- <van-button size="mini" type="info" wx:else>关注</van-button> -->
