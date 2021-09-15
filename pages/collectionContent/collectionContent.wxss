@@ -1,6 +1,7 @@
 /* pages/collectionContent/collectionContent.wxss */
 
 .block-content {
+  justify-items: flex-start;
   flex-wrap: wrap;
 }
 

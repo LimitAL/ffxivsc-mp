@@ -17,8 +17,8 @@
           </view>
         </view> -->
         <van-image custom-class="vex-image" image-class="vex-image-class"
-          src="{{ item.coverUrl || item.images.imageUrl }}" fit="{{ type === 1 ? 'widthFix' : 'cover' }}" width="250rpx"
-          height="{{ type === 1 ? null : '250rpx' }}" />
+          src="{{ item.coverUrl || item.images.imageUrl }}" fit="{{ type === 1 ? 'fill' : 'cover' }}" width="250rpx"
+          height="{{ type === 1 ? '444.444rpx' : '250rpx' }}" />
         <view class="content-info flex-row">
           <view>
             <van-icon name="like-o" />
