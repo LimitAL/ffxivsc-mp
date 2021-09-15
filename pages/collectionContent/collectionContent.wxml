@@ -22,7 +22,7 @@
         <view class="content-info flex-row">
           <view>
             <van-icon name="like-o" />
-            <text>{{ item.greatNum }}</text>
+            <text>{{ item.greatNum || item.greatNumber || 0 }}</text>
           </view>
           <view wx:if="{{ item.isVisible !== 1 }}">
             <van-icon name="clock-o" />
