@@ -2,7 +2,7 @@
 <wxs src="/utils/utils.wxs" module="wxs" />
 <view class="wrapper" wx:if="{{ uid }}">
   <ffxivsc-custom-header id="ffxivsc-custom-header">
-    <van-icon slot="before" name="delete-o" size="20px" wx:if="{{ active === 1 }}"></van-icon>
+    <van-icon slot="before" name="delete-o" size="20px" wx:if="{{ active === 1 }}" bind:click="handleClickClear"></van-icon>
     <view class="top-tabbar" slot="title">
       <!-- <van-tabs active="{{ active }}" bind:change="onTabChange" line-width="20px">
         <van-tab title="动态" title-style="{{ active === 0 ? 'font-size:14px' : '' }}" name="{{ 0 }}"></van-tab>

@@ -47,5 +47,12 @@ Page({
       active: e.detail.name,
       actived: [...actived]
     });
+  },
+  // 清空已读消息
+  handleClickClear() {
+    wx.showToast({
+      title: '暂时不存在的功能……',
+      icon: 'none'
+    });
   }
 })
