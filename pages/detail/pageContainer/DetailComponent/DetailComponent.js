@@ -164,7 +164,8 @@ Component({
         });
       }
       wx.showLoading({
-        title: '正在处理'
+        title: '正在处理',
+        mask: true
       });
       api({
         url: GREAT_URL[this.properties.type],
@@ -206,7 +207,8 @@ Component({
     handleTapCollectionAction(e) {
       const ID = e.currentTarget.id;
       wx.showLoading({
-        title: '正在处理'
+        title: '正在处理',
+        mask: true
       });
       api({
         url: COLL_URL[this.properties.type],
