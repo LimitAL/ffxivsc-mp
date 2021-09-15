@@ -8,13 +8,21 @@
         url="/pages/detail/detail?id={{ item.chakaId }}&type=chaka">
         <van-image custom-class="vex-image" image-class="vex-image-class" src="{{ item.images.imageUrl }}" fit="cover"
           width="250rpx" height="250rpx" />
-        <view class="content-info flex-row">
+        <view class="content-info-prev flex-row">
           <view>
-            <van-icon name="like-o" />
+            <van-icon size="18px" name="closed-eye" color="#e48c57" wx:if="{{ item.isShow === 0 }}" />
+          </view>
+          <view>
+            <van-icon size="18px" name="back-top" color="#b0f566" wx:if="{{ item.isTop === 1 }}" />
+          </view>
+        </view>
+        <view class="content-info flex-row">
+          <view class="flex-row flex-align-center">
+            <van-icon size="18px" name="like-o" />
             <text>{{ item.greatNum }}</text>
           </view>
           <view wx:if="{{ item.isVisible !== 1 }}">
-            <van-icon name="clock-o" />
+            <van-icon size="18px" name="clock-o" color="{{ item.isVisible === 0 ? '#1991ff' : '#f00' }}" />
           </view>
         </view>
       </navigator>
