@@ -27,7 +27,7 @@
           <van-icon size="18px" name="like-o" />
           <text>{{ item.greatNum }}</text>
         </view>
-        <view wx:if="{{ item.isVisible !== 1 }}">
+        <view wx:if="{{ item.isVisible !== undefined && item.isVisible !== 1 }}">
           <van-icon size="18px" name="clock-o" color="{{ item.isVisible === 0 ? '#1991ff' : '#f00' }}" />
         </view>
       </view>
