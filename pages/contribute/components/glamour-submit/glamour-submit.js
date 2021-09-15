@@ -66,7 +66,8 @@ Component({
     handleClickNext() {
       if (!APP.globalData.userInfo.uid) {
         return wx.showToast({
-          title: '还没登录呢'
+          title: '还没登录呢',
+          icon: 'none'
         });
       }
       if (this.properties.workType) {
@@ -83,7 +84,8 @@ Component({
     handleClickImage(e) {
       if (!APP.globalData.userInfo.uid) {
         return wx.showToast({
-          title: '还没登录呢'
+          title: '还没登录呢',
+          icon: 'none'
         });
       }
       const DATA = e.detail.data;
@@ -144,7 +146,8 @@ Component({
     handleTapChakaSubmit() {
       if (!APP.globalData.userInfo.uid) {
         return wx.showToast({
-          title: '还没登录呢'
+          title: '还没登录呢',
+          icon: 'none'
         });
       }
       wx.showLoading({

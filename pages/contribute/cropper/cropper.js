@@ -9,18 +9,17 @@ Page({
     height: 400, // 高度
     max_width: 400,
     max_height: 400,
-    disable_rotate: false, // 是否禁用旋转
+    disable_rotate: true, // 是否禁用旋转
     disable_ratio: true, // 锁定比例
-    limit_move: false, // 是否限制移动
+    limit_move: true, // 是否限制移动
     max: 0, // 最大上传数量，用于在上传完毕后追加上传位
   },
   onLoad: function (options) {
     if (options.type === '1') {
       this.setData({
-        width: 400,
+        width: 300,
         height: 400,
         disable_ratio: false,
-        disable_rotate: false
       });
     }
     this.cropper = this.selectComponent("#image-cropper");
