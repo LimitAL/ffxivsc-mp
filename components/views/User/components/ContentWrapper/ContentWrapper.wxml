@@ -7,7 +7,7 @@
     </navigator>
   </view>
   <view class="block-content flex-row">
-    <view wx:if="{{ loading }}" class="flex-col flex-align-center">
+    <view wx:if="{{ loading }}" class="loading flex-col flex-align-center">
       <van-loading>正在获取</van-loading>
     </view>
     <navigator class="content-item" wx:for="{{ list }}" wx:key="mkey"
@@ -32,7 +32,7 @@
         </view>
       </view>
     </navigator>
-    <view wx:if="{{ list.length === 0 }}" class="empty">
+    <view wx:if="{{ list.length === 0 && !loading }}" class="empty">
       <van-empty description="啥也没有" />
     </view>
   </view>
