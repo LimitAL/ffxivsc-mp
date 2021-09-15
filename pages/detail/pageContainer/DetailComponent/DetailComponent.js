@@ -105,21 +105,22 @@ Component({
       return data;
     },
     renderReturn(data) { // 处理返回值（字段差异问题）
-      if (data.greatNumber || data.greatNum) {
-        data.greatNumber = data.greatNum || data.greatNumber;
+      if (data.greatNumber || typeof data.greatNum === 'number') {
+        data.greatNumber = data.greatNum || data.greatNumber || 0;
         data.greatStatus = data.greatStatus || data.greatState || 0;
         Reflect.deleteProperty(data, 'greatNum');
       }
-      if (data.shareNumber || data.shareNum) {
-        data.shareNumber = data.shareNum || data.shareNumber;
+      if (data.shareNumber || typeof data.shareNum === 'number') {
+        data.shareNumber = data.shareNum || data.shareNumber || 0;
         data.shareStatus = data.shareStatus || data.shareState || 0;
         Reflect.deleteProperty(data, 'shareNum');
       }
-      if (data.collectionNumber || data.collectionNum) {
-        data.collectionNumber = data.collectionNum || data.collectionNumber;
+      if (data.collectionNumber || typeof data.collectionNum === 'number') {
+        data.collectionNumber = data.collectionNum || data.collectionNumber || 0;
         data.collectionStatus = data.collectionStatus || data.collectionState || 0;
         Reflect.deleteProperty(data, 'collectionNum');
       }
+      console.log(data);
       return data;
     },
     getData(id) { // 获取幻化详情数据
