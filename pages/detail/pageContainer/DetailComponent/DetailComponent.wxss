@@ -130,6 +130,11 @@
   background-color: #fff;
 }
 
+.vex-fork-status-icon {
+  border-radius: 50%;
+  background-color: #fff;
+}
+
 .popup-footer {
   position: absolute;
   left: 0;

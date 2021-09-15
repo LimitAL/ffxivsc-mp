@@ -64,7 +64,7 @@
       url="/pages/author/author?id={{ data.uid || data.userId }}">
       <image class="avatar" src="{{ data.avatar }}" />
       <block wx:if="{{ data.forkStatus === 0 || data.forkStatus === 2 }}">
-        <van-icon class="fork-status-icon" name="{{ data.forkStatus === 0 ? 'add' : '/images/icon/switches.svg' }}"
+        <van-icon class="fork-status-icon" custom-class="vex-fork-status-icon" name="{{ data.forkStatus === 0 ? 'add' : '/images/icon/switches.svg' }}"
           size="16px" color="{{ data.forkStatus === 0 ? '#f00' : '#0dc160' }}" />
       </block>
     </navigator>
