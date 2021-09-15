@@ -50,6 +50,7 @@
   width: 50px;
   height: 50px;
   border-radius: 50%;
+  border: 3px solid #fff;
 }
 
 /* 悬浮窗及内部样式 */
@@ -111,9 +112,12 @@
 
 .fork-status-icon {
   position: absolute;
-  bottom: -5px;
+  bottom: -8px;
   left: 50%;
   transform: translateX(-50%);
+  border-radius: 50%;
+  border: 1px solid #fff;
+  background-color: #fff;
 }
 
 .popup-footer {

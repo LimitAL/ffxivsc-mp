@@ -27,10 +27,12 @@
           <van-icon class="popup-left-flag-icon" name="flag-o" size="16px" />
           <text>已置顶</text>
         </view>
+        <!-- 投稿作者 -->
+        <view class="popup-left-title">@{{ data.name }}</view>
         <!-- 投稿标题 -->
-        <view class="popup-left-title">{{ data.title }}</view>
+        <view class="popup-left-des">【{{ data.glamourId || data.chakaId }}】{{ data.title }}</view>
         <!-- 投稿描述 -->
-        <view class="popup-left-des">【{{ data.glamourId || data.chakaId }}】{{ data.description }}</view>
+        <view class="popup-left-des">{{ data.description }}</view>
         <!-- 分类标签 -->
         <view class="popup-left-tags">{{ data.jobName }} / {{ data.raceName }} / {{ data.sexName }}</view>
       </view>
