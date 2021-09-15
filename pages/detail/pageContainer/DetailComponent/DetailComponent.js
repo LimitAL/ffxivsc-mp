@@ -124,6 +124,9 @@ Component({
       return data;
     },
     getData(id) { // 获取投稿详情数据
+      wx.showLoading({
+        title: '正在获取'
+      });
       api({
         url: URL[this.properties.type],
         data: this.renderParams(id)
@@ -146,8 +149,10 @@ Component({
               positonHeight: APP.globalData.deviceInfo.windowHeight - height - this.data.menuBtnBottom,
             });
           });
+          wx.hideLoading();
         });
       }).catch(e => {
+        wx.hideLoading();
         wx.showModal({
           content: e.data.message || '接口请求失败',
           showCancel: false,
