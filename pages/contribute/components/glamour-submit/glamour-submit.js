@@ -81,6 +81,11 @@ Component({
     },
     // 点击图片
     handleClickImage(e) {
+      if (!APP.globalData.userInfo.uid) {
+        return wx.showToast({
+          title: '还没登录呢'
+        });
+      }
       const DATA = e.detail.data;
       wx.chooseImage({
         count: 1,
