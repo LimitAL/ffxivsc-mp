@@ -8,7 +8,7 @@ import {
   api
 } from './utils/http';
 const ENV = wx.getAccountInfoSync();
-const CHECK = ENV.miniProgram.envVersion === 'develop' ? false : true;
+const CHECK = ENV.miniProgram.envVersion === 'develop' ? true : true;
 
 App({
   umengConfig: {
@@ -60,6 +60,14 @@ App({
   onLaunch() {
     this.initDeviceInfo();
     this.checkSessionToLogin();
+    if (ENV.miniProgram.envVersion === 'trial') {
+      wx.showModal({
+        title: '测试通知',
+        content: '数据为8月2日备份的测试数据，新增数据将不会保留至正式版中',
+        confirmText: '知道了',
+        showCancel: false,
+      });
+    }
   },
   // 获取全局数据
   getGlobalData() {

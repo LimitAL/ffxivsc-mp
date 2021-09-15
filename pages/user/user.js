@@ -11,6 +11,8 @@ Page({
         uid: res.uid
       });
       this.selectComponent('#user').init();
+    }).catch(e => {
+      console.log('fail', e);
     });
   },
 })
