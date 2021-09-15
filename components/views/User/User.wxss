@@ -58,7 +58,6 @@
 
 .user-plane-first {
   margin-bottom: 10px;
-  /* padding-left: 140px; */
 }
 
 .user-plane-avatar {

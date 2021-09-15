@@ -12,7 +12,7 @@
       <block wx:else>
         <van-icon custom-class="vex-nav-icon" name="arrow-left" size="20px" color="#fff" bind:click="handleTapReturn" />
         <van-icon custom-class="vex-nav-icon" name="/images/icon/black-list{{ blackState === 1 ? '-current' : '' }}.svg"
-          size="20px" bind:click="handleTapBlack" />
+          size="20px" bind:click="handleTapBlack" wx:if="{{ forkState !== -1 }}" />
       </block>
     </view>
   </van-nav-bar>
@@ -56,7 +56,7 @@
           <text class="user-plane-second-label">获收藏</text>
         </view>
       </view>
-      <view class="user-plane-actions">
+      <view class="user-plane-actions" wx:if="{{ forkState !== -1 }}">
         <navigator url="/pages/user/index/index" wx:if="{{ type === 'self' }}">
           <van-button block plain size="small">修改主页</van-button>
         </navigator>
