@@ -8,6 +8,14 @@
     <view class="block-content flex-row">
       <navigator class="content-item" wx:for="{{ list }}" wx:key="chakaId"
         url="/pages/detail/detail?id={{ item.chakaId || item.glamourId }}&type={{ type === 1 ? 'glamour' : 'chaka' }}">
+        <!-- <view class="content-info-prev flex-row">
+          <view hidden="{{ item.isShow === 0 }}">
+            <van-icon name="closed-eye" />
+          </view>
+          <view hidden="{{ item.isTop === 0 }}">
+            <van-icon name="back-top" />
+          </view>
+        </view> -->
         <van-image custom-class="vex-image" image-class="vex-image-class"
           src="{{ item.coverUrl || item.images.imageUrl }}" fit="{{ type === 1 ? 'widthFix' : 'cover' }}" width="250rpx"
           height="{{ type === 1 ? null : '250rpx' }}" />

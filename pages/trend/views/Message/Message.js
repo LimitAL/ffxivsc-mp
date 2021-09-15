@@ -21,13 +21,13 @@ Component({
     fansMessageCount: 0,
     greatMessageCount: 0,
   },
-  lifetimes: {
-    attached() {
-      if (APP.globalData.userInfo.uid) {
-        this.getData();
-      }
-    }
-  },
+  // lifetimes: {
+  //   ready() {
+  //     if (APP.globalData.userInfo.uid) {
+  //       this.getData();
+  //     }
+  //   }
+  // },
   methods: {
     getData() {
       api({
@@ -38,7 +38,11 @@ Component({
         }
       }).then(res => {
         this.setData(res.data);
-      })
+      }).catch(e => {
+        if (e.data.status === 2) {
+          APP.resetUserInfo();
+        }
+      });
     }
   }
 });

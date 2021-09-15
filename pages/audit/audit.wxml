@@ -1,0 +1,27 @@
+<!--pages/audit/audit.wxml-->
+<page-meta>
+  <navigation-bar title="审核列表" />
+</page-meta>
+
+<wxs module="tools">
+  var MAP = ['待审核', '审核通过', '未通过审核']
+  module.exports = {
+    auditMap: function (num) {
+      return MAP[num];
+    }
+  }
+</wxs>
+<view class="wrapper">
+  <ffxivsc-scroll-view wx:if="{{ type }}" class="scroll-view" headHeight="{{ headHeight }}" bind:onload="handleGetData"
+    finished="{{ finished }}" empty="{{ empty }}">
+    <van-cell wx:for="{{ list }}" wx:key="auditId" title="{{ item.title }}" use-label-slot>
+      <view slot="label" class="flex-col">
+        <text>{{ item.auditBackContent || '' }}</text>
+        <view class="audit-state {{ item.auditState === 2 ? 'audit-state-reject' : '' }}">{{
+          tools.auditMap(item.auditState) }}</view>
+      </view>
+      <van-image class="cover" slot="icon" width="50" height="50" fit="cover"
+        src="{{ item.coverUrl || item.images.imageUrl }}" />
+    </van-cell>
+  </ffxivsc-scroll-view>
+</view>

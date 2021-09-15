@@ -2,6 +2,17 @@
 .container {
   background-image: url(https://pic.imgdb.cn/item/6108a2e15132923bf8ac9963.png);
   background-size: 100% auto;
+  animation: scrollBad 90s linear infinite;
+}
+
+@keyframes scrollBad {
+  0% {
+    background-position: 0 0;
+  }
+
+  100% {
+    background-position: 0 -2200rpx;
+  }
 }
 
 .slogan {

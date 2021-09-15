@@ -7,17 +7,28 @@
     </navigator>
   </view>
   <view class="block-content flex-row">
+    <view wx:if="{{ loading }}" class="flex-col flex-align-center">
+      <van-loading>正在获取</van-loading>
+    </view>
     <navigator class="content-item" wx:for="{{ list }}" wx:key="mkey"
       url="/pages/detail/detail?id={{ item[idStr] }}&type={{ type }}">
       <van-image custom-class="vex-image" image-class="vex-image-class"
         src="{{ item.coverUrl || item.images.imageUrl }}" fit="{{ fit }}" width="250rpx" height="{{ height }}" />
-      <view class="content-info flex-row">
+      <view class="content-info-prev flex-row">
         <view>
-          <van-icon name="like-o" />
+          <van-icon size="18px" name="closed-eye" color="#e48c57" wx:if="{{ item.isVisible === 0 }}" />
+        </view>
+        <view>
+          <van-icon size="18px" name="back-top" color="#b0f566" wx:if="{{ item.isTop === 1 }}" />
+        </view>
+      </view>
+      <view class="content-info flex-row">
+        <view class="flex-row flex-align-center">
+          <van-icon size="18px" name="like-o" />
           <text>{{ item.greatNum }}</text>
         </view>
         <view wx:if="{{ item.isVisible !== 1 }}">
-          <van-icon name="clock-o" />
+          <van-icon size="18px" name="clock-o" color="#1991ff" />
         </view>
       </view>
     </navigator>

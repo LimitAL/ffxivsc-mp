@@ -1,4 +1,4 @@
-<image-cropper id="image-cropper" bindload="cropperload" bindimageload="loadimage" bindtapcut="clickcut"
+<image-cropper id="image-cropper" bind:load="cropperload" bind:imageload="loadimage" bind:tapcut="clickcut"
   limit_move="{{limit_move}}" disable_rotate="{{disable_rotate}}" width="{{width}}" height="{{height}}" imgSrc="{{src}}"
   angle="{{angle}}" disable_width="{{disable_width}}" max_width="{{max_width}}" max_height="{{max_height}}"
   disable_height="{{disable_height}}" disable_ratio="{{disable_ratio}}">
@@ -20,8 +20,8 @@
   <button catchtouchstart='narrow' catchtouchend='end' data-type="narrow">缩小</button> -->
   <!-- <button catchtouchstart='rotate' catchtouchend='end' data-type="rotate">旋转</button> -->
   <!-- <button catchtap='upload'>确定</button> -->
-  <view>点击裁剪框中间确认</view>
+  <!-- <view style="color:#fff">点击裁剪框中间确认</view> -->
   <view class="button">
-    <!-- <van-button round block type="info" bind:click="clickcut">确认上传</van-button> -->
+    <van-button round block type="info" bind:click="handleClickSubmit">确认上传</van-button>
   </view>
 </view>

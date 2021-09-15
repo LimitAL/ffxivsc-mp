@@ -43,9 +43,13 @@
       border="{{ false }}" />
   </view>
   <van-goods-action>
-    <van-goods-action-button text="{{ draftId === 0 ? '保存到草稿' : '保存草稿修改' }}" type="primary"
-      bind:click="onClickDraftButton" plain disabled="{{ btnDisabled }}" loading="{{ draftLoading }}" />
-    <van-goods-action-button wx:if="{{ draftId === 0 }}" text="投稿" type="info" bind:click="onClickButton"
+    <block wx:if="{{ !workId }}">
+      <van-goods-action-button text="{{ draftId === 0 ? '保存到草稿' : '保存草稿修改' }}" type="primary"
+        bind:click="onClickDraftButton" plain disabled="{{ btnDisabled }}" loading="{{ draftLoading }}" />
+      <van-goods-action-button wx:if="{{ draftId === 0 }}" text="投稿" type="info" bind:click="onClickButton"
+        disabled="{{ btnDisabled }}" loading="{{ submitLoading }}" />
+    </block>
+    <van-goods-action-button wx:else text="保存编辑" type="primary" bind:click="onClickEditButton"
       disabled="{{ btnDisabled }}" loading="{{ submitLoading }}" />
   </van-goods-action>
   <view class="apple-safe-bottom"></view>

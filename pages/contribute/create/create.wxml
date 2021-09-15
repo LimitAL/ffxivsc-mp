@@ -11,9 +11,10 @@
   <glamour-submit active="{{ active }}" images="{{ images }}" title="{{ title }}" description="{{ description }}"
     style-label="{{ styleLabel }}" style-id="{{ styleId }}" tag-label="{{ tagLabel }}" tag-id="{{ tagId }}"
     eventTitle="{{ eventTitle }}" eventId="{{ eventId }}" bind:imageChange="handleImageChange"
-    bind:fieldChange="handleInputField" bind:chakaStyleSelect="handleChakaStyleSelect" />
+    bind:fieldChange="handleInputField" bind:chakaStyleSelect="handleChakaStyleSelect" bind:resetFields="resetFileds" />
   <view class="apple-safe-bottom"></view>
-  <cover-view class="draft flex-col" style="top: {{ headHeight + 20 }}px" bindtap="handleTapDraft">
+  <cover-view class="draft flex-col" style="top: {{ headHeight + 20 }}px" bindtap="handleTapDraft"
+    wx:if="{{ active === 0 }}">
     <cover-image src="/images/icon/draft.png" class="draft-icon" />
     <cover-view>草稿</cover-view>
   </cover-view>

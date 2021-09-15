@@ -1,3 +1,5 @@
+import { api } from "../../../utils/http";
+
 // pages/register/email/email.js
 Page({
 
@@ -6,6 +8,7 @@ Page({
    */
   data: {
     checked: false,
+    loading: false,
     email: ''
   },
 
@@ -35,8 +38,37 @@ Page({
         icon: 'none'
       });
     }
-    wx.navigateTo({
-      url: '../validate/validate?email=' + this.data.email,
+    wx.showLoading({
+      title: '正在校验'
+    });
+    this.setData({
+      loading: true,
+    });
+    api({
+      url: 'user/emailIsRegister',
+      data: {
+        email: this.data.email
+      }
+    }).then((res) => {
+      wx.hideLoading();
+      this.setData({
+        loading: false,
+      });
+      if (res.data.isRegister === 1) {
+        wx.showModal({
+          content: '该邮箱已被注册',
+          showCancel: false,
+        });
+      } else {
+        wx.navigateTo({
+          url: '../validate/validate?email=' + this.data.email,
+        });
+      }
+    }).catch(() => {
+      this.setData({
+        loading: false,
+      });
+      wx.hideLoading();
     });
   }
 })

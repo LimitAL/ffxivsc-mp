@@ -30,7 +30,7 @@
         <!-- 投稿标题 -->
         <view class="popup-left-title">{{ data.title }}</view>
         <!-- 投稿描述 -->
-        <view class="popup-left-des">{{ data.description }}</view>
+        <view class="popup-left-des">【{{ data.glamourId || data.chakaId }}】{{ data.description }}</view>
         <!-- 分类标签 -->
         <view class="popup-left-tags">{{ data.jobName }} / {{ data.raceName }} / {{ data.sexName }}</view>
       </view>
@@ -54,7 +54,7 @@
         wx:if="{{ data.forkStatus !== 1 }}" color="{{ data.forkStatus === 0 ? '#f00' : '#0dc160' }}" />
     </navigator>
     <!-- 分享 -->
-    <view class="popup-right-action flex-col flex-align-center">
+    <view class="popup-right-action flex-col flex-align-center" catchtap="handleTapShare">
       <van-icon name="share-o" size="30px" />
       <text>{{ data.shareNumber }}</text>
     </view>
@@ -69,7 +69,8 @@
       <text>{{ data.collectionNumber }}</text>
     </view>
     <!-- 编辑 -->
-    <view class="popup-right-action flex-col flex-align-center" wx:if="{{ data.forkStatus === -1 }}">
+    <view class="popup-right-action flex-col flex-align-center" wx:if="{{ data.forkStatus === -1 }}"
+      catchtap="handleActions">
       <van-icon name="edit" size="30px" />
     </view>
     <view class="apple-safe-bottom"></view>
@@ -103,3 +104,6 @@
       wx:key="favoriteId" bind:click="handleTapCollectionAction" id="{{ item.favoriteId }}"></van-cell>
   </scroll-view>
 </van-popup>
+
+<van-action-sheet show="{{ oprationShow }}" actions="{{ actions }}" cancel-text="取消" close-on-click-action="{{ false }}"
+  bind:close="handleActionsClose" bind:cancel="handleActionsClose" bind:select="handleSelectAction" />

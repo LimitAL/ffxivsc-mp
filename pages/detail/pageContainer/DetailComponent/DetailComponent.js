@@ -1,3 +1,4 @@
+import field from "../../../../configs/field";
 import {
   api
 } from "../../../../utils/http";
@@ -21,6 +22,21 @@ const GREAT_URL = {
 const COLL_URL = {
   glamour: 'collection/collectionGlamour',
   chaka: 'collection/collectionChaka'
+};
+
+const TOP_URL = {
+  glamour: 'works/topGlamour',
+  chaka: 'works/topChaka'
+}
+
+const DELETE_URL = {
+  glamour: 'works/deleteGlamour',
+  chaka: 'works/deleteChaka'
+};
+
+const SHOW_URL = {
+  glamour: 'works/showGlamour',
+  chaka: 'works/showChaka'
 }
 
 Component({
@@ -45,6 +61,13 @@ Component({
     }
   },
   data: {
+    oprationShow: false, // 投稿操作弹层
+    actions: [
+      { name: '置顶', color: '#b0f566', function: 'top' },
+      { name: '编辑', function: 'edit' },
+      { name: '隐藏', function: 'hidden' },
+      { name: '删除', color: '#f00', function: 'delete' }
+    ],
     data: null, // 幻化数据
     current: 0,
     bottom: 0, // 浮窗底部偏移量
@@ -105,7 +128,9 @@ Component({
         data: this.renderParams(id)
       }).then(res => {
         this.setData({
-          data: this.renderReturn(res.data)
+          data: this.renderReturn(res.data),
+          'actions[0].name': res.data.isTop === 1 ? '取消置顶' : '置顶',
+          'actions[2].name': res.data.isVisible === 1 ? '隐藏' : '显示'
         }, () => {
           getElemHeight('#popup-area', this).then(height => {
             this.setData({
@@ -194,6 +219,102 @@ Component({
     // 返回
     onClickLeft() {
       wx.navigateBack();
+    },
+    // 分享
+    handleTapShare() {
+      wx.setStorage({
+        key: field.SHARE_TEMPLATE,
+        data: this.data.data,
+        success: wx.navigateTo.bind(this, {
+          url: '/pages/share/share'
+        })
+      });
+    },
+    // 选择面板操作
+    handleSelectAction(e) {
+      switch (e.detail.function) {
+      case 'top':
+        api({
+          url: TOP_URL[this.properties.type],
+          method: 'POST',
+          data: this.renderParams()
+        }).then(res => {
+          wx.showToast({
+            title: res.message || '操作完成',
+          });
+          this.setData({
+            data: Object.assign(this.data.data, {
+              isTop: res.data.topStatus
+            }),
+            oprationShow: false,
+            'actions[0].name': res.data.topStatus === 1 ? '取消置顶' : '置顶'
+          });
+        });
+        break;
+      case 'edit':
+        this.setData({
+          oprationShow: false
+        });
+        wx.redirectTo({
+          url: '/pages/contribute/workEdit/workEdit?type=' + this.properties.type +
+            '&id=' + (this.data.data.glamourId || this.data.data.chakaId),
+        });
+        break;
+      case 'hidden':
+        api({
+          url: SHOW_URL[this.properties.type],
+          method: 'POST',
+          data: this.renderParams()
+        }).then(res => {
+          wx.showToast({
+            title: res.message || '操作完成',
+          });
+          this.setData({
+            data: Object.assign(this.data.data, {
+              isVisible: res.data.showStatus
+            }),
+            oprationShow: false,
+            'actions[2].name': res.data.showStatus === 1 ? '隐藏' : '显示'
+          });
+        });
+        break;
+      case 'delete':
+        wx.showModal({
+          title: '删除投稿',
+          content: '确定要删除此投稿吗？',
+          success: res => {
+            if (res.confirm) {
+              api({
+                url: DELETE_URL[this.properties.type],
+                method: 'POST',
+                data: this.renderParams()
+              }).then(res => {
+                wx.showToast({
+                  title: res.message || '操作完成',
+                });
+                setTimeout(() => {
+                  wx.navigateBack();
+                }, 1500);
+              });
+            }
+          }
+        });
+        break;
+      default:
+        console.error('错误的SWITCH项');
+      }
+    },
+    // 打开操作面板
+    handleActions() {
+      this.setData({
+        oprationShow: true
+      });
+    },
+    // 关闭操作面板
+    handleActionsClose() {
+      this.setData({
+        oprationShow: false
+      });
     },
     // 滑动相关
     onTouchStart(e) {

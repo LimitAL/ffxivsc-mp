@@ -1,7 +1,16 @@
+// pages/contribute/draftEdit/draftEdit.js
 import { api } from "../../../utils/http";
 const APP = getApp();
 
-// pages/contribute/draftEdit/draftEdit.js
+function getBaseImages() {
+  return [{
+    id: 0,
+    dragId: 0,
+    url: '',
+    cover: true
+  }];
+}
+
 Page({
   data: {
     draftId: 0,
@@ -9,19 +18,7 @@ Page({
     description: '',
     eventTitle: '',
     eventId: 0,
-    images: [{
-      dragId: 0,
-      url: 'https://pic.imgdb.cn/item/610b8b085132923bf8058cba.png',
-      cover: true
-    }, {
-      dragId: 1,
-      url: '',
-      cover: false
-    }, {
-      dragId: 2,
-      url: '',
-      cover: false
-    }],
+    images: getBaseImages(),
   },
   originData: null,
   onLoad: function (options) {
@@ -70,6 +67,27 @@ Page({
   handleInputField(e) {
     this.setData({
       [e.detail.key]: e.detail.value
+    });
+  },
+
+  // 生成新的上传位
+  generateImageItem() {
+    return {
+      id: 0,
+      dragId: this.data.images.length,
+      url: '',
+      cover: false
+    }
+  },
+
+  // 清空输入
+  resetFileds() {
+    this.setData({
+      title: '',
+      description: '',
+      eventTitle: '',
+      eventId: 0,
+      images: getBaseImages(),
     });
   }
 })

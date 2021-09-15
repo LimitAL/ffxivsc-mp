@@ -24,6 +24,7 @@ Page({
     },
     /* 参数 */
     draftId: 0, // 草稿ID
+    workId: 0, // 作品ID
     items: {},
     jobId: 0, // 职业ID
     jobLabel: '', // 职业名称
@@ -63,6 +64,24 @@ Page({
         items
       });
     }
+    if (options.workId) {
+      const PAGES = getCurrentPages();
+      const PrevPage = PAGES[PAGES.length - 2];
+      let items = {};
+      PrevPage.originData.item.forEach(item => {
+        items[item.category] = item;
+      });
+      this.setData({
+        workId: parseInt(options.workId),
+        jobId: PrevPage.originData.jobId,
+        jobLabel: PrevPage.originData.jobName,
+        raceId: PrevPage.originData.raceId,
+        raceLabel: PrevPage.originData.raceName,
+        sexId: PrevPage.originData.sexId,
+        sexLabel: PrevPage.originData.sexName,
+        items
+      });
+    }
   },
 
   // 存草稿
@@ -85,9 +104,12 @@ Page({
       url,
       method: 'POST',
       data: params
-    }).then(() => {
-      wx.navigateBack({
-        delta: 2
+    }).then((res) => {
+      const PAGES = getCurrentPages();
+      const PrevPage = PAGES[PAGES.length - 2];
+      PrevPage.resetFileds();
+      wx.redirectTo({
+        url: '/pages/detail/detail?id=' + res.data.id + '&type=glamour',
       });
     }).catch(() => {
       this.setData({
@@ -117,13 +139,53 @@ Page({
       url,
       method: 'POST',
       data: params
-    }).then(() => {
+    }).then((res) => {
+      const PAGES = getCurrentPages();
+      const PrevPage = PAGES[PAGES.length - 2];
+      PrevPage.resetFileds();
       wx.navigateBack({
-        delta: 2
+        success: () => {
+          wx.redirectTo({
+            url: '/pages/detail/detail?id=' + res.data.glamourId + '&type=glamour',
+          });
+        }
       });
     }).catch(() => {
       this.setData({
         submitLoading: false,
+        btnDisabled: false
+      });
+    });
+  },
+
+  // 保存编辑
+  onClickEditButton() {
+    this.setData({
+      draftLoading: true,
+      btnDisabled: true
+    });
+    let params = this.getBaseParams();
+    let url = '';
+    url = 'works/editGlamour';
+    params.glamourId = this.data.workId;
+    api({
+      url,
+      method: 'POST',
+      data: params
+    }).then(() => {
+      const PAGES = getCurrentPages();
+      const PrevPage = PAGES[PAGES.length - 2];
+      PrevPage.resetFileds();
+      wx.navigateBack({
+        success: () => {
+          wx.redirectTo({
+            url: '/pages/detail/detail?id=' + this.data.workId + '&type=glamour',
+          });
+        }
+      });
+    }).catch(() => {
+      this.setData({
+        draftLoading: false,
         btnDisabled: false
       });
     });

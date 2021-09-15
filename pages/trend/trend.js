@@ -36,6 +36,7 @@ Page({
           span: APP.globalData.deviceInfo.span
         });
       });
+      this.selectComponent('#message').getData();
     }
   },
   // Tabs切换

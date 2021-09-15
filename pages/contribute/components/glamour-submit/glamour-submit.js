@@ -9,6 +9,9 @@ Component({
       type: Number,
       value: 0
     },
+    workType: { // 作品类型，此项有值时代表页面为作品编辑模式
+      type: String,
+    },
     editId: { // 编辑ID，此项有值时代表页面为投稿编辑模式
       type: Number,
       value: 0
@@ -61,9 +64,20 @@ Component({
   methods: {
     // 点击下一步（幻化）
     handleClickNext() {
-      wx.navigateTo({
-        url: '/pages/contribute/additions/additions?draftId=' + this.properties.draftId,
-      });
+      if (!APP.globalData.userInfo.uid) {
+        return wx.showToast({
+          title: '还没登录呢'
+        });
+      }
+      if (this.properties.workType) {
+        wx.navigateTo({
+          url: '/pages/contribute/additions/additions?workId=' + this.properties.editId,
+        });
+      } else {
+        wx.navigateTo({
+          url: '/pages/contribute/additions/additions?draftId=' + this.properties.draftId,
+        });
+      }
     },
     // 点击图片
     handleClickImage(e) {
@@ -75,7 +89,11 @@ Component({
         success: e => {
           if (e.errMsg.indexOf('ok') > -1 && e.tempFilePaths.length > 0) {
             wx.navigateTo({
-              url: '/pages/contribute/cropper/cropper?url=' + e.tempFilePaths[0] + '&id=' + DATA.dragId + '&type=' + this.data.active,
+              url: '/pages/contribute/cropper/cropper?url=' +
+                e.tempFilePaths[0] +
+                '&id=' + DATA.dragId +
+                '&type=' + this.data.active +
+                '&max=' + (this.data.active === 0 ? 3 : 9),
             });
           }
         }
@@ -119,30 +137,50 @@ Component({
     },
     // 提交摄影投稿
     handleTapChakaSubmit() {
+      if (!APP.globalData.userInfo.uid) {
+        return wx.showToast({
+          title: '还没登录呢'
+        });
+      }
       wx.showLoading({
         title: '正在提交',
         mask: true
       });
+      let url, params = {
+        uid: APP.globalData.userInfo.uid,
+        token: APP.globalData.userInfo.token,
+        title: this.properties.title,
+        description: this.properties.description,
+        eventId: this.properties.eventId,
+        styleId: this.properties.styleId,
+        tagId: this.properties.tagId,
+        imageIds: this.properties.images.filter(item => item.url).map(item => item.id).join(',')
+      }
+      if (this.properties.editId) {
+        url = 'works/editChaka';
+        params.chakaId = this.properties.editId;
+      } else {
+        url = 'works/createChaka';
+      }
       api({
-        url: 'works/createChaka',
+        url,
         method: 'POST',
-        data: {
-          uid: APP.globalData.userInfo.uid,
-          token: APP.globalData.userInfo.token,
-          title: this.properties.title,
-          description: this.properties.description,
-          eventId: this.properties.eventId,
-          styleId: this.properties.styleId,
-          tagId: this.properties.tagId,
-          imageIds: this.properties.images.filter(item => item.url).map(item => item.id).join(',')
-        }
+        data: params
       }).then(res => {
-        // console.log(res.data);
-        // wx.hideLoading();
         wx.showToast({
           title: res.message,
           icon: 'success'
         });
+        if (this.properties.editId) {
+          wx.redirectTo({
+            url: '/pages/detail/detail?id=' + this.properties.editId + '&type=chaka',
+          });
+        } else {
+          this.triggerEvent('resetFields');
+          wx.navigateTo({
+            url: '/pages/detail/detail?id=' + this.properties.editId + '&type=chaka',
+          });
+        }
       }).catch(() => {
         wx.hideLoading();
       });

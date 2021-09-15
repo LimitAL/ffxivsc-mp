@@ -1,2 +1,2 @@
 <!--pages/author/author.wxml-->
-<User type="author" authorId="{{ uid }}" wx:if="{{ uid }}" url="user/author" />
+<User id="user" type="author" authorId="{{ uid }}" wx:if="{{ uid }}" url="user/author" />

@@ -20,4 +20,9 @@
       </navigator>
     </view>
   </ffxivsc-scroll-view>
+
+  <navigator class="audit flex-col flex-align-center" wx:if="{{ !authorId }}" url="/pages/audit/audit?type=chaka">
+    <image src="/images/icon/financial_reverse_audit.png" class="audit-icon" />
+    <view>审核</view>
+  </navigator>
 </view>

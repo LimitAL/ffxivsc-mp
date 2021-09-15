@@ -21,3 +21,21 @@
   color: #fff;
   text-shadow: 1px 1px 2px #000;
 }
+
+.audit {
+  justify-content: center;
+  position: fixed;
+  top: 50px;
+  right: 20px;
+  padding: 5px;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  background-color: #fff;
+  box-shadow: 2px 2px 5px #ccc;
+}
+
+.audit-icon {
+  width: 20px;
+  height: 20px;
+}

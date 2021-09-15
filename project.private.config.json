@@ -33,7 +33,7 @@
         {
           "name": "pages/register/password/password",
           "pathName": "pages/register/password/password",
-          "query": "",
+          "query": "email=270092092@qq.com&code=95993",
           "scene": null
         },
         {
@@ -154,6 +154,24 @@
           "name": "pages/collectionActions/collectionActions",
           "pathName": "pages/collectionActions/collectionActions",
           "query": "type=1",
+          "scene": null
+        },
+        {
+          "name": "pages/share/share",
+          "pathName": "pages/share/share",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "pages/audit/audit",
+          "pathName": "pages/audit/audit",
+          "query": "type=glamour",
+          "scene": null
+        },
+        {
+          "name": "pages/contribute/workEdit/workEdit",
+          "pathName": "pages/contribute/workEdit/workEdit",
+          "query": "type=glamour&id=85112",
           "scene": null
         }
       ]

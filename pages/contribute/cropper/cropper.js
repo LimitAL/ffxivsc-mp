@@ -3,26 +3,33 @@ const APP = getApp();
 // 获取应用实例
 Page({
   data: {
+    type: 0, // [0:幻化投稿][1:摄影投稿]
     src: '',
     width: 225, // 宽度
     height: 400, // 高度
     max_width: 400,
     max_height: 400,
-    disable_rotate: true, // 是否禁用旋转
+    disable_rotate: false, // 是否禁用旋转
     disable_ratio: true, // 锁定比例
     limit_move: false, // 是否限制移动
+    max: 0, // 最大上传数量，用于在上传完毕后追加上传位
   },
   onLoad: function (options) {
     if (options.type === '1') {
       this.setData({
-        disable_ratio: false
+        width: 400,
+        height: 400,
+        disable_ratio: false,
+        disable_rotate: false
       });
     }
     this.cropper = this.selectComponent("#image-cropper");
     // this.cropper.upload(); //上传图片
     this.cropper.imgReset();
     this.setData({
+      type: parseInt(options.type),
       src: options.url,
+      max: parseInt(options.max)
     });
   },
   cropperload(e) {
@@ -32,6 +39,14 @@ Page({
     wx.hideLoading();
     console.log('图片');
     this.cropper.imgReset();
+  },
+  handleClickSubmit() {
+    this.cropper._click({
+      detail: {
+        x: 175,
+        y: 200,
+      }
+    });
   },
   clickcut(e) {
     console.log(e);
@@ -52,6 +67,17 @@ Page({
       type: this.options.type === '0' ? 1 : 2,
       zone: this.options.type === '0' ? 'glamour' : 'chaka'
     }).then(res => {
+      if (res.data.status === 2) {
+        return wx.showModal({
+          title: '上传失败',
+          content: '因为某些原因，图片处理失败了……可能是服务器故障引起的，要重试吗？',
+          success: e => {
+            if (e.confirm) {
+              this.clickcut(e);
+            }
+          }
+        });
+      }
       const PAGES = getCurrentPages();
       const PrevPage = PAGES[PAGES.length - 2];
       const ID = parseInt(this.options.id);
@@ -59,13 +85,18 @@ Page({
       const INDEX = IMAGES.findIndex(item => item.dragId === ID);
       IMAGES[INDEX].url = res.data.url;
       IMAGES[INDEX].id = res.data.id;
+      // 追加上传ITEM判断 - 开始
+      if (IMAGES.length < this.data.max) {
+        IMAGES.push(PrevPage.generateImageItem());
+      }
+      // 追加上传ITEM判断 - 结束
       PrevPage.setData({
         images: IMAGES,
       });
       wx.hideLoading();
       wx.navigateBack();
     }).catch((e) => {
-      console.log(e);
+      // console.log(e);
       wx.showModal({
         content: e.message || e.data.message || e.errMsg,
         showCancel: false,

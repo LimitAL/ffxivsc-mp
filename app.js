@@ -167,6 +167,39 @@ App({
         }).catch(reject);
       }
     });
+  },
+  // 重置用户数据
+  resetUserInfo() {
+    this.globalData.userInfo = {
+      token: '',
+      uid: '',
+      email: '',
+      phone: '',
+      avatar: '',
+      beCollectionNum: 0,
+      beGreatNum: 0,
+      collectionNum: 0,
+      fansNum: 0,
+      forkNum: 0,
+      worksNum: 0,
+      headImageUrl: 'http://static.arinsinfinity.com/ffxiv/ffxivsc/H87b0eeeb4c3344d6a908bda4947f578cg.jpg',
+      name: '',
+      nickname: '',
+      homePage: '',
+      worldId: 0,
+      characterName: '',
+      signature: '',
+      isDownload: 0
+    };
+    this.globalData.collection = { // 用户收藏夹
+      _glamour: false,
+      glamour: [],
+      _chaka: false,
+      chaka: []
+    };
+    wx.removeStorage({
+      key: field.USER_INFO
+    });
   }
 
 })

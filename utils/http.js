@@ -20,9 +20,7 @@ export function api({ url, method, data }) {
           reject(res);
         }
       },
-      fail: e => {
-        reject(e);
-      }
+      fail: reject
     });
   });
 }

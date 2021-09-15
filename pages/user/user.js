@@ -10,6 +10,7 @@ Page({
       this.setData({
         uid: res.uid
       });
+      this.selectComponent('#user').init();
     });
   },
 })

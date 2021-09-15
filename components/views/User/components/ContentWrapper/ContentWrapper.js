@@ -33,6 +33,10 @@ Component({
     },
     navigator: {
       type: String
+    },
+    loading: {
+      type: Boolean,
+      value: false
     }
   },
 

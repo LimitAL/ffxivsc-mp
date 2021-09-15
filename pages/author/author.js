@@ -5,9 +5,12 @@ Page({
   },
 
   onLoad: function (options) {
-    console.log(options);
     this.setData({
       uid: options.id
     });
   },
+
+  onShow() {
+    this.selectComponent('#user').init();
+  }
 })

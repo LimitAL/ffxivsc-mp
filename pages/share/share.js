@@ -1,0 +1,113 @@
+import field from "../../configs/field";
+import { wxml, style } from './options/template1';
+import { wxml as wxml2, style as style2 } from './options/template2';
+
+// pages/share/share.js
+Page({
+  data: {
+    imageUrl: '',
+    template: 0,
+    templateList: [
+      { label: '模板1', value: '', html: wxml, css: style },
+      { label: '模板2', value: '2', html: wxml2, css: style2 },
+    ],
+    subject: null,
+    options: [
+      { name: '聊天', icon: 'wechat', openType: 'share' },
+      { name: '朋友圈', icon: 'wechat-moments', openType: 'share' },
+      { name: '保存到本地', icon: 'poster' },
+    ],
+  },
+  widget: null,
+
+  onLoad: function (options) {
+    wx.getStorage({
+      key: field.SHARE_TEMPLATE,
+      success: res => {
+        if (res.errMsg.indexOf('ok') > -1) {
+          this.setData({
+            subject: res.data
+          });
+          this.initWidget(res.data);
+        }
+      }
+    });
+  },
+
+  // 初始化实例
+  initWidget(data) {
+    this.widget = this.selectComponent('.widget');
+    setTimeout(() => {
+      this.generateCanvas(data);
+    }, 500);
+  },
+
+  // 构建Canvas
+  generateCanvas(data) {
+    const TEMPLATE = this.data.templateList[this.data.template];
+    const p1 = this.widget.renderToCanvas({
+      wxml: TEMPLATE.html(data),
+      style: TEMPLATE.css
+    });
+    // p1.then(res => {
+    //   // console.log('container', res);
+    //   this.container = res;
+    // }).catch(console.error);
+    setTimeout(() => {
+      this.extraImage().then(res => {
+        this.setData({
+          imageUrl: res.tempFilePath
+        });
+      });
+    }, 500);
+  },
+
+  // 点选分享
+  onSelect(e) {
+    if (e.detail.index === 2) {
+      this.extraImage().then(res => {
+        wx.saveImageToPhotosAlbum({
+          filePath: res.tempFilePath
+        });
+      });
+    }
+  },
+
+  // 导出图片
+  extraImage() {
+    return new Promise((reslove, reject) => {
+      const p2 = this.widget.canvasToTempFilePath();
+      p2.then(res => {
+        reslove(res);
+      }).catch(reject);
+    });
+  },
+
+  // 切换模板
+  handleSwitchTemplate(e) {
+    const INDEX = parseInt(e.currentTarget.dataset.index);
+    this.setData({
+      template: INDEX
+    });
+    this.generateCanvas(this.data.subject);
+  },
+
+  // 转发
+  onShareAppMessage(e) {
+    return {
+      title: this.data.subject.title,
+      path: '/pages/detail/detail?id=' + this.data.subject.glamourId,
+      imageUrl: this.data.imageUrl
+    };
+  },
+
+  // 转发到朋友圈
+  onShareTimeline(e) {
+    return {
+      title: this.data.subject.title,
+      path: '/pages/detail/detail?id=' + this.data.subject.glamourId,
+      imageUrl: this.data.imageUrl
+    };
+  }
+
+})

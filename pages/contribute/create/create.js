@@ -9,16 +9,6 @@ function getBaseImages() {
     dragId: 0,
     url: '',
     cover: true
-  }, {
-    id: 0,
-    dragId: 1,
-    url: '',
-    cover: false
-  }, {
-    id: 0,
-    dragId: 2,
-    url: '',
-    cover: false
   }];
 }
 
@@ -96,6 +86,31 @@ Page({
   handleTapDraft() {
     wx.navigateTo({
       url: '/pages/contribute/draft/draft',
+    });
+  },
+
+  // 生成新的上传位
+  generateImageItem() {
+    return {
+      id: 0,
+      dragId: this.data.images.length,
+      url: '',
+      cover: false
+    }
+  },
+
+  // 清空输入
+  resetFileds() {
+    this.setData({
+      title: '',
+      description: '',
+      eventTitle: '',
+      eventId: 0,
+      styleId: 0, // 摄影分类ID
+      styleLabel: '', // 摄影分类文本
+      tagId: 0, // 摄影标签ID
+      tagLabel: '', // 摄影标签文本
+      images: getBaseImages(),
     });
   }
 })

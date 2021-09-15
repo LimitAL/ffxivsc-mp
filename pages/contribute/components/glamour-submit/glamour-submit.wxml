@@ -36,8 +36,11 @@
     </view>
   </van-cell>
   <view class="btn">
-    <van-button type="info" block round wx:if="{{ active === 0 }}" bindtap="handleClickNext">下一步</van-button>
-    <van-button type="info" block round wx:else bind:click="handleTapChakaSubmit">投稿</van-button>
+    <block wx:if="{{ !editId || workType === 'glamour' }}">
+      <van-button type="info" block round wx:if="{{ active === 0 }}" bindtap="handleClickNext">下一步</van-button>
+      <van-button type="info" block round wx:else bind:click="handleTapChakaSubmit">投稿</van-button>
+    </block>
+    <van-button type="info" block round wx:else bind:click="handleTapChakaSubmit">保存编辑</van-button>
   </view>
   <navigator class="protocols">投稿规则</navigator>
 </view>

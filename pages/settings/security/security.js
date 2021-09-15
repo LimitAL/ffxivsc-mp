@@ -1,18 +1,27 @@
 // pages/settings/mobile/mobile.js
+const APP = getApp();
+
 Page({
   data: {
     type: 'mobile', // 类型[mobile:手机号][email:邮箱]
     step: 0, // 当前状态 [0:展示状态][1:旧信息验证状态][2:新信息输入状态][3:新信息验证状态][4:变更完成状态]
     error: true,
+    value: ''
   },
   onLoad: function (options) {
+    // console.log(APP.globalData.userInfo);
     this.setData({
-      type: options.type
+      type: options.type,
+      value: APP.globalData.userInfo[options.type === 'mobile' ? 'phone' : 'email']
     });
   },
 
   // 转换到Step 1：发送旧设备验证请求，并切换到旧信息验证状态
   onTapChangeDevice() {
+    return wx.showToast({
+      title: '暂时未开放',
+      icon: 'none'
+    });
     this.setData({
       step: 1
     });

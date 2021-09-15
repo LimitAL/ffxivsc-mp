@@ -3,6 +3,7 @@
     "@miniprogram-component-plus/col": "^1.0.0",
     "@miniprogram-component-plus/row": "^1.0.0",
     "@vant/weapp": "^1.7.2",
-    "umtrack-wx": "^2.7.1"
+    "umtrack-wx": "^2.7.1",
+    "wxml-to-canvas": "^1.1.1"
   }
 }

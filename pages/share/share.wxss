@@ -1,0 +1,13 @@
+/* pages/share/share.wxss */
+.wrapper {
+  padding-top: 20px;
+  background-color: var(--background-color-secondary);
+}
+
+.template-item {
+  padding: 2px 8px;
+}
+
+.template-item-selected {
+  color: #1991ff;
+}

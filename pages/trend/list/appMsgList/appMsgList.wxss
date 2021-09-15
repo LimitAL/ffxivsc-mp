@@ -4,3 +4,7 @@
   padding: 20px 5px;
   background-color: var(--background-color);
 }
+
+.time{
+  text-align: right;
+}

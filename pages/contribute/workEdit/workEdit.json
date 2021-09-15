@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "编辑投稿",
+  "usingComponents": {
+    "glamour-submit": "../components/glamour-submit/glamour-submit"
+  }
+}

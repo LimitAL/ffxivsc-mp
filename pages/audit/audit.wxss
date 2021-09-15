@@ -1,0 +1,13 @@
+/* pages/audit/audit.wxss */
+
+.cover {
+  margin-right: 10px;
+}
+
+.audit-state {
+  text-align: right;
+}
+
+.audit-state-reject {
+  color: #f00;
+}

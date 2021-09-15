@@ -16,7 +16,7 @@
   </view>
   <!-- 页面2 - 消息 -->
   <view hidden="{{ active !== 1 }}" wx:if="{{ wxs.show(1, actived) }}">
-    <Message headHeight=" {{ headHeight }}" />
+    <Message id="message" headHeight=" {{ headHeight }}" />
   </view>
 </view>
 

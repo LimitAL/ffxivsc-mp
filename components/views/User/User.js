@@ -42,14 +42,16 @@ Component({
     name: '',
     signature: '',
     // 作品列表
+    workLoading: true,
     chakaData: [],
     glamourData: [],
     // 收藏列表
+    collectionLoading: true,
     cChakaData: [],
     cGlamourData: []
   },
-  lifetimes: {
-    attached() {
+  methods: {
+    init() {
       // 获取胶囊信息
       const MenuBtnInfo = wx.getMenuButtonBoundingClientRect();
       let params = {
@@ -91,8 +93,6 @@ Component({
         this.getCollectionData('collection/authorCollections', query);
       }
     },
-  },
-  methods: {
     getBaseInfo(data) { // 获取基本信息
       api({
         url: this.properties.url,
@@ -123,6 +123,10 @@ Component({
         }
         this.setData(DATA);
         this.properties.type === 'self' && APP.updateUserInfo(DATA);
+      }).catch(e => {
+        if (e.data.status === 2) {
+          APP.resetUserInfo();
+        }
       });
     },
     // 获取投稿
@@ -132,8 +136,13 @@ Component({
         data
       }).then(res => {
         this.setData({
+          workLoading: false,
           glamourData: res.data.glamour,
           chakaData: res.data.chaka
+        });
+      }).catch(() => {
+        this.setData({
+          workLoading: false
         });
       });
     },
@@ -144,8 +153,13 @@ Component({
         data
       }).then(res => {
         this.setData({
+          collectionLoading: false,
           cGlamourData: res.data.glamour,
           cChakaData: res.data.chaka
+        });
+      }).catch(() => {
+        this.setData({
+          workLoading: false
         });
       });
     },
