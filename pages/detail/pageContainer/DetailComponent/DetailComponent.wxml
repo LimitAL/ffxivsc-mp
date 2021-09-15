@@ -34,7 +34,18 @@
         <!-- 投稿描述 -->
         <view class="popup-left-des">{{ data.description }}</view>
         <!-- 分类标签 -->
-        <view class="popup-left-tags">{{ data.jobName }} / {{ data.raceName }} / {{ data.sexName }}</view>
+        <view class="popup-left-tags" wx:if="{{ data.glamourId }}">{{ data.jobName }} / {{ data.raceName }} / {{ data.sexName }}</view>
+        <!-- 摄影标签 -->
+        <view class="popup-left-tags flex-row" wx:else>
+          <view class="chaka-tag-item flex-row flex-align-center">
+            <image class="chaka-tag-icon" src="/images/icon/tag1.svg" />
+            <text>{{ data.styleName }}</text>
+          </view>
+          <view class="chaka-tag-item flex-row flex-align-center">
+            <image class="chaka-tag-icon" src="/images/icon/tags.svg" />
+            <text>{{ data.tag }}</text>
+          </view>
+        </view>
       </view>
     </view>
     <view class="popup-footer flex-col flex-align-center">
