@@ -1,6 +1,7 @@
 // pages/search/main/main.js
 
 import { api } from "../../../utils/http";
+
 const APP = getApp();
 
 Page({
@@ -9,6 +10,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    numberSearchDialog: false,
     key: '',
     chakaList: [],
     glamourList: [],
@@ -17,6 +19,21 @@ Page({
   },
 
   handleSearch() {
+    if (this.data.key.length === 0) {
+      return wx.showToast({
+        title: '至少输入一个字符',
+        icon: 'none'
+      });
+    }
+    if (/^\d+$/.test(this.data.key)) {
+      this.setData({
+        numberSearchDialog: true
+      });
+    } else {
+      this.actionSearch();
+    }
+  },
+  actionSearch() {
     wx.showLoading({
       title: '正在搜索',
     });
@@ -31,11 +48,23 @@ Page({
         chakaList: res.data.chakaList,
         glamourList: res.data.glamourList,
         itemList: res.data.itemList,
-        globalEmpty: false
+        globalEmpty: false,
+        numberSearchDialog: false
       });
       wx.hideLoading();
     }).catch(() => {
+      this.setData({
+        numberSearchDialog: false
+      });
       wx.hideLoading();
+    });
+  },
+
+  // 快速前往指定投稿
+  handleNavigator(e) {
+    const TYPE = e.currentTarget.dataset.type;
+    wx.navigateTo({
+      url: '/pages/detail/detail?id=' + this.data.key + '&type=' + TYPE,
     });
   },
 

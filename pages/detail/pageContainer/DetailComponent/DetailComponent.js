@@ -123,11 +123,18 @@ Component({
       console.log(data);
       return data;
     },
-    getData(id) { // 获取幻化详情数据
+    getData(id) { // 获取投稿详情数据
       api({
         url: URL[this.properties.type],
         data: this.renderParams(id)
       }).then(res => {
+        if (!res.data) {
+          return wx.showModal({
+            content: res.message || '接口请求失败',
+            showCancel: false,
+            success: wx.navigateBack.bind(this)
+          });
+        }
         this.setData({
           data: this.renderReturn(res.data),
           'actions[0].name': res.data.isTop === 1 ? '取消置顶' : '置顶',
@@ -139,6 +146,12 @@ Component({
               positonHeight: APP.globalData.deviceInfo.windowHeight - height - this.data.menuBtnBottom,
             });
           });
+        });
+      }).catch(e => {
+        wx.showModal({
+          content: e.data.message || '接口请求失败',
+          showCancel: false,
+          success: wx.navigateBack.bind(this)
         });
       });
     },

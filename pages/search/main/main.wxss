@@ -15,3 +15,24 @@
   height: 30px;
   width: 30px;
 }
+
+.dialog-content {
+  padding: 20px;
+}
+
+.actions {
+  margin-top: 20px;
+}
+
+.action-search {
+  margin-bottom: 10px;
+  width: 100%;
+}
+
+.action-btn {
+  width: 45%;
+}
+
+.action {
+  margin: 5px 0;
+}
