@@ -73,7 +73,7 @@
     </view>
     <!-- </van-sticky> -->
   </view>
-  <van-tabs active="{{ active }}" bind:change="onChange">
+  <van-tabs active="{{ active }}" swipeable animated bind:change="onChange">
     <van-tab title="作品" name="{{ 0 }}">
       <view class="flex-col">
         <ContentWrapper list="{{ glamourData }}" title="幻化" loading="{{ workLoading }}" height="444.444rpx"
