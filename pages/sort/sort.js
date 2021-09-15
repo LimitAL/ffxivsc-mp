@@ -110,6 +110,11 @@ Page({
     });
     const COMPONENT = this.selectComponent('#scene');
     COMPONENT.triggerRefresh();
-  }
+  },
+
+  // Swiper切换
+  handleSwiperChange(e) {
+    this.onTabChange({ detail: { name: e.detail.current } });
+  },
 
 })

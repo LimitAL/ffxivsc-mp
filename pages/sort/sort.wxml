@@ -19,14 +19,18 @@
         bind:tapSelectTag="handleTapSelectTag" bind:clearTag="handleClearTag" />
     </block>
   </ffxivsc-custom-header>
-  <!-- 页面1 - 幻化 -->
-  <view hidden="{{ active !== 0 }}" wx:if="{{ wxs.show(0, actived) }}">
-    <Glamour id="glamour" headHeight="{{ headHeight }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}"
-      url="glamour/filterGlamourList" extra-data="{{ glamourQuery }}" />
-  </view>
-  <!-- 页面2 - 摄影 -->
-  <view hidden="{{ active !== 1 }}" wx:if="{{ wxs.show(1, actived) }}">
-    <Scene id="scene" headHeight="{{ headHeight }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}"
-      span="{{ span }}" url="chaka/filterChakaList" extra-data="{{ sceneQuery }}" />
-  </view>
+  <swiper class="swiper" style="height:calc(100vh - {{ headHeight }}px)" current="{{ active }}"
+    bindchange="handleSwiperChange">
+    <!-- 页面1 - 幻化 -->
+    <swiper-item class="swiper-item">
+      <Glamour id="glamour" headHeight="{{ headHeight }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}"
+        wx:if="{{ wxs.show(0, actived) }}" url="glamour/filterGlamourList" extra-data="{{ glamourQuery }}" />
+    </swiper-item>
+    <!-- 页面2 - 摄影 -->
+    <swiper-item class="swiper-item">
+      <Scene id="scene" headHeight="{{ headHeight }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}"
+        span="{{ span }}" wx:if="{{ wxs.show(1, actived) }}" url="chaka/filterChakaList"
+        extra-data="{{ sceneQuery }}" />
+    </swiper-item>
+  </swiper>
 </view>
