@@ -2,7 +2,8 @@
 <view class="flex-col">
   <view class="block flex-row flex-align-center">
     <view class="block-header">{{ title }}</view>
-    <navigator url="{{ navigator }}">查看更多
+    <navigator url="{{ navigator }}" class="view-more">
+      <text>查看更多</text>
       <van-icon name="arrow" />
     </navigator>
   </view>
@@ -33,7 +34,8 @@
       </view>
     </navigator>
     <view wx:if="{{ list.length === 0 && !loading }}" class="empty">
-      <van-empty description="啥也没有" />
+      <text class="empty-text">还没有任何东西哦！</text>
+      <!-- <van-empty description="啥也没有" custom-class="vex-empty" /> -->
     </view>
   </view>
 </view>
