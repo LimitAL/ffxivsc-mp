@@ -317,6 +317,28 @@ Component({
         oprationShow: false
       });
     },
+    // 点击预览
+    handleTapSwiperItem(e) {
+      if (this.data.data.hasDownloadPermission === 0) {
+        return wx.showToast({
+          title: '作者设置了不允许下载哦',
+          icon: 'none'
+        });
+      }
+      const INDEX = e.currentTarget.dataset.index;
+      let urls = [],
+        current = '';
+      if (this.data.type === 'glamour') {
+        urls = this.data.data.glamourUrls;
+      } else {
+        urls = this.data.data.images.map(item => item.imageUrl);
+      }
+      current = urls[INDEX];
+      wx.previewImage({
+        current,
+        urls
+      });
+    },
     // 滑动相关
     onTouchStart(e) {
       if (this.properties.type === 'glamour') {

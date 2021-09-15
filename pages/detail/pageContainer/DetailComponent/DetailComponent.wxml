@@ -5,12 +5,12 @@
     custom-class="vex-nav-bar" />
   <swiper class="swiper" current="{{ current }}" bindchange="handleSwiperChange">
     <swiper-item wx:if="{{ type === 'glamour' }}" class="swiper-item flex-col flex-align-center"
-      wx:for="{{ data.glamourUrls }}" wx:key="index">
+      wx:for="{{ data.glamourUrls }}" wx:key="index" data-index="{{ index }}" bindtap="handleTapSwiperItem">
       <image class="image" style="{{ index === 1 ? 'background-color: #0dc160' : '' }}" src="{{ item }}"
         mode="heightFix" />
     </swiper-item>
-    <swiper-item wx:if="{{  type === 'chaka'}}" class="swiper-item flex-col flex-align-center"
-      wx:for="{{ data.images }}" wx:key="index">
+    <swiper-item wx:if="{{ type === 'chaka'}}" class="swiper-item flex-col flex-align-center" wx:for="{{ data.images }}"
+      wx:key="index" data-index="{{ index }}" bindtap="handleTapSwiperItem">
       <image class="image" style="{{ index === 1 ? 'background-color: #0dc160' : '' }}" src="{{ item.imageUrl }}"
         mode="aspectFit" />
     </swiper-item>
@@ -62,12 +62,14 @@
     </view>
     <!-- 点赞 -->
     <view class="popup-right-action flex-col flex-align-center" catchtap="handleTapGreat">
-      <van-icon name="{{ data.greatStatus === 1 ? 'good-job' : 'good-job-o' }}" size="30px" color="{{ data.greatStatus === 0 ? '#fff' : '#0dc160' }}" />
+      <van-icon name="{{ data.greatStatus === 1 ? 'good-job' : 'good-job-o' }}" size="30px"
+        color="{{ data.greatStatus === 0 ? '#fff' : '#0dc160' }}" />
       <text>{{ data.greatNumber }}</text>
     </view>
     <!-- 收藏 -->
     <view class="popup-right-action flex-col flex-align-center" catchtap="handleTapCollection">
-      <van-icon name="{{ data.collectionStatus === 1 ? 'star' : 'star-o' }}" size="30px" color="{{ data.collectionStatus === 0 ? '#fff' : '#df333e' }}" />
+      <van-icon name="{{ data.collectionStatus === 1 ? 'star' : 'star-o' }}" size="30px"
+        color="{{ data.collectionStatus === 0 ? '#fff' : '#df333e' }}" />
       <text>{{ data.collectionNumber }}</text>
     </view>
     <!-- 编辑 -->
