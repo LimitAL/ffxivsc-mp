@@ -20,12 +20,12 @@
           src="{{ item.coverUrl || item.images.imageUrl }}" fit="{{ type === 1 ? 'fill' : 'cover' }}" width="250rpx"
           height="{{ type === 1 ? '444.444rpx' : '250rpx' }}" />
         <view class="content-info flex-row">
-          <view>
-            <van-icon name="like-o" />
-            <text>{{ item.greatNum || item.greatNumber || 0 }}</text>
+          <view class="flex-row flex-align-center">
+            <van-icon size="18px" name="like-o" />
+            <text>{{ item.collectionNum || item.collectionNumber || 0 }}</text>
           </view>
           <view wx:if="{{ item.isVisible !== 1 }}">
-            <van-icon name="clock-o" />
+            <!-- <van-icon size="18px" name="clock-o" /> -->
           </view>
         </view>
       </navigator>

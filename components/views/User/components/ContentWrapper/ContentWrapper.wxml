@@ -25,7 +25,7 @@
       <view class="content-info flex-row">
         <view class="flex-row flex-align-center">
           <van-icon size="18px" name="like-o" />
-          <text>{{ item.greatNum || item.greatNumber || 0 }}</text>
+          <text>{{ item.collectionNum || item.collectionNumber || 0 }}</text>
         </view>
         <view wx:if="{{ item.isVisible !== undefined && item.isVisible !== 1 }}">
           <van-icon size="18px" name="clock-o" color="{{ item.isVisible === 0 ? '#1991ff' : '#f00' }}" />
