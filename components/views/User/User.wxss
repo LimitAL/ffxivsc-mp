@@ -58,7 +58,7 @@
 
 .user-plane-first {
   margin-bottom: 10px;
-  padding-left: 140px;
+  /* padding-left: 140px; */
 }
 
 .user-plane-avatar {
@@ -86,12 +86,16 @@
 }
 
 .user-plane-numbers {
+  justify-content: flex-end;
   width: 100%;
-  justify-content: space-around;
 }
 
 .user-plane-number {
-  margin: 0 5px;
+  padding: 0 20px;
+}
+
+.user-plane-number:not(:last-child){
+  border-right: 1px solid #f9f9f9;
 }
 
 .user-plane-number-value {
