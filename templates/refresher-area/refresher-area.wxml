@@ -1,5 +1,12 @@
 <template name="refresher-area">
   <view slot="refresher" class="refresher-area">
+    <view class="egg flex-col flex-align-center" wx:if="{{ status === 1 }}">
+      <text class="egg-text">don't look back</text>
+      <text class="egg-text">喂！再往上可是地狱啊！</text>
+      <text class="egg-text">现在以太步也点不到你了</text>
+      <text class="egg-text">你龙肠断了</text>
+      <text class="egg-text">别拉了，上面什么都没有</text>
+    </view>
     <view wx:if="{{ status === 0 }}" class="refresher-area-pulling">继续！</view>
     <view wx:elif="{{ status === 1 }}" class="refresher-area-finished">放手！</view>
     <view class="sprite" wx:else></view>
