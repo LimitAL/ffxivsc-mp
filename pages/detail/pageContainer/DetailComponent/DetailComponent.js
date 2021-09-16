@@ -382,13 +382,15 @@ Component({
           });
         }
       }
+      // console.log(this.data.positonHeight - this.data.bottom);
     },
     // onTouchEnd
     onTouchEnd() {
       if (this.properties.type === 'glamour') {
+        // console.log(this.data.bottom, this.data.positonHeight);
         if (
           (this.data.position === 0 && this.data.bottom >= 100) ||
-          (this.data.position === 1 && this.data.bottom >= APP.globalData.deviceInfo.windowHeight - 100)
+          (this.data.position === 1 && (this.data.positonHeight - this.data.bottom) < 100)
         ) {
           this.setData({
             bottom: this.data.positonHeight,

@@ -18,9 +18,9 @@
 
   <!-- 悬浮框 - 投稿 -->
   <view class="popup-container flex-col" style="bottom: {{ bottom + 20 }}px" bindtouchmove="onTouchmove"
-    bindtouchstart="onTouchStart" bindtouchend="onTouchEnd" id="popup-area">
-    <view class="flex-row">
-      <view class="popup-left flex-col">
+    bindtouchstart="onTouchStart" bindtouchend="onTouchEnd">
+    <view class="first-sence flex-row">
+      <view class="popup-left flex-col" id="popup-area">
         <!-- 特殊标签 -->
         <!-- 置顶标记 -->
         <view class="popup-left-flag flex-row flex-align-center" wx:if="{{ data.isTop === 1 }}">
@@ -34,7 +34,8 @@
         <!-- 投稿描述 -->
         <view class="popup-left-des">{{ data.description }}</view>
         <!-- 分类标签 -->
-        <view class="popup-left-tags" wx:if="{{ data.glamourId }}">{{ data.jobName }} / {{ data.raceName }} / {{ data.sexName }}</view>
+        <view class="popup-left-tags" wx:if="{{ data.glamourId }}">{{ data.jobName }} / {{ data.raceName }} / {{
+          data.sexName }}</view>
         <!-- 摄影标签 -->
         <view class="popup-left-tags flex-row" wx:else>
           <view class="chaka-tag-item flex-row flex-align-center">
@@ -55,60 +56,60 @@
       </block>
       <view class="apple-safe-bottom"></view>
     </view>
-    <view class="apple-safe-bottom"></view>
+    <!-- 悬浮框 - 道具 -->
+    <view class="popup-items flex-col flex-align-center" hidden="{{ popupHeight === 0 }}"
+      style="top:  {{ position === 0 ? (windowHeight + popupHeight + bottom) : (windowHeight - positonHeight) }}px">
+      <scroll-view class="popup-scroll-view" style="height: {{ windowHeight - (popupHeight + menuBtnBottom + 50)}}px;"
+        scroll-y>
+        <van-cell class="item-cell" custom-class="vex-cell-class" wx:for="{{ data.item }}" wx:key="category"
+          title="{{ item.name }}" value="{{ item.label }}" is-link center use-label-slot
+          url="/pages/search/glamourByItem/glamourByItem?key={{ item.name }}">
+          <image slot="icon" class="item-icon" src="https://img.ffxivsc.cn/FFxivSCImage/zh/{{ item.name }}.png" />
+          <view slot="label" class="flex-row flex-align-center" wx:if="{{ item.color }}">
+            <view class="color" style="background-color: {{ item.colorCode }};"></view>
+            <text>{{ item.color }}</text>
+          </view>
+        </van-cell>
+        <view class="apple-safe-bottom"></view>
+      </scroll-view>
+    </view>
   </view>
-  <!-- 右侧功能区域 -->
-  <view class="popup-right flex-col flex-align-center" wx:if="{{ showAction }}">
-    <!-- 作者信息 -->
-    <navigator class="popup-right-action flex-col flex-align-center"
-      url="/pages/author/author?id={{ data.uid || data.userId }}">
-      <image class="avatar" src="{{ data.avatar }}" />
-      <block wx:if="{{ data.forkStatus === 0 || data.forkStatus === 2 }}">
-        <van-icon class="fork-status-icon" custom-class="vex-fork-status-icon" name="{{ data.forkStatus === 0 ? 'add' : '/images/icon/switches.svg' }}"
-          size="16px" color="{{ data.forkStatus === 0 ? '#f00' : '#0dc160' }}" />
-      </block>
-    </navigator>
-    <!-- 分享 -->
-    <view class="popup-right-action flex-col flex-align-center" catchtap="handleTapShare">
-      <van-icon name="share-o" size="30px" />
-      <text>{{ data.shareNumber }}</text>
-    </view>
-    <!-- 点赞 -->
-    <view class="popup-right-action flex-col flex-align-center" catchtap="handleTapGreat">
-      <van-icon name="{{ data.greatStatus === 1 ? 'good-job' : 'good-job-o' }}" size="30px"
-        color="{{ data.greatStatus === 0 ? '#fff' : '#0dc160' }}" />
-      <text>{{ data.greatNumber }}</text>
-    </view>
-    <!-- 收藏 -->
-    <view class="popup-right-action flex-col flex-align-center" catchtap="handleTapCollection">
-      <van-icon name="{{ data.collectionStatus === 1 ? 'star' : 'star-o' }}" size="30px"
-        color="{{ data.collectionStatus === 0 ? '#fff' : '#df333e' }}" />
-      <text>{{ data.collectionNumber }}</text>
-    </view>
-    <!-- 编辑 -->
-    <view class="popup-right-action flex-col flex-align-center" wx:if="{{ data.forkStatus === -1 }}"
-      catchtap="handleActions">
-      <van-icon name="edit" size="30px" />
-    </view>
-    <view class="apple-safe-bottom"></view>
+</view>
+<!-- 右侧功能区域 -->
+<view class="popup-right flex-col flex-align-center" wx:if="{{ showAction }}">
+  <!-- 作者信息 -->
+  <navigator class="popup-right-action flex-col flex-align-center"
+    url="/pages/author/author?id={{ data.uid || data.userId }}">
+    <image class="avatar" src="{{ data.avatar }}" />
+    <block wx:if="{{ data.forkStatus === 0 || data.forkStatus === 2 }}">
+      <van-icon class="fork-status-icon" custom-class="vex-fork-status-icon"
+        name="{{ data.forkStatus === 0 ? 'add' : '/images/icon/switches.svg' }}" size="16px"
+        color="{{ data.forkStatus === 0 ? '#f00' : '#0dc160' }}" />
+    </block>
+  </navigator>
+  <!-- 分享 -->
+  <view class="popup-right-action flex-col flex-align-center" catchtap="handleTapShare">
+    <van-icon name="share-o" size="30px" />
+    <text>{{ data.shareNumber }}</text>
   </view>
-  <!-- 悬浮框 - 道具 -->
-  <view class="popup-items flex-col flex-align-center" hidden="{{ popupHeight === 0 }}"
-    style="top:  {{ position === 0 ? (windowHeight + popupHeight + bottom) : (windowHeight - positonHeight + 30) }}px">
-    <scroll-view class="popup-scroll-view" style="height: {{ windowHeight - (popupHeight + menuBtnBottom) }}px;"
-      scroll-y>
-      <van-cell class="item-cell" custom-class="vex-cell-class" wx:for="{{ data.item }}" wx:key="category"
-        title="{{ item.name }}" value="{{ item.label }}" is-link center use-label-slot
-        url="/pages/search/glamourByItem/glamourByItem?key={{ item.name }}">
-        <image slot="icon" class="item-icon" src="https://img.ffxivsc.cn/FFxivSCImage/zh/{{ item.name }}.png" />
-        <view slot="label" class="flex-row flex-align-center" wx:if="{{ item.color }}">
-          <view class="color" style="background-color: {{ item.colorCode }};"></view>
-          <text>{{ item.color }}</text>
-        </view>
-      </van-cell>
-      <view class="apple-safe-bottom"></view>
-    </scroll-view>
+  <!-- 点赞 -->
+  <view class="popup-right-action flex-col flex-align-center" catchtap="handleTapGreat">
+    <van-icon name="{{ data.greatStatus === 1 ? 'good-job' : 'good-job-o' }}" size="30px"
+      color="{{ data.greatStatus === 0 ? '#fff' : '#0dc160' }}" />
+    <text>{{ data.greatNumber }}</text>
   </view>
+  <!-- 收藏 -->
+  <view class="popup-right-action flex-col flex-align-center" catchtap="handleTapCollection">
+    <van-icon name="{{ data.collectionStatus === 1 ? 'star' : 'star-o' }}" size="30px"
+      color="{{ data.collectionStatus === 0 ? '#fff' : '#df333e' }}" />
+    <text>{{ data.collectionNumber }}</text>
+  </view>
+  <!-- 编辑 -->
+  <view class="popup-right-action flex-col flex-align-center" wx:if="{{ data.forkStatus === -1 }}"
+    catchtap="handleActions">
+    <van-icon name="edit" size="30px" />
+  </view>
+  <view class="apple-safe-bottom"></view>
 </view>
 
 <van-popup show="{{ show }}" position="bottom" bind:close="onClose" round>

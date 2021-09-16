@@ -67,6 +67,7 @@
   left: 20px;
   right: 20px;
   transition: bottom .1s linear;
+  text-shadow: none;
 }
 
 .item-cell {
@@ -75,11 +76,15 @@
 
 .popup-container {
   left: 0;
-  right: 50px;
+  right: 0;
   bottom: 20px;
   padding: 12px;
   /* pointer-events: none; */
   /* background-color: red; */
+}
+
+.first-sence {
+  margin-right: 50px;
 }
 
 .popup-left {
@@ -137,10 +142,10 @@
 }
 
 .popup-footer {
-  position: absolute;
+  /* position: absolute;
   left: 0;
-  bottom: 0;
-  width: 100vw;
+  bottom: 0; */
+  /* width: 100vw; */
   text-align: center;
   color: #fff;
   text-shadow: 1px 1px 2px #666;
@@ -172,7 +177,7 @@
 }
 
 .scroll-view {
-  max-height: 600rpx;
+  max-height: 400rpx;
 }
 
 .vex-cell-class {
