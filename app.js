@@ -8,7 +8,7 @@ import {
   api
 } from './utils/http';
 const ENV = wx.getAccountInfoSync();
-const CHECK = ENV.miniProgram.envVersion === 'develop' ? true : true;
+const CHECK = ENV.miniProgram.envVersion === 'develop' ? false : true;
 
 App({
   umengConfig: {

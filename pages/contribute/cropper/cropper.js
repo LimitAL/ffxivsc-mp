@@ -15,13 +15,16 @@ Page({
     max: 0, // 最大上传数量，用于在上传完毕后追加上传位
   },
   onLoad: function (options) {
-    if (options.type === '1') {
-      this.setData({
-        width: 300,
-        height: 400,
-        disable_ratio: false,
-      });
+    let data = {
+      max_width: APP.globalData.deviceInfo.windowWidth - 40,
+      max_height: APP.globalData.deviceInfo.windowHeight,
     }
+    if (options.type === '1') {
+      data.width = APP.globalData.deviceInfo.windowWidth - 40;
+      data.height = 400;
+      data.disable_ratio = false;
+    }
+    this.setData(data);
     this.cropper = this.selectComponent("#image-cropper");
     // this.cropper.upload(); //上传图片
     this.cropper.imgReset();

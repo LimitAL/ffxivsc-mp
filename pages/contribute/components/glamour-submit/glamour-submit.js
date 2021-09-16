@@ -95,6 +95,7 @@ Component({
         sourceType: ['album'],
         success: e => {
           if (e.errMsg.indexOf('ok') > -1 && e.tempFilePaths.length > 0) {
+            console.log(e);
             wx.navigateTo({
               url: '/pages/contribute/cropper/cropper?url=' +
                 e.tempFilePaths[0] +
