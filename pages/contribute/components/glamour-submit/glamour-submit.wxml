@@ -17,8 +17,9 @@
   <block wx:if="{{ active === 1 }}">
     <van-cell use-label-slot title="投稿信息" border="{{ false }}">
       <view class="flex-col" slot="label">
-        <van-cell title="分类" isLink value="{{ styleLabel || '请选择' }}" border="{{ false }}"
-          bind:click="handleTapStyle" />
+        <van-cell isLink value="{{ styleLabel || '请选择' }}" border="{{ false }}" bind:click="handleTapStyle">
+          <text slot="title">分类<text class="tips-text">（必填）</text></text>
+        </van-cell>
         <van-cell title="标签" isLink value="{{ tagLabel || '请选择' }}" border="{{ false }}" bind:click="handleTapTag" />
         <van-cell title="主题活动" isLink value="{{ eventId ? eventTitle : '请选择' }}" border="{{ false }}"
           url="/pages/contribute/eventSelect/eventSelect?type=2" />
