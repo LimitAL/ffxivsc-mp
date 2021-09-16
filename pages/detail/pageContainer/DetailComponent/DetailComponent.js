@@ -243,13 +243,20 @@ Component({
     },
     // 分享
     handleTapShare() {
-      wx.setStorage({
-        key: field.SHARE_TEMPLATE,
-        data: this.data.data,
-        success: wx.navigateTo.bind(this, {
-          url: '/pages/share/share'
-        })
-      });
+      if (this.properties.type === 'glamour') {
+        wx.setStorage({
+          key: field.SHARE_TEMPLATE,
+          data: this.data.data,
+          success: wx.navigateTo.bind(this, {
+            url: '/pages/share/share'
+          })
+        });
+      } else {
+        wx.showToast({
+          title: '摄影暂时无法转发',
+          icon: 'none'
+        });
+      }
     },
     // 选择面板操作
     handleSelectAction(e) {

@@ -108,6 +108,13 @@ Page({
       path: '/pages/detail/detail?id=' + this.data.subject.glamourId,
       imageUrl: this.data.imageUrl
     };
+  },
+
+  // 转发成功回调
+  onUserOpStatistic: function (e) {
+    if (e.op == 'share') {
+      
+    }
   }
 
 })
