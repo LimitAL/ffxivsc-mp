@@ -1,6 +1,8 @@
 import field from "../../configs/field";
+import { api } from "../../utils/http";
 import { wxml, style } from './options/template1';
 import { wxml as wxml2, style as style2 } from './options/template2';
+const APP = getApp();
 
 // pages/share/share.js
 Page({
@@ -49,10 +51,6 @@ Page({
       wxml: TEMPLATE.html(data),
       style: TEMPLATE.css
     });
-    // p1.then(res => {
-    //   // console.log('container', res);
-    //   this.container = res;
-    // }).catch(console.error);
     setTimeout(() => {
       this.extraImage().then(res => {
         this.setData({
@@ -112,8 +110,16 @@ Page({
 
   // 转发成功回调
   onUserOpStatistic: function (e) {
-    if (e.op == 'share') {
-      
+    if (e.op == 'share' && APP.globalData.userInfo.uid) {
+      api({
+        url: 'glamour/glamourShare',
+        method: 'POST',
+        data: {
+          uid: APP.globalData.userInfo.uid,
+          token: APP.globalData.userInfo.token,
+          glamourId: this.data.subject.glamourId
+        }
+      });
     }
   }
 
