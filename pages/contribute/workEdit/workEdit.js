@@ -66,16 +66,17 @@ Page({
       };
       if (res.data.images) {
         res.data.images.forEach((item, index) => {
-          data.images.push(this.generateImageItem());
+          data.images.push(this.generateImageItem(index));
           data.images[index].url = item.imageUrl;
           data.images[index].id = item.imageId;
         });
       } else {
         res.data.glamourUrls.forEach((item, index) => {
-          data.images.push(this.generateImageItem());
+          data.images.push(this.generateImageItem(index));
           data.images[index].url = item;
         });
       }
+      data.images[0].cover = true;
       this.originData = res.data;
       this.setData(data, () => {
         wx.hideLoading();
@@ -100,10 +101,10 @@ Page({
   },
 
   // 生成新的上传位
-  generateImageItem() {
+  generateImageItem(dragId = this.data.images.length) {
     return {
       id: 0,
-      dragId: this.data.images.length,
+      dragId,
       url: '',
       cover: false
     }

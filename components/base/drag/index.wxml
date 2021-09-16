@@ -12,7 +12,8 @@
 		</block>
 		<block wx:else>
 			<item data-index="{{index}}" columns="{{columns}}" item-data="{{item.data}}" height="{{ itemHeight }}"
-				active-mode="{{ activeMode }}" origin-items="{{ listData[index] }}" bind:click="itemClick" />
+				active-mode="{{ activeMode }}" origin-items="{{ listData[index] }}" bind:click="itemClick"
+				bind:remove="itemRemove" />
 		</block>
 	</view>
 </view>

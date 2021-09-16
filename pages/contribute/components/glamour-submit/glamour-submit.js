@@ -198,6 +198,27 @@ Component({
       wx.navigateTo({
         url: '/pages/selectTag/selectTag'
       });
+    },
+    // 移除图片
+    handleRemoveImage(e) {
+      let items = this.properties.images;
+      if (items.length > 1) {
+        items = this.properties.images.filter(item => item.dragId !== e.detail && item.url).map(item => {
+          item.cover = false;
+          return item;
+        });
+        items.push({
+          id: 0,
+          dragId: items[items.length - 1] ? (items[items.length - 1].dragId + 1) : 0,
+          url: '',
+          cover: false
+        });
+        items[0].cover = true;
+      } else {
+        items[0].url = '';
+        items[0].id = 0;
+      }
+      this.triggerEvent('imageChange', items);
     }
   }
 

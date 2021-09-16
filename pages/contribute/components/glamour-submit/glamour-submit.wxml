@@ -31,7 +31,7 @@
     <view slot="label" class="column">
       <wxp-drag generic:item="image-item" list-data="{{ images }}" columns="{{ 3 }}"
         item-height="{{ active === 0 ? 192 : 108 }}" active-mode="{{ active }}" bind:sortend="handleSortEnd"
-        bind:click="handleClickImage">
+        bind:click="handleClickImage" bind:remove="handleRemoveImage">
       </wxp-drag>
     </view>
   </van-cell>

@@ -28,6 +28,17 @@ Component({
     handleTapImage(e) { // 点击上传/编辑资源
       const dragId = e.currentTarget.dataset.dragid;
       this.triggerEvent('click', dragId);
+    },
+    handleTapRemove(e) {
+      wx.showModal({
+        title: '移除图片',
+        content: '确定要移除这张图片吗？',
+        success: res => {
+          if (res.confirm) {
+            this.triggerEvent('remove', e.currentTarget.dataset.id);
+          }
+        }
+      })
     }
   }
 })

@@ -3,10 +3,10 @@ import { getElemHeight } from '../../../utils/util';
 const APP = getApp();
 
 // 获取图片组件空数据结构 https://pic.imgdb.cn/item/610b8b085132923bf8058cba.png https://pic.imgdb.cn/item/611234265132923bf8427248.png https://pic.imgdb.cn/item/612c398744eaada7392a4121.png
-function getBaseImages() {
+function getBaseImages(dragId = 0) {
   return [{
     id: 0,
-    dragId: 0,
+    dragId,
     url: '',
     cover: true
   }];

@@ -119,6 +119,9 @@ Component({
         extra: e.detail
       });
     },
+    itemRemove(e) {
+      this.triggerEvent('remove', e.detail);
+    },
     /**
      *  初始化获取 dom 信息
      */
