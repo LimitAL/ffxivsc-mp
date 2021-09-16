@@ -35,8 +35,7 @@ export function upload({ uid, file, type, zone, token }) {
       formData: { uid, type, zone, token },
       success: res => {
         const DATA = typeof res.data === 'string' ? JSON.parse(res.data) : res.data;
-        console.log(res, DATA);
-        if (DATA.status > -1) {
+        if (DATA.status === 1 ) {
           reslove(DATA);
         } else {
           reject(DATA);

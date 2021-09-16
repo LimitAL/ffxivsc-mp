@@ -47,7 +47,7 @@ Page({
     this.cropper._click(e.detail);
   },
   clickcut(e) {
-    console.log(e);
+    const _SELF = e;
     if (e.detail.width < 405 || e.detail.height < 720) {
       return wx.showModal({
         title: '图片尺寸不达标',
@@ -65,17 +65,6 @@ Page({
       type: this.options.type === '0' ? 1 : 2,
       zone: this.options.type === '0' ? 'glamour' : 'chaka'
     }).then(res => {
-      if (res.data.status === 2) {
-        return wx.showModal({
-          title: '上传失败',
-          content: '因为某些原因，图片处理失败了……可能是服务器故障引起的，要重试吗？',
-          success: e => {
-            if (e.confirm) {
-              this.clickcut(e);
-            }
-          }
-        });
-      }
       const PAGES = getCurrentPages();
       const PrevPage = PAGES[PAGES.length - 2];
       const ID = parseInt(this.options.id);
@@ -93,15 +82,28 @@ Page({
       });
       wx.hideLoading();
       wx.navigateBack();
-    }).catch((e) => {
-      // console.log(e);
-      wx.showModal({
-        content: e.message || e.data.message || e.errMsg,
-        showCancel: false,
-        success: () => {
-          wx.navigateBack();
-        }
-      });
+    }).catch(err => {
+      if (err.status === 2) {
+        wx.showModal({
+          title: '上传失败',
+          content: '因为某些原因，图片处理失败了……可能是服务器故障引起的，要重试吗？',
+          confirmText: '重试',
+          success: e => {
+            if (e.confirm) {
+              this.clickcut(_SELF);
+            }
+          }
+        });
+      } else {
+        // console.log(e);
+        wx.showModal({
+          content: e.message || e.data.message || e.errMsg,
+          showCancel: false,
+          success: () => {
+            wx.navigateBack();
+          }
+        });
+      }
       wx.hideLoading();
     });
     //图片预览
