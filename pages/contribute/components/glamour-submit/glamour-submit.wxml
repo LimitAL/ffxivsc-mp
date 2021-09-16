@@ -43,7 +43,7 @@
     </block>
     <van-button type="info" block round wx:else bind:click="handleTapChakaSubmit">保存编辑</van-button>
   </view>
-  <navigator class="protocols">投稿规则</navigator>
+  <navigator class="protocols" url="/pages/auditRules/auditRules?type={{ active + 1 }}">投稿规则</navigator>
 </view>
 
 <van-action-sheet title="请选择摄影分类" show="{{ show }}" actions="{{ actions }}" bind:close="onClose" bind:select="onSelect"

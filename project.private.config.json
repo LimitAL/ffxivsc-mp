@@ -173,6 +173,12 @@
           "pathName": "pages/contribute/workEdit/workEdit",
           "query": "type=glamour&id=85112",
           "scene": null
+        },
+        {
+          "name": "pages/auditRules/auditRules",
+          "pathName": "pages/auditRules/auditRules",
+          "query": "type=1",
+          "scene": null
         }
       ]
     }

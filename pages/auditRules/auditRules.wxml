@@ -1,0 +1,6 @@
+<!--pages/auditRules/auditRules.wxml-->
+<view class="flex-col">
+  <van-cell-group wx:for="{{ list }}" wx:key="menuId" title="{{ item.menuName }}">
+    <van-cell wx:for="{{ item.info }}" wx:for-item="citem" wx:key="id" title="{{ citem.label }}" />
+  </van-cell-group>
+</view>
