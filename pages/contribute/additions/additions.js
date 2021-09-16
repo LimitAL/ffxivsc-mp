@@ -123,10 +123,7 @@ Page({
   // 提交投稿
   onClickButton() {
     if (!this.validateInSubmit()) {
-      return wx.showModal({
-        content: '至少需要设定两个以上部位的道具',
-        showCancel: false,
-      });
+      return false;
     }
     this.setData({
       submitLoading: true,
@@ -168,10 +165,7 @@ Page({
   // 保存编辑
   onClickEditButton() {
     if (!this.validateInSubmit()) {
-      return wx.showModal({
-        content: '至少需要设定两个以上部位的道具',
-        showCancel: false,
-      });
+      return false;
     }
     this.setData({
       draftLoading: true,
@@ -305,7 +299,14 @@ Page({
         color: this.data.items[i].color
       });
     }
-    return items.filter(item => item.name).length > 1;
+    if (items.filter(item => item.name).length > 1) {
+      wx.showModal({
+        content: '至少需要设定两个以上部位的道具',
+        showCancel: false,
+      });
+      return false;
+    }
+    return true;
   },
 
   // 点击打开装备、染剂搜索弹层

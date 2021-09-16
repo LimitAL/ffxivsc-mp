@@ -64,9 +64,19 @@ Component({
   methods: {
     // 点击下一步（幻化）
     handleClickNext() {
+      let tip = '';
       if (!APP.globalData.userInfo.uid) {
+        tip = '还没登录呢';
+      }
+      if (this.properties.title.length < 2) {
+        tip = '标题字数过少';
+      }
+      if (this.properties.images.filter(item => item.url).length === 0) {
+        tip = '至少需要上传一张投稿图片！'
+      }
+      if (tip) {
         return wx.showToast({
-          title: '还没登录呢',
+          title: tip,
           icon: 'none'
         });
       }
