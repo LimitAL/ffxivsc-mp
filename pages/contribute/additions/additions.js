@@ -104,14 +104,15 @@ Page({
       url,
       method: 'POST',
       data: params
-    }).then((res) => {
+    }).then(res => {
       const PAGES = getCurrentPages();
       const PrevPage = PAGES[PAGES.length - 2];
       PrevPage.resetFileds();
-      wx.redirectTo({
-        url: '/pages/detail/detail?id=' + res.data.id + '&type=glamour',
+      wx.navigateBack({
+        delta: 2
       });
-    }).catch(() => {
+    }).catch(e => {
+      console.log('err', e);
       this.setData({
         draftLoading: false,
         btnDisabled: false

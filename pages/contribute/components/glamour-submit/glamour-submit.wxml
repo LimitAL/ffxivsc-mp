@@ -28,7 +28,7 @@
   </block>
   <van-cell use-label-slot border="{{ false }}">
     <text slot="title">投稿图片<text class="tips-text">（首张封面必传）</text></text>
-    <view slot="label" class=" column">
+    <view slot="label" class="column">
       <wxp-drag generic:item="image-item" list-data="{{ images }}" columns="{{ 3 }}"
         item-height="{{ active === 0 ? 192 : 108 }}" active-mode="{{ active }}" bind:sortend="handleSortEnd"
         bind:click="handleClickImage">
