@@ -4,7 +4,7 @@
   disable_height="{{disable_height}}" disable_ratio="{{disable_ratio}}">
 </image-cropper>
 <!-- <text class="hint">点击中间裁剪框可查看裁剪后的图片</text> -->
-<view class='bottom'>
+<view class='bottom flex-col'>
   <!-- <text style='color:white;margin-right:5rpx;'>锁定裁剪框宽 </text><switch checked='{{disable_width?true:false}}' bindchange="switchChangeDisableWidth"/>
   <text style='color:white;margin-right:5rpx;'>锁定裁剪框高 </text><switch checked='{{disable_height?true:false}}' bindchange="switchChangeDisableHeight"/> -->
   <!-- <button bindtap='submit'>确定</button> -->
@@ -24,4 +24,12 @@
   <view class="button">
     <van-button round block type="info" bind:click="handleClickSubmit">确认上传</van-button>
   </view>
+  <view class="ratio-selection flex-row" wx:if="{{ type === 1 }}" catchtap="handleChangeRatio">
+    <text class="ratio-selection-item" data-index="1">1:1</text>
+    <text class="ratio-selection-item" data-index="2">3:4</text>
+    <text class="ratio-selection-item" data-index="3">标准</text>
+    <text class="ratio-selection-item" data-index="4">3:2</text>
+    <text class="ratio-selection-item" data-index="5">16:9</text>
+  </view>
+  <view class="apple-safe-bottom"></view>
 </view>

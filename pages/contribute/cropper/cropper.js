@@ -1,5 +1,7 @@
 import { upload } from '../../../utils/http';
 const APP = getApp();
+const RATIO_MAP = []
+
 // 获取应用实例
 Page({
   data: {
@@ -23,7 +25,24 @@ Page({
       data.width = APP.globalData.deviceInfo.windowWidth - 40;
       data.height = 400;
       data.disable_ratio = false;
+      wx.getImageInfo({
+        src: options.url,
+        success: res => {
+          data.height = (res.height / res.width).toFixed(2) * data.width;
+          if (data.height > APP.globalData.deviceInfo.windowHeight - 150) {
+            data.height = data.height * 0.8;
+            data.width = data.width * 0.8;
+          }
+          this.generateInit(options, data);
+        },
+        fail: wx.navigateBack.bind(this)
+      });
+    } else {
+      this.generateInit(options, data);
     }
+
+  },
+  generateInit(options, data) {
     this.setData(data);
     this.cropper = this.selectComponent("#image-cropper");
     // this.cropper.upload(); //上传图片
@@ -250,4 +269,31 @@ Page({
   end(e) {
     clearInterval(this.data[e.currentTarget.dataset.type]);
   },
+
+  // 变更预设比例
+  handleChangeRatio(e) {
+    const INDEX = e.target.dataset.index;
+    console.log(INDEX);
+    let data = {};
+    data.width = APP.globalData.deviceInfo.windowWidth - 40;
+    switch (parseInt(INDEX)) {
+    case 1:
+      data.height = data.width;
+      break;
+    case 2:
+      data.height = data.width / 3 * 4;
+      break;
+    case 3:
+      data.height = 400;
+      break;
+    case 4:
+      data.height = data.width / 3 * 2;
+      break;
+    case 5:
+      data.height = data.width / 16 * 9;
+      break;
+    default:
+    }
+    this.setData(data);
+  }
 })

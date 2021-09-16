@@ -1,4 +1,4 @@
-.top {
+/* .top {
   position: absolute;
   width: 100%;
   top: 10rpx;
@@ -27,16 +27,6 @@ view {
   font-size: 30rpx;
 }
 
-.bottom {
-  position: absolute;
-  width: 100%;
-  bottom: 50rpx;
-  display: flex;
-  z-index: 10;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-}
 
 button {
   font-size: 27rpx;
@@ -69,9 +59,38 @@ button {
   line-height: 50rpx;
   min-height: 50rpx;
   box-sizing: border-box;
+} */
+
+.bottom {
+  position: absolute;
+  width: 100vw;
+  left: 0;
+  bottom: 0;
+  display: flex;
+  z-index: 10;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
 }
 
 .button {
+  margin-bottom: 20px;
   width: 200px;
-  padding: 20px;
+}
+
+.ratio-selection {
+  justify-content: space-around;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  width: 100vw;
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+.ratio-selection-item:active{
+  background-color: #ccc;
+}
+
+.ratio-selection-item {
+  padding: 10px;
 }
