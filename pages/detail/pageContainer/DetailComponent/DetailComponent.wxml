@@ -42,7 +42,7 @@
             <image class="chaka-tag-icon" src="/images/icon/tag1.svg" />
             <text>{{ data.styleName }}</text>
           </view>
-          <view class="chaka-tag-item flex-row flex-align-center">
+          <view class="chaka-tag-item flex-row flex-align-center" wx:if="{{ data.tagId }}">
             <image class="chaka-tag-icon" src="/images/icon/tags.svg" />
             <text>{{ data.tag }}</text>
           </view>
