@@ -1,9 +1,10 @@
 <!--pages/index/components/Activity/Activity.wxml-->
 <import src="../../../../templates/activity-item/activity-item.wxml" />
-<scroll-view scroll-y enable-flex class="scroll-view flex-col" style="height: calc(100vh - {{ headHeight }}px)">
+<!-- <scroll-view scroll-y enable-flex class="scroll-view flex-col" style="height: calc(100vh - {{ headHeight }}px)"> -->
+<ffxivsc-scroll-view class="scroll-view" headHeight="{{ headHeight }}" bind:onload="initData">
   <view class="container">
     <!-- 轮播 -->
-    <swiper class="swiper" autoplay indicator-dots>
+    <swiper class="swiper" autoplay indicator-dots wx:if="{{ swipers.length > 0 }}">
       <swiper-item wx:for="{{ swipers }}" wx:key="id">
         <image src="{{ item.coverUrl }}" class="swiper-asset" mode="widthFix" />
       </swiper-item>
@@ -17,6 +18,9 @@
         wx:for="{{ recommendEventList }}" wx:key="eventId" loading="{{ recommendEventSkeleton }}">
         <template is="activity-item" wx:if="{{ item }}" data="{{ ...item }}" />
       </van-skeleton>
+      <view class="empty" wx:if="{{ recommendEventEmpty }}">
+        <text>没有可以展示的活动</text>
+      </view>
     </view>
     <!-- 全部活动 -->
     <view class="block-wrapper flex-col">
@@ -34,7 +38,10 @@
         wx:for="{{ eventList }}" wx:key="eventId" loading="{{ eventSkeleton }}">
         <template is="activity-item" wx:if="{{ item }}" data="{{ ...item }}" />
       </van-skeleton>
+      <view class="empty" wx:if="{{ eventEmpty }}">
+        <text>没有可以展示的活动</text>
+      </view>
     </view>
     <view style="text-align:center;color:#999;margin:20px;">别看了，下面没有了！</view>
   </view>
-</scroll-view>
+</ffxivsc-scroll-view>

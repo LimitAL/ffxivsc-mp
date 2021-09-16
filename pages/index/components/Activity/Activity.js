@@ -19,54 +19,73 @@ Component({
     swipers: [],
     recommendEventList: [null, null, null],
     recommendEventSkeleton: true,
+    recommendEventEmpty: false,
     eventList: [null, null, null],
     eventSkeleton: true,
-  },
-  lifetimes: {
-    attached() {
-      this.getSwiperBanner();
-      this.getRecommendEventList();
-      this.getEventList();
-    }
+    eventEmpty: false,
   },
   methods: {
+    // 加载页面数据
+    async initData() {
+      try {
+        await this.getSwiperBanner();
+        await this.getRecommendEventList();
+        await this.getEventList();
+      } catch (e) {
+        console.error(e);
+        const scroll = this.selectComponent('.scroll-view');
+        scroll.loadingFinished();
+      }
+    },
     // 获取全站轮播
     getSwiperBanner() {
-      api({
-        url: 'index/indexBanner'
-      }).then(res => {
-        this.setData({
-          swipers: res.data
-        });
+      return new Promise((reslove, reject) => {
+        api({
+          url: 'index/indexBanner'
+        }).then(res => {
+          this.setData({
+            swipers: res.data
+          });
+          reslove(res);
+        }).catch(reject);
       });
     },
     // 获取推荐活动列表
     getRecommendEventList() {
-      api({
-        url: 'event/recommendEventList'
-      }).then(res => {
-        this.setData({
-          recommendEventList: res.data.list,
-          recommendEventSkeleton: false
-        });
+      return new Promise((reslove, reject) => {
+        api({
+          url: 'event/recommendEventList'
+        }).then(res => {
+          this.setData({
+            recommendEventList: res.data.list,
+            recommendEventSkeleton: false,
+            recommendEventEmpty: res.data.list.length === 0
+          });
+          reslove(res);
+        }).catch(reject);
       });
     },
     // 获取活动列表
     getEventList() {
-      api({
-        url: 'event/eventList',
-        data: {
-          uid: APP.globalData.userInfo.uid,
-          type: this.data.active
-        }
-      }).then(res => {
-        this.setData({
-          eventList: res.data.list,
-          eventSkeleton: false
+      return new Promise((reslove, reject) => {
+        api({
+          url: 'event/eventList',
+          data: {
+            uid: APP.globalData.userInfo.uid,
+            type: this.data.active
+          }
+        }).then(res => {
+          this.setData({
+            eventList: res.data.list,
+            eventSkeleton: false,
+            eventEmpty: res.data.list.length === 0
+          });
+          wx.hideLoading();
+          reslove(res);
+        }).catch(e => {
+          wx.hideLoading();
+          reject(e);
         });
-        wx.hideLoading();
-      }).catch(() => {
-        wx.hideLoading();
       });
     },
     // Tabs切换
