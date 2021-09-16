@@ -39,13 +39,9 @@ Page({
     console.log('图片');
     this.cropper.imgReset();
   },
-  handleClickSubmit() {
-    this.cropper._click({
-      detail: {
-        x: 175,
-        y: 200,
-      }
-    });
+  handleClickSubmit(e) {
+    console.log(e);
+    this.cropper._click(e.detail);
   },
   clickcut(e) {
     console.log(e);
