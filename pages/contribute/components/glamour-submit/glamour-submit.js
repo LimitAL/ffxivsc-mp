@@ -186,7 +186,7 @@ Component({
         } else {
           this.triggerEvent('resetFields');
           wx.navigateTo({
-            url: '/pages/detail/detail?id=' + this.properties.editId + '&type=chaka',
+            url: '/pages/detail/detail?id=' + res.data.id + '&type=chaka',
           });
         }
       }).catch(() => {

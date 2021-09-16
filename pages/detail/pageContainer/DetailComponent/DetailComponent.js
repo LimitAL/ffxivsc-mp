@@ -239,7 +239,11 @@ Component({
     },
     // 返回
     onClickLeft() {
-      wx.navigateBack();
+      wx.navigateBack({
+        fail: wx.switchTab.bind(this, {
+          url: '/pages/contribute/create/create',
+        })
+      });
     },
     // 分享
     handleTapShare() {

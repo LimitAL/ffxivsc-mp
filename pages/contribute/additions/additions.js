@@ -121,6 +121,12 @@ Page({
 
   // 提交投稿
   onClickButton() {
+    if (!this.validateInSubmit()) {
+      return wx.showModal({
+        content: '至少需要设定两个以上部位的道具',
+        showCancel: false,
+      });
+    }
     this.setData({
       submitLoading: true,
       btnDisabled: true
@@ -146,7 +152,7 @@ Page({
       wx.navigateBack({
         success: () => {
           wx.redirectTo({
-            url: '/pages/detail/detail?id=' + res.data.glamourId + '&type=glamour',
+            url: '/pages/detail/detail?id=' + res.data.id + '&type=glamour',
           });
         }
       });
@@ -160,6 +166,12 @@ Page({
 
   // 保存编辑
   onClickEditButton() {
+    if (!this.validateInSubmit()) {
+      return wx.showModal({
+        content: '至少需要设定两个以上部位的道具',
+        showCancel: false,
+      });
+    }
     this.setData({
       draftLoading: true,
       btnDisabled: true
@@ -280,6 +292,19 @@ Page({
       currentOpretion: '',
       search: { item: '', color: '' }
     });
+  },
+
+  // 提交前校验
+  validateInSubmit() {
+    let items = [];
+    for (let i of Object.keys(this.data.items)) {
+      items.push({
+        category: parseInt(i),
+        name: this.data.items[i].name,
+        color: this.data.items[i].color
+      });
+    }
+    return items.filter(item => item.name).length > 1;
   },
 
   // 点击打开装备、染剂搜索弹层
