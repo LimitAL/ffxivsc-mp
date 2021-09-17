@@ -67,7 +67,7 @@ Page({
   },
   clickcut(e) {
     const _SELF = e;
-    if (e.detail.width < 405 || e.detail.height < 720) {
+    if (this.data.type === 0 && (e.detail.width < 405 || e.detail.height < 720)) {
       return wx.showModal({
         title: '图片尺寸不达标',
         content: '当前选择的区域裁剪尺寸未达到最低要求（405*720），当前为：' + e.detail.width + '|' + e.detail.height,
