@@ -1,0 +1,2 @@
+<!--components/WB-shareButton.wxml-->
+<view bindtap="click"><slot></slot></view>

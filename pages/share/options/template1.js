@@ -79,6 +79,6 @@ export const style = {
     height: 20,
     textAlign: 'center',
     // scale: 0,
-    fontSize: 7
+    fontSize: 7.4
   },
 }

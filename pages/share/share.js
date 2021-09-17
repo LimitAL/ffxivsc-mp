@@ -17,8 +17,17 @@ Page({
     options: [
       { name: '聊天', icon: 'wechat', openType: 'share' },
       { name: '朋友圈', icon: 'wechat-moments', openType: 'share' },
+      { name: '微博', icon: 'weibo' },
       { name: '保存到本地', icon: 'poster' },
     ],
+    // 微博分享参数
+    appkey: "489282547",
+    share: {
+      title: "",
+      content: "",
+      image_url: "",
+      h5_url: ''
+    }
   },
   widget: null,
 
@@ -28,7 +37,10 @@ Page({
       success: res => {
         if (res.errMsg.indexOf('ok') > -1) {
           this.setData({
-            subject: res.data
+            subject: res.data,
+            'share.title': res.data.title,
+            'share.content': res.data.description,
+            'share.image_url': res.data.glamourUrls[0]
           });
           this.initWidget(res.data);
         }
@@ -62,12 +74,18 @@ Page({
 
   // 点选分享
   onSelect(e) {
-    if (e.detail.index === 2) {
+    switch (e.detail.index) {
+    case 2:
+      this.selectComponent('#wb-share-button').click();
+      break;
+    case 3:
       this.extraImage().then(res => {
         wx.saveImageToPhotosAlbum({
           filePath: res.tempFilePath
         });
       });
+      break;
+    default:
     }
   },
 
@@ -75,9 +93,11 @@ Page({
   extraImage() {
     return new Promise((reslove, reject) => {
       const p2 = this.widget.canvasToTempFilePath();
-      p2.then(res => {
-        reslove(res);
-      }).catch(reject);
+      setTimeout(() => {
+        p2.then(res => {
+          reslove(res);
+        }).catch(reject);
+      }, 500);
     });
   },
 
