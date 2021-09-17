@@ -16,4 +16,4 @@
   </view>
 </view>
 
-<!-- <view class="empty" wx:if="{{ fixed }}" style="height: {{ paddingTop + menuBtnHeight }}px"></view> -->
+<view class="empty" wx:if="{{ fixed }}" style="height: {{ paddingTop + menuBtnHeight }}px"></view>
