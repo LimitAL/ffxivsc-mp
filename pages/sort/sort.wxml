@@ -21,13 +21,13 @@
     bindchange="handleSwiperChange">
     <!-- 页面1 - 幻化 -->
     <swiper-item class="swiper-item">
-      <Glamour id="glamour" headHeight="{{ headHeight + 40 }}" resizable="{{ resizable }}"
+      <Glamour id="glamour" headHeight="{{ headHeight }}" resizable="{{ resizable }}"
         resizableRPX="{{ resizableRPX }}" wx:if="{{ wxs.show(0, actived) }}" url="glamour/filterGlamourList"
         extra-data="{{ glamourQuery }}" />
     </swiper-item>
     <!-- 页面2 - 摄影 -->
     <swiper-item class="swiper-item">
-      <Scene id="scene" headHeight="{{ headHeight + 40 }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}"
+      <Scene id="scene" headHeight="{{ headHeight }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}"
         span="{{ span }}" wx:if="{{ wxs.show(1, actived) }}" url="chaka/filterChakaList"
         extra-data="{{ sceneQuery }}" />
     </swiper-item>
