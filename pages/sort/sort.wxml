@@ -7,30 +7,35 @@
     </navigator>
     <view class="top-tabbar" slot="title">
       <van-tabs active="{{ active }}" bind:change="onTabChange" line-width="20px">
-        <van-tab title="幻化" title-style="{{ active === 0 ? 'font-size:14px' : '' }}" name="{{ 0 }}"></van-tab>
-        <van-tab title="摄影" title-style="{{ active === 1 ? 'font-size:14px' : '' }}" name="{{ 1 }}"></van-tab>
+        <van-tab title="幻化" title-style="{{ active === 0 ? 'font-size:14px' : '' }}" name="{{ 0 }}" />
+        <van-tab title="摄影" title-style="{{ active === 1 ? 'font-size:14px' : '' }}" name="{{ 1 }}" />
+        <van-tab title="关注" title-style="{{ active === 2 ? 'font-size:14px' : '' }}" name="{{ 2 }}" wx:if="{{ uid }}" />
       </van-tabs>
     </view>
-    <block wx:if="{{ active === 0 }}">
-      <glamour-dropdown glamour-query="{{ glamourQuery }}" bind:change="handleGlamourDropdownChange" />
-    </block>
-    <block wx:else>
-      <chaka-dropdown scene-query="{{ sceneQuery }}" tag-label="{{ tagLabel }}" bind:change="handleChakaDropdownChange"
-        bind:tapSelectTag="handleTapSelectTag" bind:clearTag="handleClearTag" />
-    </block>
   </ffxivsc-custom-header>
+  <glamour-dropdown wx:if="{{ active === 0 }}" glamour-query="{{ glamourQuery }}"
+    bind:change="handleGlamourDropdownChange" />
+  <chaka-dropdown wx:if="{{ active === 1 }}" scene-query="{{ sceneQuery }}" tag-label="{{ tagLabel }}"
+    bind:change="handleChakaDropdownChange" bind:tapSelectTag="handleTapSelectTag" bind:clearTag="handleClearTag" />
   <swiper class="swiper" style="height:calc(100vh - {{ headHeight }}px)" current="{{ active }}"
     bindchange="handleSwiperChange">
     <!-- 页面1 - 幻化 -->
     <swiper-item class="swiper-item">
-      <Glamour id="glamour" headHeight="{{ headHeight }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}"
-        wx:if="{{ wxs.show(0, actived) }}" url="glamour/filterGlamourList" extra-data="{{ glamourQuery }}" />
+      <Glamour id="glamour" headHeight="{{ headHeight + 40 }}" resizable="{{ resizable }}"
+        resizableRPX="{{ resizableRPX }}" wx:if="{{ wxs.show(0, actived) }}" url="glamour/filterGlamourList"
+        extra-data="{{ glamourQuery }}" />
     </swiper-item>
     <!-- 页面2 - 摄影 -->
     <swiper-item class="swiper-item">
-      <Scene id="scene" headHeight="{{ headHeight }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}"
+      <Scene id="scene" headHeight="{{ headHeight + 40 }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}"
         span="{{ span }}" wx:if="{{ wxs.show(1, actived) }}" url="chaka/filterChakaList"
         extra-data="{{ sceneQuery }}" />
+    </swiper-item>
+    <!-- 页面3 - 关注 -->
+    <swiper-item class="swiper-item" wx:if="{{ uid }}">
+      <Scene id="scene" headHeight="{{ headHeight }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}"
+        image-key="coverImage" span="{{ span }}" wx:if="{{ wxs.show(2, actived) }}" url="message/dynamicList"
+        extra-data="{{ forkQuery }}" />
     </swiper-item>
   </swiper>
 </view>

@@ -33,6 +33,10 @@ Component({
     extraData: { // 扩展查询参数
       type: Object,
       value: {}
+    },
+    imageKey: { // 图片Key
+      type: String,
+      value: 'images'
     }
   },
   data: {
@@ -76,7 +80,7 @@ Component({
           const CURRENT = this.getMinPosition(HEIGHTS);
           // console.log(CURRENT, HEIGHTS);
           LIST[CURRENT].push(item);
-          HEIGHTS[CURRENT] += item.images.imageHeight;
+          HEIGHTS[CURRENT] += item[this.properties.imageKey] ? item[this.properties.imageKey].imageHeight : 720;
         });
         this.setData({
           list: LIST,

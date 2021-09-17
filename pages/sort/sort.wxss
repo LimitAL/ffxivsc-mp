@@ -1,7 +1,7 @@
 /* pages/sort/sort.wxss */
 
 .top-tabbar {
-  width: 100px;
+  width: 120px;
 }
 
 .swiper{

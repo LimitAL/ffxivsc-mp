@@ -10,6 +10,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    uid: '',
     active: 0, // 当前激活标签
     actived: [0], // 已被激活的标签
     headHeight: 91,
@@ -29,6 +30,9 @@ Page({
       styleId: 0, // 主题ID
       timeType: 0,
       sortType: 0,
+    },
+    forkQuery: {
+      token: APP.globalData.userInfo.token,
     },
     tagLabel: '标签',
     activeId: null,
@@ -60,6 +64,16 @@ Page({
       COMPONENT.triggerRefresh();
       this.needRefresh = false;
     }
+    this.setData({
+      'forkQuery.token': APP.globalData.userInfo.token
+    });
+    APP.getGlobalData().then(res => {
+      this.setData({
+        uid: res.uid
+      });
+    }).catch(e => {
+      console.log('fail', e);
+    });
   },
 
   // Tabs切换

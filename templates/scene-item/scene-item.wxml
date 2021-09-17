@@ -1,8 +1,10 @@
 <template name="scene-item">
-  <navigator class="template-glamour-wrapper" url="/pages/detail/detail?id={{ chakaId }}&type=chaka" hover-class="none">
+  <navigator class="template-glamour-wrapper"
+    url="/pages/detail/detail?id={{ chakaId || worksId }}&type={{ !type || type === 2 ? 'chaka' : 'glamour' }}"
+    hover-class="none">
     <view class="template-glamour-item flex-col">
       <van-image width="100%" fit="widthFix" image-class="vex-template-glamour-item-image"
-        class="template-glamour-item-image" src="{{ images.imageUrl }}" />
+        class="template-glamour-item-image" src="{{ coverUrl || images.imageUrl || coverImage.imageUrl }}" />
       <view class="template-glamour-item-info flex-col">
         <view class="template-glamour-item-info-title">{{ title }}</view>
         <view class="template-glamour-item-info-footer flex-row flex-align-center flex-between">
