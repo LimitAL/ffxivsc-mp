@@ -12,18 +12,17 @@
         <van-tab title="关注" title-style="{{ active === 2 ? 'font-size:14px' : '' }}" name="{{ 2 }}" wx:if="{{ uid }}" />
       </van-tabs>
     </view>
+    <glamour-dropdown wx:if="{{ active === 0 }}" glamour-query="{{ glamourQuery }}"
+      bind:change="handleGlamourDropdownChange" />
+    <chaka-dropdown wx:if="{{ active === 1 }}" scene-query="{{ sceneQuery }}" tag-label="{{ tagLabel }}"
+      bind:change="handleChakaDropdownChange" bind:tapSelectTag="handleTapSelectTag" bind:clearTag="handleClearTag" />
   </ffxivsc-custom-header>
-  <glamour-dropdown wx:if="{{ active === 0 }}" glamour-query="{{ glamourQuery }}"
-    bind:change="handleGlamourDropdownChange" />
-  <chaka-dropdown wx:if="{{ active === 1 }}" scene-query="{{ sceneQuery }}" tag-label="{{ tagLabel }}"
-    bind:change="handleChakaDropdownChange" bind:tapSelectTag="handleTapSelectTag" bind:clearTag="handleClearTag" />
   <swiper class="swiper" style="height:calc(100vh - {{ headHeight }}px)" current="{{ active }}"
     bindchange="handleSwiperChange">
     <!-- 页面1 - 幻化 -->
     <swiper-item class="swiper-item">
-      <Glamour id="glamour" headHeight="{{ headHeight }}" resizable="{{ resizable }}"
-        resizableRPX="{{ resizableRPX }}" wx:if="{{ wxs.show(0, actived) }}" url="glamour/filterGlamourList"
-        extra-data="{{ glamourQuery }}" />
+      <Glamour id="glamour" headHeight="{{ headHeight }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}"
+        wx:if="{{ wxs.show(0, actived) }}" url="glamour/filterGlamourList" extra-data="{{ glamourQuery }}" />
     </swiper-item>
     <!-- 页面2 - 摄影 -->
     <swiper-item class="swiper-item">
