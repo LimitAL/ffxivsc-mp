@@ -121,6 +121,9 @@
     <van-cell title="{{ item.favoriteName }}" value="{{ item.collectionNumber }}" is-link wx:for="{{ favorite }}"
       wx:key="favoriteId" bind:click="handleTapCollectionAction" id="{{ item.favoriteId }}"></van-cell>
   </scroll-view>
+  <view class="van-popup-button">
+    <van-button round block type="info" bing:click="onClose">关闭</van-button>
+  </view>
 </van-popup>
 
 <van-action-sheet show="{{ oprationShow }}" actions="{{ actions }}" cancel-text="取消" close-on-click-action="{{ false }}"

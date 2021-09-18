@@ -25,3 +25,8 @@
   padding: 20px;
   text-align: center;
 }
+
+.style-label{
+  font-size: 10px;
+  white-space: nowrap;
+}

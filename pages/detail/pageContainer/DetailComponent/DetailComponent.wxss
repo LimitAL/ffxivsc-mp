@@ -180,6 +180,10 @@
   max-height: 400rpx;
 }
 
+.van-popup-button {
+  padding: 10px;
+}
+
 .vex-cell-class {
   margin: 2px 0;
   border-radius: 7px;

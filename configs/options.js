@@ -263,5 +263,6 @@ export const CHAKA_STYLE = [
   { name: '风光', value: 4 },
   { name: '人像', value: 5 },
   { name: '装修', value: 6 },
-  { name: '生物', value: 7 }
+  { name: '生物', value: 7 },
+  { name: '合成', value: 8 },
 ];
