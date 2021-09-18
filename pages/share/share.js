@@ -32,6 +32,9 @@ Page({
   widget: null,
 
   onLoad: function (options) {
+    wx.showLoading({
+      title: '正在生成',
+    });
     wx.getStorage({
       key: field.SHARE_TEMPLATE,
       success: res => {
@@ -43,7 +46,12 @@ Page({
             'share.image_url': res.data.glamourUrls[0]
           });
           this.initWidget(res.data);
+        } else {
+          wx.showToast({ title: '分享模板生成失败' });
         }
+      },
+      fail: () => {
+        wx.showToast({ title: '分享模板生成失败' });
       }
     });
   },
@@ -53,6 +61,7 @@ Page({
     this.widget = this.selectComponent('.widget');
     setTimeout(() => {
       this.generateCanvas(data);
+      wx.hideLoading();
     }, 500);
   },
 
@@ -62,6 +71,11 @@ Page({
     const p1 = this.widget.renderToCanvas({
       wxml: TEMPLATE.html(data),
       style: TEMPLATE.css
+    });
+    p1.then(res => {
+      console.log('success', res);
+    }).catch(e => {
+      console.log('error', e);
     });
     setTimeout(() => {
       this.extraImage().then(res => {
@@ -103,6 +117,9 @@ Page({
 
   // 切换模板
   handleSwitchTemplate(e) {
+    wx.showLoading({
+      title: '正在切换',
+    });
     const INDEX = parseInt(e.currentTarget.dataset.index);
     this.setData({
       template: INDEX

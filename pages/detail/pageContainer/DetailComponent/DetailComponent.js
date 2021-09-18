@@ -151,6 +151,7 @@ Component({
           });
           wx.hideLoading();
         });
+        this.triggerEvent('subjectSubmit', this.data.data);
       }).catch(e => {
         wx.hideLoading();
         wx.showModal({

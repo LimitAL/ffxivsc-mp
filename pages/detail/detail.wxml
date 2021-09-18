@@ -1,3 +1,3 @@
 <!--pages/detail/detail.wxml-->
 <DetailComponent glamourId="{{ glamourId }}" type="{{ type }}" favorite="{{ favorite }}"
-  bind:collectionChange="handleCollectionChange" />
+  bind:collectionChange="handleCollectionChange" bind:subjectSubmit="handleSubmitSubject" />

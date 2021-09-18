@@ -1,5 +1,5 @@
-const BASE_URL = 'https://test.app.ffxivsc.cn/';
-// const BASE_URL = 'https://app.ffxivsc.cn/';
+// const BASE_URL = 'https://test.app.ffxivsc.cn/';
+const BASE_URL = 'https://app.ffxivsc.cn/';
 
 export function api({ url, method, data }) {
   return new Promise((reslove, reject) => {
@@ -18,10 +18,14 @@ export function api({ url, method, data }) {
             content: res.data.message || res.data.error,
             showCancel: false
           });
+          console.log('err', res, url);
           reject(res);
         }
       },
-      fail: reject
+      fail: e => {
+        console.log('err', e);
+        reject(e);
+      }
     });
   });
 }
@@ -35,7 +39,7 @@ export function upload({ uid, file, type, zone, token }) {
       formData: { uid, type, zone, token },
       success: res => {
         const DATA = typeof res.data === 'string' ? JSON.parse(res.data) : res.data;
-        if (DATA.status === 1 ) {
+        if (DATA.status === 1) {
           reslove(DATA);
         } else {
           reject(DATA);
