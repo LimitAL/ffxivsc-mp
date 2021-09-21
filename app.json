@@ -47,7 +47,8 @@
     "pages/settings/resetPwd/resetPwd",
     "pages/reports/report/report",
     "pages/reports/reportAdditions/reportAdditions",
-    "pages/avatar-cropper/avatar-cropper"
+    "pages/avatar-cropper/avatar-cropper",
+    "pages/webview/webview"
   ],
   "window": {
     "backgroundTextStyle": "light",

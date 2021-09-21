@@ -4,8 +4,8 @@
     <van-cell title="账号设置" isLink url="/pages/settings/account/account" />
   </van-cell-group>
   <van-cell-group custom-class="vex-cell-group">
-    <van-cell title="隐私" isLink bind:click="handleTapText" />
-    <van-cell title="用户注册协议" isLink bind:click="handleTapText" />
+    <van-cell title="隐私" isLink url="/pages/webview/webview?type=privacy" />
+    <van-cell title="用户注册协议" isLink url="/pages/webview/webview?type=user_agreement" />
   </van-cell-group>
   <van-cell-group custom-class="vex-cell-group" bind:click="handleTapText">
     <van-cell title="意见反馈" isLink bind:click="handleTapText" />

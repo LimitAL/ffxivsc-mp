@@ -5,6 +5,7 @@
 }
 
 .link {
+  display: inline;
   color: var(--link-color);
 }
 

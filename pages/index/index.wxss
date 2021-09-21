@@ -9,7 +9,7 @@
 }
 
 .glamour-wrapper {
-  padding: 0 4px;
+  padding: 0 2x;
   background-color: var(--background-color-secondary);
 }
 

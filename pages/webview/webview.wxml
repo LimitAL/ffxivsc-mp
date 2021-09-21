@@ -1,0 +1,5 @@
+<!--pages/webview/webview.wxml-->
+<page-meta>
+  <navigation-bar title="{{ title }}"></navigation-bar>
+</page-meta>
+<web-view src="{{ src }}"></web-view>

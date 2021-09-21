@@ -2,7 +2,8 @@
 <view class="protocol">
   <van-checkbox value="{{ checked }}" bind:change="onProtocolChange">
     <text class="normal-text">同意光之收藏家</text>
-    <text class="link" catchtap="handleTapProtocol">《注册协议》</text>
-    <text class="link" catchtap="handleTapProtocol">《隐私权政策》</text>
+    <navigator catchtap="handleTapProtocol" class="link" url="/pages/webview/webview?type=privacy">《注册协议》</navigator>
+    <navigator catchtap="handleTapProtocol" class="link" url="/pages/webview/webview?type=user_agreement">《隐私权政策》
+    </navigator>
   </van-checkbox>
 </view>
