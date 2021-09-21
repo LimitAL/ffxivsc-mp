@@ -17,8 +17,8 @@
     <chaka-dropdown wx:if="{{ active === 1 }}" scene-query="{{ sceneQuery }}" tag-label="{{ tagLabel }}"
       bind:change="handleChakaDropdownChange" bind:tapSelectTag="handleTapSelectTag" bind:clearTag="handleClearTag" />
   </ffxivsc-custom-header>
-  <swiper class="swiper" style="height:calc(100vh - {{ headHeight }}px)" current="{{ active }}"
-    bindchange="handleSwiperChange">
+  <swiper class="swiper" style="height:calc(100vh - {{ headHeight - (active === 2 ? 40 : 0) }}px)"
+    current="{{ active }}" bindchange="handleSwiperChange">
     <!-- 页面1 - 幻化 -->
     <swiper-item class="swiper-item">
       <Glamour id="glamour" headHeight="{{ headHeight }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}"
@@ -32,7 +32,7 @@
     </swiper-item>
     <!-- 页面3 - 关注 -->
     <swiper-item class="swiper-item" wx:if="{{ uid }}">
-      <Scene id="scene" headHeight="{{ headHeight }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}"
+      <Scene id="scene" headHeight="{{ headHeight - 40 }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}"
         image-key="coverImage" span="{{ span }}" wx:if="{{ wxs.show(2, actived) }}" url="message/dynamicList"
         extra-data="{{ forkQuery }}" />
     </swiper-item>
