@@ -73,6 +73,7 @@ App({
   getGlobalData() {
     return new Promise((reslove) => {
       if (this.globalData.userInfo.uid) {
+        console.log('direct return');
         reslove(this.globalData.userInfo);
       } else {
         return this.checkSessionToLogin;
@@ -82,9 +83,11 @@ App({
   // 用户信息有效性校验，并初始化登录
   checkSessionToLogin() {
     return new Promise((reslove, reject) => {
+      console.log('promise start');
       wx.getStorage({
         key: field.USER_INFO,
         success: res => {
+          console.log('storage success', res);
           if (res.errMsg.indexOf('ok') > -1) {
             this.globalData.userInfo = res.data;
             if (CHECK) {
@@ -108,10 +111,14 @@ App({
               reslove(this.globalData.userInfo);
             }
           } else {
+            console.log('storage success reject');
             reject(res);
           }
         },
-        fail: reject
+        fail: e => {
+          console.log('storage');
+          reject(e);
+        }
       });
     });
   },

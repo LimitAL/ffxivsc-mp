@@ -1,1 +1,3 @@
 /* pages/author/author.wxss */
+
+@import '../user/user.wxss';

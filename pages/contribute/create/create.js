@@ -33,11 +33,10 @@ Page({
     tagLabel: '', // 摄影标签文本
     images: getBaseImages(),
   },
-  onLoad: function (options) {
-
-  },
-
   onShow() {
+    this.setData({
+      uid: APP.globalData.userInfo.uid
+    });
     APP.getGlobalData().then(res => {
       this.setData({
         uid: res.uid

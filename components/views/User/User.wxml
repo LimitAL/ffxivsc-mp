@@ -76,7 +76,8 @@
     </view>
     <!-- </van-sticky> -->
   </view>
-  <van-tabs active="{{ active }}" line-width="187.5" swipeable animated bind:change="onChange">
+  <van-tabs class="vex-tabs" active="{{ active }}" line-width="187.5" swipeable animated title-active-color="#1890ff"
+    bind:change="onChange">
     <van-tab title="作品" name="{{ 0 }}">
       <view class="flex-col">
         <ContentWrapper list="{{ glamourData }}" title="幻化" loading="{{ workLoading }}" height="444.444rpx"
@@ -93,6 +94,7 @@
         loading="{{ collectionLoading }}" />
     </van-tab>
   </van-tabs>
+  <view class="apple-safe-bottom"></view>
 </view>
 
 <van-dialog id="van-dialog" />

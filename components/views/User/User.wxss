@@ -141,3 +141,7 @@
 .user-plane-actions {
   margin-top: 16px;
 }
+
+.vex-tabs {
+  --tabs-line-height: 40px;
+}

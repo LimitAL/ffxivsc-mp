@@ -6,6 +6,9 @@ Page({
     uid: ''
   },
   onShow: function () {
+    this.setData({
+      uid: APP.globalData.userInfo.uid
+    });
     APP.getGlobalData().then(res => {
       this.setData({
         uid: res.uid
