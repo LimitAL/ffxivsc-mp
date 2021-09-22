@@ -1,11 +1,11 @@
 <!--pages/contribute/create/image-item/image-item.wxml-->
-<view class="{{ activeMode === 0 ? 'glamour-image-item' : 'shoot-image-item' }} flex-col">
+<view class="shoot-image-item flex-col">
   <view class="{{ itemData.url ? 'has-url' : 'empty-image' }}" bindtap="handleTapImage"
     data-dragId="{{ itemData.dragId }}">
-    <van-icon name="photograph" color="#dfdfdf" size="25px" />
+    <van-icon name="plus" color="#dfdfdf" size="80px" />
   </view>
-  <image src="{{ itemData.url }}" class="{{ activeMode === 0 ? 'glamour-item-img' : 'shoot-item-img' }}"
-    wx:if="{{ itemData.url }}" catchtap="handlePrevImage" mode="aspectFill" />
+  <image src="{{ itemData.url }}" class="shoot-item-img" wx:if="{{ itemData.url }}" catchtap="handlePrevImage"
+    mode="aspectFill" />
   <!-- 封面角标 -->
   <view wx:if="{{ itemData.cover }}" class="badge">封面</view>
   <!-- 移除图片 -->

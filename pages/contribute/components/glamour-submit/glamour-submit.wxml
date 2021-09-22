@@ -16,7 +16,7 @@
   <!-- 投稿信息：摄影投稿特有 -->
   <block wx:if="{{ active === 1 }}">
     <van-cell use-label-slot title="投稿信息" border="{{ false }}">
-      <view class="flex-col" slot="label">
+      <view class="chaka-field flex-col" slot="label">
         <van-cell isLink value="{{ styleLabel || '请选择' }}" border="{{ false }}" bind:click="handleTapStyle" use-label-slot>
           <text slot="title">分类<text class="tips-text">（必填）</text></text>
           <text slot="label" class="style-label">※如您的作品使用了合成技法，请选择合成分类</text>
@@ -32,7 +32,7 @@
     <text slot="title">投稿图片<text class="tips-text">（首张封面必传）</text></text>
     <view slot="label" class="column">
       <wxp-drag generic:item="image-item" list-data="{{ images }}" columns="{{ 3 }}"
-        item-height="{{ active === 0 ? 192 : 108 }}" active-mode="{{ active }}" bind:sortend="handleSortEnd"
+        item-height="108" active-mode="{{ active }}" bind:sortend="handleSortEnd"
         bind:click="handleClickImage" bind:remove="handleRemoveImage">
       </wxp-drag>
     </view>
