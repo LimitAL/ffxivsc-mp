@@ -36,6 +36,10 @@
   background-color: #999;
 }
 
+.user-head-action {
+  margin-right: 10px;
+}
+
 .user-head-image {
   width: 100%;
   height: 140px;
@@ -94,7 +98,7 @@
   padding: 0 20px;
 }
 
-.user-plane-number:not(:last-child){
+.user-plane-number:not(:last-child) {
   border-right: 1px solid #f9f9f9;
 }
 
@@ -115,6 +119,10 @@
   max-height: 100px;
 }
 
+.user-plane-second {
+  margin-top: 10px;
+}
+
 .user-plane-second-number {
   align-items: baseline;
 }
@@ -126,7 +134,7 @@
 }
 
 .user-plane-second-label {
-  margin-right: 10px;
+  margin-right: 20px;
   color: var(--text-color-secondary);
 }
 

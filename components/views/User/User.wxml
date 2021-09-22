@@ -4,10 +4,10 @@
   <van-nav-bar fixed custom-class="vex-nav-bar" border="{{ false }}">
     <view slot="left" class="flex-row flex-align-center">
       <block wx:if="{{ type === 'self' }}">
-        <navigator url="/pages/settings/setting/setting">
+        <navigator class="user-head-action" url="/pages/settings/setting/setting">
           <van-icon custom-class="vex-nav-icon" name="setting-o" size="20px" color="#fff" />
         </navigator>
-        <navigator url="/pages/search/main/main">
+        <navigator class="user-head-action" url="/pages/search/main/main">
           <van-icon custom-class="vex-nav-icon" name="plus" size="20px" color="#fff" />
         </navigator>
       </block>
@@ -74,7 +74,7 @@
     </view>
     <!-- </van-sticky> -->
   </view>
-  <van-tabs active="{{ active }}" swipeable animated bind:change="onChange">
+  <van-tabs active="{{ active }}" line-width="187.5" swipeable animated bind:change="onChange">
     <van-tab title="作品" name="{{ 0 }}">
       <view class="flex-col">
         <ContentWrapper list="{{ glamourData }}" title="幻化" loading="{{ workLoading }}" height="444.444rpx"
