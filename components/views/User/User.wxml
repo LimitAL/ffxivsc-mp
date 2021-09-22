@@ -13,9 +13,11 @@
       </block>
       <!-- <van-button size="mini" type="info" wx:else>关注</van-button> -->
       <block wx:else>
-        <van-icon custom-class="vex-nav-icon" name="arrow-left" size="20px" color="#fff" bind:click="handleTapReturn" />
-        <van-icon custom-class="vex-nav-icon" name="/images/icon/black-list{{ blackState === 1 ? '-current' : '' }}.svg"
-          size="20px" bind:click="handleTapBlack" wx:if="{{ forkState !== -1 }}" />
+        <van-icon class="user-head-action" custom-class="vex-nav-icon" name="arrow-left" size="20px" color="#fff"
+          bind:click="handleTapReturn" />
+        <van-icon class="user-head-action" custom-class="vex-nav-icon"
+          name="/images/icon/black-list{{ blackState === 1 ? '-current' : '' }}.svg" size="20px"
+          bind:click="handleTapBlack" wx:if="{{ forkState !== -1 }}" />
       </block>
     </view>
   </van-nav-bar>

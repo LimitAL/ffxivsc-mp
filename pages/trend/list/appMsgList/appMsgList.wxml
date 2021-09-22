@@ -6,7 +6,7 @@
     <van-skeleton custom-class="vex-skeleton" wx:if="{{ skeleton }}" row="6" />
     <van-cell wx:for="{{ list }}" wx:key="messageId" title="{{ item.title }}" use-label-slot>
       <view class="flex-col" slot="label">
-        <text>{{ item.content }}</text>
+        <text class="description">{{ item.content }}</text>
         <text class="time">{{ wxs.getDateTime(item.createdTime) }}</text>
       </view>
     </van-cell>
