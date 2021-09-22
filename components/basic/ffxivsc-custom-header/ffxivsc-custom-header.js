@@ -11,6 +11,10 @@ Component({
     beforeWidth: {
       type: String,
       value: '20%'
+    },
+    borderBottom: {
+      type: Boolean,
+      value: false
     }
   },
   data: {

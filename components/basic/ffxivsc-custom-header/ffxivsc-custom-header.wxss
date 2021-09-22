@@ -3,8 +3,15 @@
 .container {
   position: relative;
   background-color: var(--background-color);
-  box-shadow: var(--box-shadow2);
   z-index: 9;
+}
+
+.container-shadow {
+  box-shadow: var(--box-shadow2);
+}
+
+.container-line{
+  border-bottom: 1px solid #f5f5f5;
 }
 
 .fixed {
