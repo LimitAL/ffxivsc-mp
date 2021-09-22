@@ -7,9 +7,9 @@
     </navigator>
     <view class="top-tabbar" slot="title">
       <van-tabs active="{{ active }}" bind:change="onTabChange" line-width="20px">
-        <van-tab title="幻化" title-style="{{ active === 0 ? 'font-size:14px' : '' }}" name="{{ 0 }}" />
-        <van-tab title="摄影" title-style="{{ active === 1 ? 'font-size:14px' : '' }}" name="{{ 1 }}" />
-        <van-tab title="关注" title-style="{{ active === 2 ? 'font-size:14px' : '' }}" name="{{ 2 }}" wx:if="{{ uid }}" />
+        <van-tab title="幻化" title-style="{{ active === 0 ? 'font-size:15px;color:#1890ff;' : '' }}" name="{{ 0 }}" />
+        <van-tab title="摄影" title-style="{{ active === 1 ? 'font-size:15px;color:#1890ff;' : '' }}" name="{{ 1 }}" />
+        <van-tab title="关注" title-style="{{ active === 2 ? 'font-size:15px;color:#1890ff;' : '' }}" name="{{ 2 }}" wx:if="{{ uid }}" />
       </van-tabs>
     </view>
     <glamour-dropdown wx:if="{{ active === 0 }}" glamour-query="{{ glamourQuery }}"

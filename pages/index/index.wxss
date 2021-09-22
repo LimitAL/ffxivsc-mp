@@ -13,6 +13,11 @@
   background-color: var(--background-color-secondary);
 }
 
-.swiper{
+.swiper {
   width: 100vw;
+}
+
+.vex-van-tabs {
+  padding: 0 100px;
+  --tabs-line-height: 40px;
 }

@@ -23,5 +23,8 @@ module.exports = {
       hour + ":" + minute + ":" + second
     ]
     return arr[type];
+  },
+  userAvatar: function (avatar) {
+    return avatar || 'https://pic.imgdb.cn/item/5d46a63a451253d178528c79.jpg';
   }
 }

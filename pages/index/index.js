@@ -28,6 +28,8 @@ Page({
         resizableRPX,
         span: APP.globalData.deviceInfo.span
       });
+    }).catch(() => {
+      console.log('未登录');
     });
   },
 

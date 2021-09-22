@@ -14,6 +14,7 @@
 }
 
 .field-control {
+  border-radius: 4px;
   --cell-background-color: var(--background-color-secondary);
 }
 
@@ -26,7 +27,11 @@
   text-align: center;
 }
 
-.style-label{
+.style-label {
   font-size: 10px;
   white-space: nowrap;
+}
+
+.chaka-field {
+  --cell-horizontal-padding: 0;
 }

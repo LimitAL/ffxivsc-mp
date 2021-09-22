@@ -141,6 +141,9 @@ App({
         if (e.errMsg.indexOf('ok') > -1 && e.data) {
           this.globalData.deviceInfo = e.data;
         }
+      },
+      fail: () => {
+        console.log('未获取到本地设备信息');
       }
     });
     wx.getSystemInfo({

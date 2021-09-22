@@ -8,12 +8,14 @@
     <navigator slot="before" url="/pages/search/main/main">
       <van-icon name="search" size="20px"></van-icon>
     </navigator>
-    <van-tabs active="{{ active }}" bind:change="onTabChange" line-width="20px" swipeable animated>
-      <!-- <van-tab title="推荐" title-style="{{ active === 0 ? 'font-size:14px' : '' }}"></van-tab> -->
-      <van-tab title="幻化" title-style="{{ active === 1 ? 'font-size:14px' : '' }}" name="{{ 1 }}"></van-tab>
-      <van-tab title="摄影" title-style="{{ active === 2 ? 'font-size:14px' : '' }}" name="{{ 2 }}"></van-tab>
-      <van-tab title="活动" title-style="{{ active === 3 ? 'font-size:14px' : '' }}" name="{{ 3 }}"></van-tab>
-    </van-tabs>
+    <view class="vex-van-tabs">
+      <van-tabs active="{{ active }}" bind:change="onTabChange" line-width="20px" swipeable animated>
+        <!-- <van-tab title="推荐" title-style="{{ active === 0 ? 'font-size:14px' : '' }}"></van-tab> -->
+        <van-tab title="幻化" title-style="{{ active === 1 ? 'font-size:16px;color:#1890ff;' : '' }}" name="{{ 1 }}"></van-tab>
+        <van-tab title="摄影" title-style="{{ active === 2 ? 'font-size:16px;color:#1890ff;' : '' }}" name="{{ 2 }}"></van-tab>
+        <van-tab title="活动" title-style="{{ active === 3 ? 'font-size:16px;color:#1890ff;' : '' }}" name="{{ 3 }}"></van-tab>
+      </van-tabs>
+    </view>
   </ffxivsc-custom-header>
   <swiper class="swiper" style="height:calc(100vh - {{ headHeight }}px)" current="{{ active - 1 }}"
     bindchange="handleSwiperChange">
