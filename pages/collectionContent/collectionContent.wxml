@@ -10,7 +10,7 @@
         url="/pages/detail/detail?id={{ item.chakaId || item.glamourId }}&type={{ type === 1 ? 'glamour' : 'chaka' }}">
         <!-- <view class="content-info-prev flex-row">
           <view hidden="{{ item.isShow === 0 }}">
-            <van-icon name="closed-eye" />
+            <van-icon name="/images/icon/eye-closed.svg" />
           </view>
           <view hidden="{{ item.isTop === 0 }}">
             <van-icon name="back-top" />

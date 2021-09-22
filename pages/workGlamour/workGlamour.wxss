@@ -27,7 +27,7 @@
 }
 
 .content-info {
-  bottom: 2px;
+  bottom: 4px;
 }
 
 .audit {
