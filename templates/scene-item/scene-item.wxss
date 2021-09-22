@@ -1,5 +1,6 @@
 .template-glamour-wrapper {
-  padding: 5px;
+  /* padding: 5px; */
+  padding: 2px;
   min-height: 100px;
 }
 
