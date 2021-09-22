@@ -12,7 +12,7 @@
     </view>
     <view class="dynamic-item-content">{{ label }} {{ type }}</view>
     <navigator class="dynamic-item-extra flex-row"
-      url="/pages/detail/detail?id={{ worksId }}&type={{ type === 1 ? 'glamour' : 'chaka' }}">
+      url="/pages/detail/detail?id={{ worksId }}&type={{ type === 0 ? 'glamour' : 'chaka' }}">
       <view class="dynamic-item-extra-image">
         <image class="dynamic-item-extra-image-asset" src="{{ cover }}" mode="aspectFill" />
       </view>
