@@ -14,9 +14,6 @@ Page({
     resizableRPX: true, // RPX兼容模式
     span: 'xs', // 栅格类型
   },
-  onLoad: function (options) {
-
-  },
   onShow: function () {
     this.setData({
       uid: APP.globalData.userInfo.uid

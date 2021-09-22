@@ -4,6 +4,6 @@
   <ffxivsc-scroll-view class="scroll-view" headHeight="{{ headHeight }}" bind:onload="handleGetData"
     finished="{{ finished }}" empty="{{ empty }}">
     <template is="dynamic-item" wx:for="{{ list }}" wx:key="index"
-      data="{{ label: '收藏了我的作品', avatar: item.avatar, cover: item.coverUrl, title: item.title, name: item.name, time: item.createdTime, description: item.description }}" />
+      data="{{ label: '收藏了我的作品', avatar: item.avatar, cover: item.coverUrl, title: item.title, name: item.name, time: item.createdTime, description: item.description,userId: item.userId, worksId: item.worksId, type: item.type }}" />
   </ffxivsc-scroll-view>
 </view>

@@ -37,10 +37,11 @@
 }
 
 .dynamic-item-user {
-  justify-content: space-around;
+  /* justify-content: space-around; */
 }
 
 .dynamic-item-user-name {
+  margin-bottom: 6px;
   font-weight: bold;
 }
 
@@ -70,15 +71,16 @@
 }
 
 .dynamic-item-extra-wrapper {
-  justify-content: space-around;
+  justify-content: center;
   padding: 12px;
 }
 
-.dynamic-item-extra-title {
+/* .dynamic-item-extra-title {
   margin-bottom: 10px;
-}
+} */
 
 .dynamic-item-extra-desc {
+  margin-top: 10px;
   font-size: 10px;
   color: var(--text-color-secondary);
   display: -webkit-box;

@@ -1,7 +1,7 @@
 .template-glamour-wrapper {
   height: 0;
   /* padding: 5px 5px 173.49% 5px; */
-  padding: 5px 2px 178.49% 2px;
+  padding: 5px 2px 177.49% 2px;
 }
 
 .template-glamour-item {
@@ -36,10 +36,14 @@
   font-size: 12px;
 }
 
-.template-glamour-item-info-footer{
+.template-glamour-item-info-footer {
   font-size: 10px;
 }
 
 .template-glamour-item-info-number {
   color: #999;
+}
+
+.template-glamour-item-image-vex {
+  vertical-align: middle;
 }

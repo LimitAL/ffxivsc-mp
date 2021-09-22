@@ -1,13 +1,14 @@
+<wxs src="/utils/utils.wxs" module="wxs" />
 <template name="glamour-item">
   <navigator class="template-glamour-wrapper" url="/pages/detail/detail?id={{ glamourId }}" hover-class="none">
     <view class="template-glamour-item flex-col">
       <van-image width="100%" height="{{ resizableRPX ? '552rpx' : '350rpx' }}" fit="cover"
-        class="template-glamour-item-image" src="{{ coverUrl }}" lazy-load />
+        class="template-glamour-item-image" src="{{ coverUrl }}" lazy-load custom-class="template-glamour-item-image-vex" />
       <view class="template-glamour-item-info flex-col">
         <view class="template-glamour-item-info-title">{{ title }}</view>
         <view class="template-glamour-item-info-footer flex-row flex-align-center flex-between">
           <view class="flex-row flex-align-center">
-            <van-image class="template-glamour-item-info-avatar" width="20px" height="20px" round src="{{ avatar }}" />
+            <van-image class="template-glamour-item-info-avatar" width="20px" height="20px" round src="{{ wxs.userAvatar(avatar) }}" />
             <text>{{ name }}</text>
           </view>
           <view class="template-glamour-item-info-number flex-row flex-align-center">

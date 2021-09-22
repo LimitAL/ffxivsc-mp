@@ -1,4 +1,5 @@
 <!--components/views/User/User.wxml-->
+<wxs src="/utils/utils.wxs" module="wxs" />
 <view class="contianer flex-col">
   <van-nav-bar fixed custom-class="vex-nav-bar" border="{{ false }}">
     <view slot="left" class="flex-row flex-align-center">
@@ -29,7 +30,7 @@
     <view class="user-plane flex-col">
       <view class="user-plane-first flex-row">
         <view class="user-plane-avatar {{ isFixed ? 'user-plane-avatar-fixed' : '' }}">
-          <image class="user-plane-avatar-asset" src="{{ avatar }}" />
+          <image class="user-plane-avatar-asset" src="{{ wxs.userAvatar(avatar) }}" />
         </view>
         <view class="user-plane-numbers flex-row">
           <view class="user-plane-number flex-col flex-align-center">

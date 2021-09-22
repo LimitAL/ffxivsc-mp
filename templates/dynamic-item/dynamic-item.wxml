@@ -2,23 +2,24 @@
 <template name="dynamic-item">
   <view class="dynamic-item flex-col">
     <view class="flex-row">
-      <view class="dynamic-item-avatar">
-        <image class="dynamic-item-avatar-image" src="{{ avatar }}" />
-      </view>
+      <navigator url="/pages/author/author?id={{ userId }}" class="dynamic-item-avatar">
+        <image class="dynamic-item-avatar-image" src="{{ wxs.userAvatar(avatar) }}" />
+      </navigator>
       <view class="dynamic-item-user flex-col">
         <text class="dynamic-item-user-name">{{ name }}</text>
         <text class="dynamic-item-datetime">{{ wxs.getDateTime(time, 1) }}</text>
       </view>
     </view>
-    <view class="dynamic-item-content">{{ label }}</view>
-    <view class="dynamic-item-extra flex-row">
+    <view class="dynamic-item-content">{{ label }} {{ type }}</view>
+    <navigator class="dynamic-item-extra flex-row"
+      url="/pages/detail/detail?id={{ worksId }}&type={{ type === 1 ? 'glamour' : 'chaka' }}">
       <view class="dynamic-item-extra-image">
         <image class="dynamic-item-extra-image-asset" src="{{ cover }}" mode="aspectFill" />
       </view>
       <view class="dynamic-item-extra-wrapper flex-col">
         <text class="dynamic-item-extra-title">{{ title }}</text>
-        <text class="dynamic-item-extra-desc van-multi-ellipsis--l2">{{ description }}</text>
+        <text class="dynamic-item-extra-desc van-multi-ellipsis--l2" wx:if="{{ description }}">{{ description }}</text>
       </view>
-    </view>
+    </navigator>
   </view>
 </template>

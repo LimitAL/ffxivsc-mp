@@ -8,9 +8,13 @@ Page({
     this.setData({
       uid: options.id
     });
+    this.selectComponent('#user').init();
   },
 
   onShow() {
-    this.selectComponent('#user').init();
+    const COM = this.selectComponent('#user');
+    if (COM) {
+      COM.init();
+    }
   }
 })

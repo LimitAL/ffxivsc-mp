@@ -18,6 +18,6 @@
 }
 
 .vex-van-tabs {
-  padding: 0 100px;
+  padding: 0 80px;
   --tabs-line-height: 40px;
 }
