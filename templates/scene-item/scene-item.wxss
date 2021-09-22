@@ -37,3 +37,7 @@
 .template-glamour-item-info-number {
   color: #999;
 }
+
+.template-glamour-item-image-vex {
+  vertical-align: middle;
+}
