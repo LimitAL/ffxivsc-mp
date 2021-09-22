@@ -14,6 +14,7 @@ function getBaseImages(dragId = 0) {
 
 Page({
   data: {
+    uid: '',
     // 自定义Tab相关参数
     active: 0,
     actived: [0], // 已被激活的标签
@@ -33,6 +34,22 @@ Page({
     images: getBaseImages(),
   },
   onLoad: function (options) {
+
+  },
+
+  onShow() {
+    APP.getGlobalData().then(res => {
+      this.setData({
+        uid: res.uid
+      });
+      // this.selectComponent('#user').init();
+      this.init();
+    }).catch(e => {
+      console.log('fail', e);
+    });
+  },
+
+  init() {
     let resizableRPX = true;
     if (APP.globalData.deviceInfo.windowWidth >= 768) {
       resizableRPX = false;

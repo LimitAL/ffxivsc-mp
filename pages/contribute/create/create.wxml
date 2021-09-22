@@ -1,5 +1,5 @@
 <!--pages/contribute/create/create.wxml-->
-<view class="wrapper flex-col">
+<view class="wrapper flex-col" wx:if="{{ uid }}">
   <ffxivsc-custom-header id="ffxivsc-custom-header" before-width="140px" fixed>
     <view class="top-tabbar" slot="before">
       <van-tabs active="{{ active }}" bind:change="onTabChange" line-width="0">
@@ -19,3 +19,5 @@
     <cover-view>草稿</cover-view>
   </cover-view>
 </view>
+
+<Empty wx:else />
