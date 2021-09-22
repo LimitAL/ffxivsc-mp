@@ -4,13 +4,14 @@
     url="/pages/detail/detail?id={{ chakaId || worksId }}&type={{ !type || type === 2 ? 'chaka' : 'glamour' }}"
     hover-class="none">
     <view class="template-glamour-item flex-col">
-      <van-image width="100%" fit="widthFix" image-class="vex-template-glamour-item-image"
+      <van-image width="100%" fit="widthFix" image-class="vex-template-glamour-item-image" lazy-load
         class="template-glamour-item-image" src="{{ coverUrl || images.imageUrl || coverImage.imageUrl }}" />
       <view class="template-glamour-item-info flex-col">
         <view class="template-glamour-item-info-title">{{ title }}</view>
         <view class="template-glamour-item-info-footer flex-row flex-align-center flex-between">
           <view class="flex-row flex-align-center">
-            <van-image class="template-glamour-item-info-avatar" width="20px" height="20px" round src="{{ wxs.userAvatar(avatar) }}" />
+            <van-image class="template-glamour-item-info-avatar" width="20px" height="20px" round
+              src="{{ wxs.userAvatar(avatar) }}" />
             <text>{{ name }}</text>
           </view>
           <view class="template-glamour-item-info-number flex-row flex-align-center">

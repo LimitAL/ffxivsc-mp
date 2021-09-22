@@ -11,7 +11,6 @@
           <van-icon custom-class="vex-nav-icon" name="plus" size="20px" color="#fff" />
         </navigator>
       </block>
-      <!-- <van-button size="mini" type="info" wx:else>关注</van-button> -->
       <block wx:else>
         <van-icon class="user-head-action" custom-class="vex-nav-icon" name="arrow-left" size="20px" color="#fff"
           bind:click="handleTapReturn" />
@@ -27,7 +26,6 @@
       src="{{ headImageUrl || 'http://static.arinsinfinity.com/ffxiv/ffxivsc/H87b0eeeb4c3344d6a908bda4947f578cg.jpg' }}" />
   </view>
   <!-- 用户信息面板 -->
-  <!-- <van-sticky bind:scroll="handleStickyScroll"> -->
   <view class="user-content">
     <view class="user-plane flex-col">
       <view class="user-plane-first flex-row">
