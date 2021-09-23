@@ -11,6 +11,7 @@
 
 .content-item {
   position: relative;
+  margin: 1.5px;
 }
 
 .content-info-prev,

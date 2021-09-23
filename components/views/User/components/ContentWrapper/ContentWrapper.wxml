@@ -2,7 +2,7 @@
 <view class="flex-col">
   <view class="block flex-row flex-align-center">
     <view class="block-header">{{ title }}</view>
-    <navigator url="{{ navigator }}" class="view-more">
+    <navigator url="{{ navigator }}" class="view-more" wx:if="{{ list.length > 0 }}">
       <text>查看更多</text>
       <van-icon name="arrow" />
     </navigator>
@@ -14,7 +14,7 @@
     <navigator class="content-item" wx:for="{{ list }}" wx:key="mkey"
       url="/pages/detail/detail?id={{ item[idStr] }}&type={{ type }}">
       <van-image custom-class="vex-image" image-class="vex-image-class"
-        src="{{ item.coverUrl || item.images.imageUrl }}" fit="{{ fit }}" width="250rpx" height="{{ height }}" />
+        src="{{ item.coverUrl || item.images.imageUrl }}" fit="{{ fit }}" width="244rpx" height="{{ height }}" />
       <view class="content-info-prev flex-row">
         <view>
           <van-icon size="18px" name="/images/icon/eye-closed.svg" color="#e48c57" wx:if="{{ item.isShow === 0 }}" />

@@ -4,6 +4,10 @@
   height: 40px;
 }
 
+.top-tabbar {
+  width: 120px;
+}
+
 .vex-tab-wrapper {
   display: none;
 }
@@ -15,9 +19,4 @@
 
 .swiper {
   width: 100vw;
-}
-
-.vex-van-tabs {
-  padding: 0 80px;
-  --tabs-line-height: 40px;
 }

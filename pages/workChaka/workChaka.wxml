@@ -7,7 +7,7 @@
       <navigator class="content-item" wx:for="{{ list }}" wx:key="chakaId"
         url="/pages/detail/detail?id={{ item.chakaId }}&type=chaka">
         <van-image custom-class="vex-image" image-class="vex-image-class" src="{{ item.images.imageUrl }}" fit="cover"
-          width="250rpx" height="250rpx" />
+          width="244rpx" height="244rpx" />
         <view class="content-info-prev flex-row">
           <view>
             <van-icon size="18px" name="/images/icon/eye-closed.svg" color="#e48c57" wx:if="{{ item.isShow === 0 }}" />

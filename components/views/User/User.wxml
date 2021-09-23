@@ -78,16 +78,16 @@
     bind:change="onChange">
     <van-tab title="作品" name="{{ 0 }}">
       <view class="flex-col">
-        <ContentWrapper list="{{ glamourData }}" title="幻化" loading="{{ workLoading }}" height="444.444rpx"
+        <ContentWrapper list="{{ glamourData }}" title="幻化作品" loading="{{ workLoading }}" height="433.778rpx"
           navigator="/pages/workGlamour/workGlamour?authorId={{ authorId }}" fit="fill" />
-        <ContentWrapper list="{{ chakaData }}" title="摄影" type="chaka" mkey="chakaId" idStr="chakaId" height="250rpx"
+        <ContentWrapper list="{{ chakaData }}" title="摄影作品" type="chaka" mkey="chakaId" idStr="chakaId" height="250rpx"
           loading="{{ workLoading }}" navigator="/pages/workChaka/workChaka?authorId={{ authorId }}" fit="cover" />
       </view>
     </van-tab>
     <van-tab title="收藏" name="{{ 1 }}">
-      <ContentWrapper list="{{ cGlamourData }}" title="幻化" loading="{{ collectionLoading }}" height="444.444rpx"
+      <ContentWrapper list="{{ cGlamourData }}" title="幻化作品" loading="{{ collectionLoading }}" height="433.778rpx"
         navigator="/pages/collection/collection?type=1&authorId={{ authorId }}" fit="fill" />
-      <ContentWrapper list="{{ cChakaData }}" title="摄影" type="chaka" mkey="chakaId" idStr="chakaId" height="250rpx"
+      <ContentWrapper list="{{ cChakaData }}" title="摄影作品" type="chaka" mkey="chakaId" idStr="chakaId" height="250rpx"
         navigator="/pages/collection/collection?type=2&authorId={{ authorId }}" fit="cover"
         loading="{{ collectionLoading }}" />
     </van-tab>

@@ -24,9 +24,9 @@
 }
 
 .block {
-  margin-bottom: 6px;
+  /* margin-bottom: 6px; */
   justify-content: space-between;
-  padding: 2px 16px;
+  padding: 8px 16px;
   border-bottom: 1px solid #f9f9f9;
 }
 
@@ -40,6 +40,7 @@
 
 .content-item {
   position: relative;
+  margin: 1.5px;
 }
 
 .content-info-prev,
@@ -62,8 +63,11 @@
 
 .empty,
 .loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
-  text-align: center;
+  min-height: 100px;
 }
 
 .empty-text {
