@@ -6,4 +6,6 @@
 
 .top-tabbar {
   width: 100px;
+  font-size: 16px;
+  text-align: center;
 }

@@ -4,6 +4,7 @@
   <ffxivsc-custom-header id="ffxivsc-custom-header">
     <van-icon slot="before" name="delete-o" size="20px" wx:if="{{ active === 1 }}" bind:click="handleClickClear"></van-icon>
     <view class="top-tabbar" slot="title">
+      消息
       <!-- <van-tabs active="{{ active }}" bind:change="onTabChange" line-width="20px">
         <van-tab title="动态" title-style="{{ active === 0 ? 'font-size:14px' : '' }}" name="{{ 0 }}"></van-tab>
         <van-tab title="消息" title-style="{{ active === 1 ? 'font-size:14px' : '' }}" name="{{ 1 }}"></van-tab>
