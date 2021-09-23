@@ -34,11 +34,11 @@
         <text class="block-header-tag">最新</text>
       </view>
     </view>
-    <wxRow>
+    <!-- <wxRow>
       <wxCol class="scroll-item" wx:for="{{ list }}" wx:key="glamourId" xs="12" sm="8" md="6" lg="4" xl="4">
         <template is="glamour-item" data="{{ resizableRPX, ...item }}" />
       </wxCol>
-    </wxRow>
+    </wxRow> -->
     <ffxivsc-empty wx:if="{{ !loading && finished && list.length === 0 }}" />
   </view>
   <view class="fixed-btn">

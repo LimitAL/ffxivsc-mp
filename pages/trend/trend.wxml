@@ -1,5 +1,5 @@
 <!--pages/trend/trend.wxml-->
-<wxs src="/utils/utils.wxs" module="wxs" />
+<wxs src="../../utils/utils.wxs" module="wxs" />
 <view class="wrapper" wx:if="{{ uid }}">
   <ffxivsc-custom-header id="ffxivsc-custom-header">
     <van-icon slot="before" name="delete-o" size="20px" wx:if="{{ active === 1 }}" bind:click="handleClickClear"></van-icon>

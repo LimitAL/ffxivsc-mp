@@ -1,5 +1,5 @@
 <!--components/views/User/User.wxml-->
-<wxs src="/utils/utils.wxs" module="wxs" />
+<wxs src="../../../utils/utils.wxs" module="wxs" />
 <view class="contianer flex-col">
   <van-nav-bar fixed custom-class="vex-nav-bar" border="{{ false }}">
     <view slot="left" class="flex-row flex-align-center">

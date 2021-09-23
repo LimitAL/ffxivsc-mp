@@ -1,5 +1,5 @@
 <!--pages/userList/userList.wxml-->
-<wxs src="/utils/utils.wxs" module="wxs" />
+<wxs src="../../utils/utils.wxs" module="wxs" />
 <view class="contianer">
   <van-tabs active="{{ page }}" bind:change="onTabChange" class="van-tabs">
     <van-tab title="关注" name="{{ 1 }}"></van-tab>

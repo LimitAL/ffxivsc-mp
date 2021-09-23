@@ -1,6 +1,6 @@
 {
-	"component": true,
-	"componentGenerics": {
-		"item": true
-	}
+  "component": true,
+  "usingComponents": {
+    "image-item": "../image-item/image-item"
+  }
 }

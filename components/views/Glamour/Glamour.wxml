@@ -3,10 +3,10 @@
 <view class="contianer">
   <ffxivsc-scroll-view class="scroll-view" headHeight="{{ headHeight }}" bind:onload="handleGetData"
     finished="{{ finished }}" empty="{{ empty }}">
-    <wxRow>
-      <wxCol class="scroll-item" wx:for="{{ list }}" wx:key="glamourId" xs="12" sm="8" md="6" lg="4" xl="4">
+    <van-row>
+      <van-col class="scroll-item" wx:for="{{ list }}" wx:key="glamourId" span="{{ spanValue[span] }}">
         <template is="glamour-item" data="{{ resizableRPX, ...item }}" />
-      </wxCol>
-    </wxRow>
+      </van-col>
+    </van-row>
   </ffxivsc-scroll-view>
 </view>

@@ -21,6 +21,10 @@ Component({
       type: Boolean,
       value: true
     },
+    span: { // 栅格类型
+      type: String,
+      value: 'xs'
+    },
     url: { // 接口地址
       type: String,
       value: 'glamour/recommendGlamourList'
@@ -31,6 +35,13 @@ Component({
     }
   },
   data: {
+    spanValue: {
+      xs: 12,
+      sm: 8,
+      md: 6,
+      lg: 4,
+      xl: 4,
+    },
     list: [],
     finished: false,
     empty: false

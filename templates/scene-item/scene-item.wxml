@@ -1,4 +1,4 @@
-<wxs src="/utils/utils.wxs" module="wxs" />
+<wxs src="../../utils/utils.wxs" module="wxs" />
 <template name="scene-item">
   <navigator class="template-glamour-wrapper"
     url="/pages/detail/detail?id={{ chakaId || worksId }}&type={{ !type || type === 2 ? 'chaka' : 'glamour' }}"

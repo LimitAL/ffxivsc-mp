@@ -1,5 +1,5 @@
 <!--index.wxml-->
-<wxs src="/utils/utils.wxs" module="wxs" />
+<wxs src="../../utils/utils.wxs" module="wxs" />
 <view class="container">
   <ffxivsc-custom-header id="ffxivsc-custom-header">
     <view class="slogan" slot="title">
@@ -11,9 +11,12 @@
     <view class="vex-van-tabs">
       <van-tabs active="{{ active }}" bind:change="onTabChange" line-width="20px" swipeable animated>
         <!-- <van-tab title="推荐" title-style="{{ active === 0 ? 'font-size:14px' : '' }}"></van-tab> -->
-        <van-tab title="幻化" title-style="{{ active === 1 ? 'font-size:16px;color:#1890ff;' : '' }}" name="{{ 1 }}"></van-tab>
-        <van-tab title="摄影" title-style="{{ active === 2 ? 'font-size:16px;color:#1890ff;' : '' }}" name="{{ 2 }}"></van-tab>
-        <van-tab title="活动" title-style="{{ active === 3 ? 'font-size:16px;color:#1890ff;' : '' }}" name="{{ 3 }}"></van-tab>
+        <van-tab title="幻化" title-style="{{ active === 1 ? 'font-size:16px;color:#1890ff;' : '' }}" name="{{ 1 }}">
+        </van-tab>
+        <van-tab title="摄影" title-style="{{ active === 2 ? 'font-size:16px;color:#1890ff;' : '' }}" name="{{ 2 }}">
+        </van-tab>
+        <van-tab title="活动" title-style="{{ active === 3 ? 'font-size:16px;color:#1890ff;' : '' }}" name="{{ 3 }}">
+        </van-tab>
       </van-tabs>
     </view>
   </ffxivsc-custom-header>
@@ -26,7 +29,7 @@
     <!-- 页面2 - 幻化 -->
     <swiper-item class="glamour-wrapper swiper-item">
       <Glamour headHeight="{{ headHeight }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}"
-        bind:onTapItem="handleTapGlamourItem" />
+        span="{{ span }}" bind:onTapItem="handleTapGlamourItem" />
     </swiper-item>
     <!-- 页面3 - 摄影 -->
     <swiper-item class="swiper-item">

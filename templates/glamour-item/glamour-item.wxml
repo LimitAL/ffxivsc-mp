@@ -1,4 +1,4 @@
-<wxs src="/utils/utils.wxs" module="wxs" />
+<wxs src="../../utils/utils.wxs" module="wxs" />
 <template name="glamour-item">
   <navigator class="template-glamour-wrapper" url="/pages/detail/detail?id={{ glamourId }}" hover-class="none">
     <view class="template-glamour-item flex-col">

@@ -52,11 +52,13 @@
   ],
   "window": {
     "backgroundTextStyle": "light",
-    "navigationBarBackgroundColor": "@navBgColor",
     "navigationBarTitleText": "ffxivsc",
+    "navigationBarBackgroundColor": "@navBgColor",
     "navigationBarTextStyle": "@navTxtStyle"
   },
   "tabBar": {
+    "color": "#000000",
+    "selectedColor": "#000000",
     "backgroundColor": "@navBgColor",
     "borderStyle": "@navTxtStyle",
     "list": [{
@@ -85,10 +87,6 @@
       "iconPath": "/images/tabbar/user.png",
       "selectedIconPath": "/images/tabbar/userSelected.png"
     }]
-  },
-  "usingComponents": {
-    "wxCol": "@miniprogram-component-plus/col",
-    "wxRow": "@miniprogram-component-plus/row"
   },
   "resizable": true,
   "darkmode": true,
