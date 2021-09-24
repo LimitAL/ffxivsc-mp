@@ -15,6 +15,7 @@ Component({
     },
   },
   data: {
+    globalEmpty: false,
     active: 1,
     swipers: [],
     recommendEventList: [null, null, null],
@@ -31,11 +32,16 @@ Component({
         await this.getSwiperBanner();
         await this.getRecommendEventList();
         await this.getEventList();
+        if (this.data.swipers.length === 0 && this.data.recommendEventEmpty && this.data.eventEmpty) {
+          this.setData({
+            globalEmpty: true
+          });
+        }
       } catch (e) {
         console.error(e);
-        const scroll = this.selectComponent('.scroll-view');
-        scroll.loadingFinished();
       }
+      const scroll = this.selectComponent('.scroll-view');
+      scroll.loadingFinished();
     },
     // 获取全站轮播
     getSwiperBanner() {

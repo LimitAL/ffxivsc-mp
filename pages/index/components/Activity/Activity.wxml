@@ -2,7 +2,7 @@
 <import src="../../../../templates/activity-item/activity-item.wxml" />
 <!-- <scroll-view scroll-y enable-flex class="scroll-view flex-col" style="height: calc(100vh - {{ headHeight }}px)"> -->
 <ffxivsc-scroll-view class="scroll-view" headHeight="{{ headHeight }}" bind:onload="initData">
-  <view class="container">
+  <view class="container" wx:if="{{ !globalEmpty }}">
     <!-- 轮播 -->
     <swiper class="swiper" autoplay indicator-dots wx:if="{{ swipers.length > 0 }}">
       <swiper-item wx:for="{{ swipers }}" wx:key="id">
@@ -43,5 +43,8 @@
       </view>
     </view>
     <view style="text-align:center;color:#999;margin:20px;">别看了，下面没有了！</view>
+  </view>
+  <view wx:else>
+    <van-empty description="当前没有活动" />
   </view>
 </ffxivsc-scroll-view>

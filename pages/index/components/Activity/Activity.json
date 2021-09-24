@@ -4,6 +4,7 @@
     "ffxivsc-scroll-view": "/components/base/ffxivsc-scroll-view/ffxivsc-scroll-view",
     "van-skeleton": "@vant/weapp/skeleton/index",
     "van-image": "@vant/weapp/image/index",
+    "van-empty": "@vant/weapp/empty/index",
     "van-tab": "@vant/weapp/tab/index",
     "van-tabs": "@vant/weapp/tabs/index"
   }
