@@ -1,4 +1,5 @@
 import field from "../../configs/field";
+import log from '../../utils/log';
 import { api } from "../../utils/http";
 import { wxml, style } from './options/template1';
 import { wxml as wxml2, style as style2 } from './options/template2';
@@ -76,6 +77,7 @@ Page({
       console.log('success', res);
     }).catch(e => {
       console.log('error', e);
+      log.info('[作品分享]canvas构建失败！', e);
     });
     setTimeout(() => {
       this.extraImage().then(res => {

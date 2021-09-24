@@ -1,6 +1,7 @@
 // app.js
 import 'umtrack-wx';
 import field from './configs/field';
+import log from './utils/log';
 import {
   getColSpan
 } from './utils/util';
@@ -221,6 +222,11 @@ App({
     wx.removeStorage({
       key: field.USER_INFO
     });
+  },
+
+
+  onError(e) {
+    log.warn('[全局异常捕获]', e);
   }
 
 })
