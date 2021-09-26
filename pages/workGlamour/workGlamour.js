@@ -4,6 +4,7 @@ const APP = getApp();
 
 Page({
   data: {
+    authorId: null,
     ready: false,
     authorId: '',
     headHeight: 40,

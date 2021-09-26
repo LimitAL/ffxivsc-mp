@@ -37,6 +37,10 @@ Component({
     loading: {
       type: Boolean,
       value: false
+    },
+    userType: {
+      type: String,
+      value: 'author',
     }
   },
 

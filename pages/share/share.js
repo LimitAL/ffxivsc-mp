@@ -76,7 +76,13 @@ Page({
     p1.then(res => {
       console.log('success', res);
     }).catch(e => {
-      console.log('error', e);
+      console.log('render to canvas error', e);
+      wx.showModal({
+        title: '分享模板构建失败',
+        content: e.errMsg || e.message || '出现错误',
+        showCancel: false,
+        success: wx.navigateBack.bind(this)
+      });
       log.info('[作品分享]canvas构建失败！', e);
     });
     setTimeout(() => {
