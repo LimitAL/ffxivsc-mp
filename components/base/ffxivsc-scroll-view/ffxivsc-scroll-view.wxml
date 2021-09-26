@@ -1,10 +1,12 @@
 <!--components/base/ffxivsc-scroll-view/ffxivsc-scroll-view.wxml-->
 <import src="/templates/refresher-area/refresher-area.wxml" />
 <scroll-view scroll-y enable-flex class="scroll-view flex-row" style="height: calc(100vh - {{ headHeight }}px)"
-  lower-threshold="150" bindscrolltolower="scrolltolower" refresher-threshold="{{ threshold }}"
-  refresher-enabled="{{ true }}" refresher-default-style="none" bindrefresherrefresh="refresherrefresh"
-  refresher-triggered="{{ refresherTriggered }}" bindrefresherpulling="refresherpulling">
+  scroll-into-view="{{ scrollToElement }}" lower-threshold="250" bindscrolltolower="scrolltolower" scroll-with-animation
+  refresher-threshold="{{ threshold }}" refresher-enabled="{{ true }}" refresher-default-style="none"
+  bindrefresherrefresh="refresherrefresh" refresher-triggered="{{ refresherTriggered }}"
+  bindrefresherpulling="refresherpulling">
   <template is="refresher-area" data="{{ status }}" />
+  <view id="{{ scrollToElementName }}"></view>
   <slot></slot>
   <van-loading wx:if="{{ loading }}" custom-class="vex-loading">加载中..</van-loading>
   <view wx:if="{{ finished && !empty }}" class="finished">没有更多了 ~</view>

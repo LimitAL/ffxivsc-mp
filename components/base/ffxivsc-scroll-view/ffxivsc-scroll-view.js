@@ -27,9 +27,14 @@ Component({
     _pageSize: 20, // 每页数据量
     _total: 0, // 总数据量
     _customLoadingToast: false,
+    scrollToElementName: '',
+    scrollToElement: '',
   },
   lifetimes: {
     attached() {
+      this.setData({
+        scrollToElementName: 'scroll-top-element-' + this.__wxExparserNodeId__
+      });
       if (this.properties.immediateLoad) {
         this.triggerEvent('onload', {
           page: this.data._page,
@@ -91,6 +96,10 @@ Component({
         loading: false,
         refresherTriggered: false,
         _customLoadingToast: false
+      }, () => {
+        this.setData({
+          scrollToElement: this.data.scrollToElementName
+        });
       });
     }
   }

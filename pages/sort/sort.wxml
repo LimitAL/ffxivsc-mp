@@ -6,10 +6,11 @@
       <van-icon name="search" size="20px"></van-icon>
     </navigator>
     <view class="top-tabbar" slot="title">
-      <van-tabs active="{{ active }}" bind:change="onTabChange" line-width="20px">
+      <van-tabs active="{{ active }}" line-width="20px" bind:change="onTabChange" bind:click="onTapTabs">
         <van-tab title="幻化" title-style="{{ active === 0 ? 'font-size:15px;color:#1890ff;' : '' }}" name="{{ 0 }}" />
         <van-tab title="摄影" title-style="{{ active === 1 ? 'font-size:15px;color:#1890ff;' : '' }}" name="{{ 1 }}" />
-        <van-tab title="关注" title-style="{{ active === 2 ? 'font-size:15px;color:#1890ff;' : '' }}" name="{{ 2 }}" wx:if="{{ uid }}" />
+        <van-tab title="关注" title-style="{{ active === 2 ? 'font-size:15px;color:#1890ff;' : '' }}" name="{{ 2 }}"
+          wx:if="{{ uid }}" />
       </van-tabs>
     </view>
     <glamour-dropdown wx:if="{{ active === 0 }}" glamour-query="{{ glamourQuery }}"
@@ -32,9 +33,9 @@
     </swiper-item>
     <!-- 页面3 - 关注 -->
     <swiper-item class="swiper-item" wx:if="{{ uid }}">
-      <Scene id="scene" headHeight="{{ headHeight - 40 }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}"
-        image-key="coverImage" span="{{ span }}" wx:if="{{ wxs.show(2, actived) }}" url="message/dynamicList"
-        extra-data="{{ forkQuery }}" />
+      <Scene id="scene-fork" headHeight="{{ headHeight - 40 }}" resizable="{{ resizable }}"
+        resizableRPX="{{ resizableRPX }}" image-key="coverImage" span="{{ span }}" wx:if="{{ wxs.show(2, actived) }}"
+        url="message/dynamicList" extra-data="{{ forkQuery }}" />
     </swiper-item>
   </swiper>
 </view>

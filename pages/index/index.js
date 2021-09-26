@@ -13,6 +13,7 @@ Page({
     span: 'xs', // 栅格类型
     pageContainerShow: false
   },
+  _active: 1,
 
   onLoad() {
     let resizableRPX = true;
@@ -40,12 +41,36 @@ Page({
     this.setData({
       active: e.detail.name,
       actived: [...actived]
+    }, () => {
+      this._active = e.detail.name;
     });
   },
 
   // Swiper切换
   handleSwiperChange(e) {
     this.onTabChange({ detail: { name: e.detail.current + 1 } });
+  },
+
+  // Tabs点击
+  onTapTabs(e) {
+    if (e.detail.name === this._active) {
+      // 点击当前标签页，触发refresh
+      let component;
+      switch (this._active) {
+      case 1:
+        component = this.selectComponent('#glamour');
+        break;
+      case 2:
+        component = this.selectComponent('#scene');
+        break;
+      case 3:
+        component = this.selectComponent('#activity');
+        break;
+      default:
+        return console.error('错误的ACTIVE');
+      }
+      component && component.triggerRefresh();
+    }
   },
 
   // 窗口尺寸变更事件

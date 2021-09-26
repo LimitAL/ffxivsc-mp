@@ -40,6 +40,7 @@ Page({
   },
   canIUsePageContianer: wx.canIUse('page-container'),
   needRefresh: false,
+  _active: 0,
 
   onLoad: function (options) {
     let resizableRPX = true;
@@ -83,6 +84,8 @@ Page({
     this.setData({
       active: e.detail.name,
       actived: [...actived]
+    }, () => {
+      this._active = e.detail.name;
     });
   },
 
@@ -131,4 +134,25 @@ Page({
     this.onTabChange({ detail: { name: e.detail.current } });
   },
 
+  // Tabs点击
+  onTapTabs(e) {
+    if (e.detail.name === this._active) {
+      // 点击当前标签页，触发refresh
+      let component;
+      switch (this._active) {
+      case 0:
+        component = this.selectComponent('#glamour');
+        break;
+      case 1:
+        component = this.selectComponent('#scene');
+        break;
+      case 2:
+        component = this.selectComponent('#scene-fork');
+        break;
+      default:
+        return console.error('错误的ACTIVE');
+      }
+      component && component.triggerRefresh();
+    }
+  }
 })
