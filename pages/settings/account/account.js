@@ -38,6 +38,7 @@ Page({
       wx.showModal({
         title: '解除绑定',
         content: '确定要解除光之收藏家账号与微信账号的绑定吗？',
+        confirmText: '确认解绑',
         success: res => {
           if (res.confirm) {
             this.actionChangeWechatBind();
@@ -45,13 +46,23 @@ Page({
         }
       })
     } else {
-      wx.login({
+      wx.showModal({
+        title: '微信绑定',
+        content: '账号绑定后，你可以在小程序端无感登录以及在APP端使用微信登陆',
+        confirmText: '确认绑定',
         success: res => {
-          if (res.errMsg.indexOf('ok') > -1) {
-            this.actionChangeWechatBind(res.code);
+          if (res.confirm) {
+            wx.login({
+              success: res => {
+                if (res.errMsg.indexOf('ok') > -1) {
+                  this.actionChangeWechatBind(res.code);
+                }
+              }
+            });
           }
         }
       });
+
     }
   },
   // 执行微信绑定变更
