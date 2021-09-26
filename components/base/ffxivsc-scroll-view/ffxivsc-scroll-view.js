@@ -97,9 +97,11 @@ Component({
         refresherTriggered: false,
         _customLoadingToast: false
       }, () => {
-        this.setData({
-          scrollToElement: this.data.scrollToElementName
-        });
+        if (this.data._page === 1) {
+          this.setData({
+            scrollToElement: this.data.scrollToElementName
+          });
+        }
       });
     }
   }
