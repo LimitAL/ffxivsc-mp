@@ -6,9 +6,10 @@
     <van-cell title="修改密码" isLink bind:click="onOpen" />
   </van-cell-group>
   <van-cell-group>
-    <van-cell title="微博" value="" isLink />
-    <van-cell title="微信" value="{{ isBindForWeixinMiniProgram === 1 ? '已' : '未' }}绑定" isLink bind:click="handleBindWechat" />
-    <van-cell title="QQ" value="" isLink />
+    <van-cell title="微博" value="{{ isBindWeibo === 1 ? '已' : '未' }}绑定" isLink bind:click="handleBindWeibo" />
+    <van-cell title="微信" value="{{ isBindForWeixinMiniProgram === 1 ? '已' : '未' }}绑定" isLink
+      bind:click="handleBindWechat" />
+    <van-cell title="QQ" value="{{ isBindForQQMiniProgram === 1 ? '已' : '未' }}绑定" isLink bind:click="handleBindQQ" />
   </van-cell-group>
 </view>
 

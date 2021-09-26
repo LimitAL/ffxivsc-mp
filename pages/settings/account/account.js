@@ -9,7 +9,9 @@ Page({
     actions: [],
     email: '',
     mobile: '',
-    isBindForWeixinMiniProgram: 0
+    isBindForWeixinMiniProgram: 0,
+    isBindForQQMiniProgram: 0,
+    isBindWeibo: 0
   },
   onShow() {
     APP.getGlobalData().then(res => {
@@ -20,12 +22,13 @@ Page({
       if (res.phone) {
         actions.unshift({ name: '通过手机号修改' });
       }
-      console.log(res);
       this.setData({
         actions,
         email: res.email,
         mobile: res.phone ? res.phone.replace(/\d{7}(\d+)/, '*$1') : '',
-        isBindForWeixinMiniProgram: res.isBindForWeixinMiniProgram
+        isBindForWeixinMiniProgram: res.isBindForWeixinMiniProgram,
+        isBindForQQMiniProgram: res.isBindForQQMiniProgram,
+        isBindWeibo: res.isBindWeibo,
       });
     });
   },
@@ -89,6 +92,21 @@ Page({
   onClose() {
     this.setData({
       show: false
+    });
+  },
+
+  handleBindWeibo() {
+    wx.showModal({
+      content: '该操作无法在小程序端完成，请到APP端操作',
+      cancelText: '知道了',
+      showCancel: false
+    });
+  },
+  handleBindQQ() {
+    wx.showModal({
+      content: '该操作无法在微信小程序端完成，请到APP或QQ小程序端操作',
+      cancelText: '知道了',
+      showCancel: false
     });
   }
 })

@@ -9,16 +9,11 @@ import {
   api
 } from './utils/http';
 const ENV = wx.getAccountInfoSync();
-const CHECK = ENV.miniProgram.envVersion === 'develop' ? false : true;
 
 App({
   umengConfig: {
-    appKey: '613821f43776cb0e717b458d', //由友盟分配的APP_KEY
-    // 使用Openid进行统计，此项为false时将使用友盟+uuid进行用户统计。
-    // 使用Openid来统计微信小程序的用户，会使统计的指标更为准确，对系统准确性要求高的应用推荐使用Openid。
+    appKey: '613821f43776cb0e717b458d', // 由友盟分配的APP_KEY
     useOpenid: true,
-    // 使用openid进行统计时，是否授权友盟自动获取Openid，
-    // 如若需要，请到友盟后台"设置管理-应用信息"(https://mp.umeng.com/setting/appset)中设置appId及secret
     autoGetOpenid: true,
     debug: false, //是否打开调试模式
     uploadUserInfo: true // 自动上传用户信息，设为false取消上传，默认为false
@@ -59,67 +54,98 @@ App({
     },
     envVersion: ENV.miniProgram.envVersion || 'release'
   },
+  isLogin: false, // 登陆执行状态
   onLaunch() {
+    // 初始化设备信息
     this.initDeviceInfo();
-    this.checkSessionToLogin();
-    // if (ENV.miniProgram.envVersion === 'trial') {
-    //   wx.showModal({
-    //     title: '测试通知',
-    //     content: '数据为8月2日备份的测试数据，新增数据将不会保留至正式版中',
-    //     confirmText: '知道了',
-    //     showCancel: false,
-    //   });
-    // }
+    // 开始登陆
+    this.miniProgramLogin();
+  },
+  miniProgramLogin() {
+    this.isLogin = true
+    // 获取远程用户数据
+    wx.login({
+      success: e => {
+        if (e.errMsg.indexOf('ok') > -1) {
+          api({
+            url: 'user/checkLoginFromMiniProgram',
+            data: {
+              type: 1, // 此处需做QQ、微信环境判断
+              code: e.code
+            }
+          }).then(res => {
+            // 远程用户信息获取成功，更新本地数据
+            this.resetUserInfo();
+            this.updateUserInfo(res.data);
+            log.info('[全局登陆]小程序标准登陆成功！');
+            this.isLogin = false;
+          }).catch(e => {
+            // 远程用户信息获取失败，转本地业务
+            console.log('[全局登陆]小程序标准登陆未成功:', e.data.message);
+            log.info('[全局登陆]小程序标准登陆未成功:', e.data.message);
+            this.checkSessionToLogin();
+          });
+        } else {
+          this.checkSessionToLogin();
+        }
+      },
+      fail: this.checkSessionToLogin.bind(this)
+    });
   },
   // 获取全局数据
   getGlobalData() {
     return new Promise((reslove) => {
-      if (this.globalData.userInfo.uid) {
-        console.log('direct return');
+      if (this.globalData.userInfo.uid && !this.isLogin) {
+        console.log('用户数据已存在，数据同步');
         reslove(this.globalData.userInfo);
       } else {
-        return this.checkSessionToLogin;
+        setTimeout(() => {
+          console.log('延时等待登陆态');
+          return this.globalData();
+        }, 300);
       }
     });
   },
   // 用户信息有效性校验，并初始化登录
   checkSessionToLogin() {
     return new Promise((reslove, reject) => {
-      console.log('promise start');
+      // 尝试获取本地用户数据
       wx.getStorage({
         key: field.USER_INFO,
         success: res => {
-          console.log('storage success', res);
+          // 本地用户数据获取成功
           if (res.errMsg.indexOf('ok') > -1) {
             this.globalData.userInfo = res.data;
-            if (CHECK) {
-              api({ // 测试中禁用，降低服务器负载
-                url: 'user/checkLogin',
-                data: {
-                  uid: res.data.uid,
-                  token: res.data.token
-                }
-              }).then(() => {
-                reslove(this.globalData.userInfo);
-                // do someting
-              }).catch(e => {
-                reject(e);
-                console.log('reset');
-                this.globalData.userInfo.uid = '';
-                this.globalData.userInfo.token = '';
-                wx.removeStorage({ key: field.USER_INFO });
-              });
-            } else {
+            // 校验本地数据有效性
+            api({
+              url: 'user/checkLogin',
+              data: {
+                uid: res.data.uid,
+                token: res.data.token
+              }
+            }).then(() => {
+              // 数据有效性校验通过，本地快速登陆完成
               reslove(this.globalData.userInfo);
-            }
+              this.isLogin = false;
+            }).catch(e => {
+              // 用户数据有效性校验未通过，重置用户登陆态
+              reject(e);
+              console.log('用户数据有效性校验未通过，重置用户登陆态');
+              this.resetUserInfo();
+              this.isLogin = false;
+            });
           } else {
+            // 未能获取到本地数据，登陆结束
             console.log('storage success reject');
             reject(res);
+            this.isLogin = false;
           }
         },
         fail: e => {
-          console.log('storage');
+          // 未能获取到本地数据，登陆结束
+          console.log('未能获取到本地数据，登陆结束');
           reject(e);
+          this.isLogin = false;
         }
       });
     });
@@ -220,9 +246,7 @@ App({
       _chaka: false,
       chaka: []
     };
-    wx.removeStorage({
-      key: field.USER_INFO
-    });
+    wx.removeStorage({ key: field.USER_INFO });
   },
 
 
