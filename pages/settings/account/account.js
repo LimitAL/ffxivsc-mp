@@ -38,6 +38,7 @@ Page({
       wx.showModal({
         title: '解除绑定',
         content: '确定要解除光之收藏家账号与微信账号的绑定吗？',
+        confirmColor: '#f00',
         confirmText: '确认解绑',
         success: res => {
           if (res.confirm) {
@@ -49,6 +50,7 @@ Page({
       wx.showModal({
         title: '微信绑定',
         content: '账号绑定后，你可以在小程序端无感登录以及在APP端使用微信登陆',
+        confirmColor: '#0dc160',
         confirmText: '确认绑定',
         success: res => {
           if (res.confirm) {
@@ -89,15 +91,9 @@ Page({
       }
     }).then(() => {
       const VALUE = this.data.isBindForWeixinMiniProgram === 1 ? 0 : 1;
-      APP.updateUserInfo({
-        isBindForWeixinMiniProgram: VALUE
-      });
-      this.setData({
-        isBindForWeixinMiniProgram: VALUE
-      });
-      wx.showToast({
-        title: '操作成功',
-      });
+      APP.updateUserInfo({ isBindForWeixinMiniProgram: VALUE });
+      this.setData({ isBindForWeixinMiniProgram: VALUE });
+      wx.showToast({ title: '操作成功' });
     }).catch(() => {
       wx.hideLoading();
     });
