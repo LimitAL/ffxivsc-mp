@@ -56,8 +56,17 @@ Page({
               success: res => {
                 if (res.errMsg.indexOf('ok') > -1) {
                   this.actionChangeWechatBind(res.code);
+                } else {
+                  wx.showToast({
+                    title: '内部登陆失败',
+                    icon: 'none'
+                  });
                 }
-              }
+              },
+              fail: wx.showToast.bind(this, {
+                title: '内部登陆失败',
+                icon: 'none'
+              })
             });
           }
         }
