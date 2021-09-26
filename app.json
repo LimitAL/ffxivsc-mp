@@ -12,6 +12,7 @@
     "pages/user/user",
     "pages/user/index/index",
     "pages/user/modify/modify",
+    "pages/user/avatar-cropper/index",
     "pages/userList/userList",
     "pages/detail/detail",
     "pages/workGlamour/workGlamour",
@@ -47,7 +48,6 @@
     "pages/settings/resetPwd/resetPwd",
     "pages/reports/report/report",
     "pages/reports/reportAdditions/reportAdditions",
-    "pages/avatar-cropper/avatar-cropper",
     "pages/webview/webview"
   ],
   "window": {

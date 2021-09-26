@@ -1,9 +1,9 @@
+// pages/index/components/Activity/Activity.js
 import {
   api
 } from "../../../../utils/http";
 const APP = getApp();
 
-// pages/index/components/Activity/Activity.js
 Component({
   options: {
     styleIsolation: 'apply-shared'

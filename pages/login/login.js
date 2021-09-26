@@ -14,6 +14,16 @@ Page({
     checked: false
   },
 
+  onLoad() {
+    if (APP.globalData.envVersion === 'develop') {
+      this.setData({
+        account: 'ffxivsc',
+        password: 'ffxivsc',
+        checked: true
+      });
+    }
+  },
+
   handleSubmit() {
     if (!this.data.checked) {
       return wx.showToast({

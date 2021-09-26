@@ -1,8 +1,15 @@
 <!--pages/settings/account/account.wxml-->
 <view class="wrapper">
-  <van-cell title="手机号" value="{{ mobile }}" isLink url="../security/security?type=mobile" />
-  <van-cell title="邮箱" value="{{ email }}" isLink url="../security/security?type=email" />
-  <van-cell title="修改密码" isLink bind:click="onOpen" />
+  <van-cell-group>
+    <van-cell title="手机号" value="{{ mobile }}" isLink url="../security/security?type=mobile" />
+    <van-cell title="邮箱" value="{{ email }}" isLink url="../security/security?type=email" />
+    <van-cell title="修改密码" isLink bind:click="onOpen" />
+  </van-cell-group>
+  <van-cell-group>
+    <van-cell title="微博" value="" isLink />
+    <van-cell title="微信" value="{{ isBindForWeixinMiniProgram === 1 ? '已' : '未' }}绑定" isLink bind:click="handleBindWechat" />
+    <van-cell title="QQ" value="" isLink />
+  </van-cell-group>
 </view>
 
 <van-action-sheet title="请选择修改密码的方式" show="{{ show }}" actions="{{ actions }}" bind:close="onClose"

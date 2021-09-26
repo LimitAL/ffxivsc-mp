@@ -69,4 +69,52 @@ Page({
       icon: 'none'
     });
   },
+  // 点击修改头像
+  handleTapAvatar() {
+    let _self = this;
+    wx.chooseImage({
+      count: 1,
+      success: res => {
+        console.log(res);
+        if (res.errMsg.indexOf('ok') > -1) {
+          wx.navigateTo({
+            url: '../avatar-cropper/index?url=' + res.tempFilePaths[0] + '&height=3',
+            events: {
+              onConfirmChange(e) {
+                console.log('event', e);
+                _self.updateAvatar(e.data);
+              }
+            }
+          });
+        }
+      }
+    });
+  },
+  // 更新用户头像
+  updateAvatar(src) {
+    wx.showLoading({
+      title: '正在更新',
+    });
+    api({
+      url: 'user/updateAvatar',
+      method: 'POST',
+      data: {
+        uid: APP.globalData.userInfo.uid,
+        token: APP.globalData.userInfo.token,
+        avatarUrl: src
+      }
+    }).then(() => {
+      this.setData({
+        'params.avatar': src
+      });
+      APP.updateUserinfo({
+        avatar: src
+      });
+      wx.showToast({
+        title: '更新成功'
+      });
+    }).catch(() => {
+      wx.hideLoading();
+    });
+  }
 })

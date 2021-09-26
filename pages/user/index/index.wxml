@@ -1,7 +1,7 @@
 <!--pages/user/index/index.wxml-->
 <view class="wrapper flex-col">
   <van-cell-group custom-class="vex-cell-group">
-    <van-cell title="头像" center is-link bind:click="handleTapTest">
+    <van-cell title="头像" center is-link bind:click="handleTapAvatar">
       <image class="avatar" src="{{ params.avatar }}" />
     </van-cell>
   </van-cell-group>

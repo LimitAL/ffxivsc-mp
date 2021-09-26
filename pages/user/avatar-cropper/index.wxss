@@ -13,8 +13,6 @@
 }
 
 .image {
-  /* 这里这样写样式是因为不这样写在 ios 下图片会糊 */
-  /* 详见 https://developers.weixin.qq.com/community/develop/doc/000cca893107c8895fc839e6351400 */
   width: 400%;
   height: 400%;
   transform: translate3d(0, 0, 0) scale(0.25, 0.25);

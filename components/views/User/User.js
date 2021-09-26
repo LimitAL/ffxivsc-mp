@@ -122,7 +122,7 @@ Component({
           isDownload: res.data.isDownload
         }
         this.setData(DATA);
-        this.properties.type === 'self' && APP.updateUserInfo(DATA);
+        this.properties.type === 'self' && APP.updateUserInfo(res.data);
       }).catch(e => {
         if (e.data.status === 2) {
           APP.resetUserInfo();

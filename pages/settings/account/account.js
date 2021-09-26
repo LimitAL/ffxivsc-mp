@@ -1,3 +1,5 @@
+import { api } from "../../../utils/http";
+
 // pages/settings/account/account.js
 const APP = getApp();
 
@@ -6,7 +8,8 @@ Page({
     show: false,
     actions: [],
     email: '',
-    mobile: ''
+    mobile: '',
+    isBindForWeixinMiniProgram: 0
   },
   onShow() {
     APP.getGlobalData().then(res => {
@@ -17,11 +20,63 @@ Page({
       if (res.phone) {
         actions.unshift({ name: '通过手机号修改' });
       }
+      console.log(res);
       this.setData({
         actions,
         email: res.email,
-        mobile: res.phone ? res.phone.replace(/\d{7}(\d+)/, '*$1') : ''
+        mobile: res.phone ? res.phone.replace(/\d{7}(\d+)/, '*$1') : '',
+        isBindForWeixinMiniProgram: res.isBindForWeixinMiniProgram
       });
+    });
+  },
+  // 绑定微信
+  handleBindWechat() {
+    if (this.data.isBindForWeixinMiniProgram === 1) {
+      wx.showModal({
+        title: '解除绑定',
+        content: '确定要解除光之收藏家账号与微信账号的绑定吗？',
+        success: res => {
+          if (res.confirm) {
+            this.actionChangeWechatBind();
+          }
+        }
+      })
+    } else {
+      wx.login({
+        success: res => {
+          if (res.errMsg.indexOf('ok') > -1) {
+            this.actionChangeWechatBind(res.code);
+          }
+        }
+      });
+    }
+  },
+  // 执行微信绑定变更
+  actionChangeWechatBind(code = '') {
+    wx.showLoading({
+      title: '正在处理'
+    });
+    api({
+      url: 'user/bindWeixinFromCode',
+      method: 'POST',
+      data: {
+        uid: APP.globalData.userInfo.uid,
+        token: APP.globalData.userInfo.token,
+        code
+      }
+    }).then(() => {
+      const VALUE = this.data.isBindForWeixinMiniProgram === 1 ? 0 : 1;
+      APP.updateUserInfo({
+        isBindForWeixinMiniProgram: VALUE
+      });
+      this.setData({
+        isBindForWeixinMiniProgram: VALUE
+      });
+      wx.showToast({
+        title: '操作成功',
+      });
+    }).catch(() => {
+      wx.hideLoading();
     });
   },
   // 打开动作面板

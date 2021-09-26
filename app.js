@@ -57,6 +57,7 @@ App({
       windowHeight: 750, // 设备窗口高度
       span: 'xs', // 栅格类型
     },
+    envVersion: ENV.miniProgram.envVersion || 'release'
   },
   onLaunch() {
     this.initDeviceInfo();
