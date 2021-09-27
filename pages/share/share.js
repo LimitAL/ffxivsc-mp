@@ -62,7 +62,6 @@ Page({
     this.widget = this.selectComponent('.widget');
     setTimeout(() => {
       this.generateCanvas(data);
-      wx.hideLoading();
     }, 500);
   },
 
@@ -74,8 +73,10 @@ Page({
       style: TEMPLATE.css
     });
     p1.then(res => {
+      wx.hideLoading();
       console.log('success', res);
     }).catch(e => {
+      wx.hideLoading();
       console.log('render to canvas error', e);
       wx.showModal({
         title: '分享模板构建失败',

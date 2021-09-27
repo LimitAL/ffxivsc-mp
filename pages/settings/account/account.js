@@ -1,6 +1,6 @@
+// pages/settings/account/account.js
 import { api } from "../../../utils/http";
 
-// pages/settings/account/account.js
 const APP = getApp();
 
 Page({
@@ -16,12 +16,8 @@ Page({
   onShow() {
     APP.getGlobalData().then(res => {
       let actions = [{ name: '通过旧密码修改' }];
-      if (res.email) {
-        actions.unshift({ name: '通过邮箱修改' });
-      }
-      if (res.phone) {
-        actions.unshift({ name: '通过手机号修改' });
-      }
+      res.email && actions.unshift({ name: '通过邮箱修改' });
+      res.phone && actions.unshift({ name: '通过手机号修改' });
       this.setData({
         actions,
         email: res.email,
@@ -41,9 +37,7 @@ Page({
         confirmColor: '#f00',
         confirmText: '确认解绑',
         success: res => {
-          if (res.confirm) {
-            this.actionChangeWechatBind();
-          }
+          res.confirm && this.actionChangeWechatBind();
         }
       })
     } else {
@@ -53,24 +47,22 @@ Page({
         confirmColor: '#0dc160',
         confirmText: '确认绑定',
         success: res => {
-          if (res.confirm) {
-            wx.login({
-              success: res => {
-                if (res.errMsg.indexOf('ok') > -1) {
-                  this.actionChangeWechatBind(res.code);
-                } else {
-                  wx.showToast({
-                    title: '内部登陆失败',
-                    icon: 'none'
-                  });
-                }
-              },
-              fail: wx.showToast.bind(this, {
-                title: '内部登陆失败',
-                icon: 'none'
-              })
-            });
-          }
+          res.confirm && wx.login({
+            success: res => {
+              if (res.errMsg.indexOf('ok') > -1) {
+                this.actionChangeWechatBind(res.code);
+              } else {
+                wx.showToast({
+                  title: '内部登陆失败',
+                  icon: 'none'
+                });
+              }
+            },
+            fail: wx.showToast.bind(this, {
+              title: '内部登陆失败',
+              icon: 'none'
+            })
+          });
         }
       });
 
@@ -114,14 +106,14 @@ Page({
   handleBindWeibo() {
     wx.showModal({
       content: '该操作无法在小程序端完成，请到APP端操作',
-      cancelText: '知道了',
+      confirmText: '知道了',
       showCancel: false
     });
   },
   handleBindQQ() {
     wx.showModal({
       content: '该操作无法在微信小程序端完成，请到APP或QQ小程序端操作',
-      cancelText: '知道了',
+      confirmText: '知道了',
       showCancel: false
     });
   }
