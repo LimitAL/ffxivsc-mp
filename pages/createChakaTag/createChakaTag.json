@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "创建摄影标签",
+  "usingComponents": {
+    "ffxivsc-label-layout": "/components/basic/ffxivsc-label-layout/ffxivsc-label-layout",
+    "ffxivsc-input": "/components/base/ffxivsc-input/ffxivsc-input",
+    "van-button": "@vant/weapp/button/index",
+    "van-switch": "@vant/weapp/switch/index",
+    "van-cell": "@vant/weapp/cell/index"
+  }
+}

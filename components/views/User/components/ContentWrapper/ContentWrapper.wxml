@@ -1,4 +1,5 @@
 <!--components/views/User/components/ContentWrapper/ContentWrapper.wxml-->
+<import src="../../../../../templates/tag-item/tag-item.wxml" />
 <view class="flex-col">
   <view class="block flex-row flex-align-center">
     <view class="block-header">{{ title }}</view>
@@ -11,31 +12,35 @@
     <view wx:if="{{ loading }}" class="loading flex-col flex-align-center">
       <van-loading>正在获取</van-loading>
     </view>
-    <navigator class="content-item" wx:for="{{ list }}" wx:key="mkey"
-      url="/pages/detail/detail?id={{ item[idStr] }}&type={{ type }}">
-      <van-image custom-class="vex-image" image-class="vex-image-class"
-        src="{{ item.coverUrl || item.images.imageUrl }}" fit="{{ fit }}" width="244rpx" height="{{ height }}" />
-      <view class="content-info-prev flex-row">
-        <view hidden="{{ userType === 'author' }}">
-          <van-icon size="18px" name="/images/icon/eye-closed.svg" color="#e48c57" wx:if="{{ item.isShow === 0 }}" />
+    <block wx:if="{{ type === 'tag' }}">
+      <template is="tag-item" wx:for="{{ list }}" wx:key="tagId" data="{{ ...item }}" />
+    </block>
+    <block wx:else>
+      <navigator class="content-item" wx:for="{{ list }}" wx:key="mkey"
+        url="/pages/detail/detail?id={{ item[idStr] }}&type={{ type }}">
+        <van-image custom-class="vex-image" image-class="vex-image-class"
+          src="{{ item.coverUrl || item.images.imageUrl }}" fit="{{ fit }}" width="244rpx" height="{{ height }}" />
+        <view class="content-info-prev flex-row">
+          <view hidden="{{ userType === 'author' }}">
+            <van-icon size="18px" name="/images/icon/eye-closed.svg" color="#e48c57" wx:if="{{ item.isShow === 0 }}" />
+          </view>
+          <view>
+            <van-icon size="18px" name="back-top" color="#b0f566" wx:if="{{ item.isTop === 1 }}" />
+          </view>
         </view>
-        <view>
-          <van-icon size="18px" name="back-top" color="#b0f566" wx:if="{{ item.isTop === 1 }}" />
+        <view class="content-info flex-row">
+          <view class="flex-row flex-align-center">
+            <van-icon size="18px" name="like-o" />
+            <text>{{ item.collectionNum || item.collectionNumber || 0 }}</text>
+          </view>
+          <view wx:if="{{ item.isVisible !== undefined && item.isVisible !== 1 }}">
+            <van-icon size="18px" name="clock-o" color="{{ item.isVisible === 0 ? '#1991ff' : '#f00' }}" />
+          </view>
         </view>
-      </view>
-      <view class="content-info flex-row">
-        <view class="flex-row flex-align-center">
-          <van-icon size="18px" name="like-o" />
-          <text>{{ item.collectionNum || item.collectionNumber || 0 }}</text>
-        </view>
-        <view wx:if="{{ item.isVisible !== undefined && item.isVisible !== 1 }}">
-          <van-icon size="18px" name="clock-o" color="{{ item.isVisible === 0 ? '#1991ff' : '#f00' }}" />
-        </view>
-      </view>
-    </navigator>
+      </navigator>
+    </block>
     <view wx:if="{{ list.length === 0 && !loading }}" class="empty">
       <text class="empty-text">还没有任何东西哦！</text>
-      <!-- <van-empty description="啥也没有" custom-class="vex-empty" /> -->
     </view>
   </view>
 </view>

@@ -1,0 +1,23 @@
+/* pages/createChakaTag/createChakaTag.wxss */
+
+.vex-van-cell {
+  margin: 20px 0;
+}
+
+.control {
+  height: 80%;
+}
+
+.desc {
+  font-size: 10px;
+}
+
+.action {
+  flex-grow: 1;
+}
+
+.login-btn {
+  display: inline-block;
+  margin: 28px 0;
+  width: 100%;
+}

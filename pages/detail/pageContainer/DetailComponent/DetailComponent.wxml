@@ -38,14 +38,16 @@
           data.sexName }}</view>
         <!-- 摄影标签 -->
         <view class="popup-left-tags flex-row" wx:else>
-          <view class="chaka-tag-item flex-row flex-align-center">
+          <navigator class="chaka-tag-item flex-row flex-align-center"
+            url="/pages/chakaByTag/chakaByTag?id={{ data.styleId }}&text={{ data.styleName }}&hide=style">
             <image class="chaka-tag-icon" src="/images/icon/tag1.svg" />
             <text>{{ data.styleName }}</text>
-          </view>
-          <view class="chaka-tag-item flex-row flex-align-center" wx:if="{{ data.tagId }}">
+          </navigator>
+          <navigator class="chaka-tag-item flex-row flex-align-center" wx:if="{{ data.tagId }}"
+            url="/pages/chakaByTag/chakaByTag?id={{ data.tagId }}&text={{ data.tag }}&hide=tag">
             <image class="chaka-tag-icon" src="/images/icon/tags.svg" />
             <text>{{ data.tag }}</text>
-          </view>
+          </navigator>
         </view>
       </view>
     </view>

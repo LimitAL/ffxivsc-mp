@@ -1,0 +1,40 @@
+<!--pages/chakaByTag/chakaByTag.wxml-->
+<view class="wrapper">
+  <chaka-dropdown scene-query="{{ sceneQuery }}" hidden-tag="{{ hideControl }}"
+    bind:change="handleChakaDropdownChange" />
+  <ffxivsc-scroll-view wx:if="{{ ready }}" class="scroll-view" headHeight="{{ headHeight }}" bind:onload="handleGetData"
+    finished="{{ finished }}" empty="{{ empty }}">
+    <view class="block-content flex-row">
+      <navigator class="content-item" wx:for="{{ list }}" wx:key="chakaId"
+        url="/pages/detail/detail?id={{ item.chakaId }}&type=chaka">
+        <van-image custom-class="vex-image" image-class="vex-image-class" src="{{ item.images.imageUrl }}" fit="cover"
+          width="244rpx" height="244rpx" />
+        <view class="content-info-prev flex-row">
+          <view hidden="{{ authorId }}">
+            <van-icon size="18px" name="/images/icon/eye-closed.svg" color="#e48c57" wx:if="{{ item.isShow === 0 }}" />
+          </view>
+          <view>
+            <van-icon size="18px" name="back-top" color="#b0f566" wx:if="{{ item.isTop === 1 }}" />
+          </view>
+        </view>
+        <view class="content-info flex-row">
+          <view class="flex-row flex-align-center">
+            <van-icon size="18px" name="like-o" />
+            <text>{{ item.collectionNum || item.collectionNumber || 0 }}</text>
+          </view>
+          <view wx:if="{{ item.isVisible !== 1 && !author }}">
+            <van-icon size="18px" name="clock-o" color="{{ item.isVisible === 0 ? '#1991ff' : '#f00' }}" />
+          </view>
+        </view>
+      </navigator>
+    </view>
+  </ffxivsc-scroll-view>
+
+  <view class="action-btn" wx:if="{{ canIUseAction }}">
+    <van-button round block type="info" bind:click="handleTapAction">标签操作</van-button>
+  </view>
+</view>
+
+<van-action-sheet title="请选择要对该标签进行的操作" show="{{ show }}" actions="{{ actions }}" cancel-text="取消"
+  bind:close="handleTapActionSheetClose" bind:cancel="handleTapActionSheetClose"
+  bind:select="handleSelectActionSheet" />

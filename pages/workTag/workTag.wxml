@@ -1,0 +1,13 @@
+<!--pages/workTag/workTag.wxml-->
+<import src="../../templates/tag-item/tag-item.wxml" />
+<view class="wrapper">
+  <ffxivsc-scroll-view wx:if="{{ ready }}" class="scroll-view" headHeight="{{ headHeight }}" bind:onload="handleGetData"
+    finished="{{ finished }}" empty="{{ empty }}">
+    <view class="block-content flex-row">
+      <template is="tag-item" wx:for="{{ list }}" wx:key="tagId" data="{{ ...item }}" />
+    </view>
+  </ffxivsc-scroll-view>
+  <view class="btn">
+    <van-button round block type="info" bind:click="handleTapCreateTag">创建标签</van-button>
+  </view>
+</view>

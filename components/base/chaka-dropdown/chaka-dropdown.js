@@ -26,6 +26,10 @@ Component({
     tagLabel: {
       type: String,
       value: '标签'
+    },
+    hiddenTag: {
+      type: String,
+      value: ''
     }
   },
 

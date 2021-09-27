@@ -1,11 +1,12 @@
 <!--components/base/chaka-dropdown/chaka-dropdown.wxml-->
 <van-dropdown-menu>
-  <van-dropdown-item title="{{ tagLabel }}">
+  <van-dropdown-item title="{{ tagLabel }}" wx:if="{{ hiddenTag !== 'tag' }}">
     <van-cell title="取消选择" is-link bind:click="handleClearTag" />
     <van-cell title="选择标签" is-link bind:click="onTapSelectTag" />
   </van-dropdown-item>
-  <van-dropdown-item title="{{ !sceneQuery.styleId ? '分类' : null }}" value="{{ sceneQuery.styleId }}"
-    options="{{ styleOption }}" bind:change="handleSceneStyleChange"></van-dropdown-item>
+  <van-dropdown-item title="{{ !sceneQuery.styleId ? '分类' : null }}" wx:if="{{ hiddenTag !== 'style' }}"
+    value="{{ sceneQuery.styleId }}" options="{{ styleOption }}" bind:change="handleSceneStyleChange">
+  </van-dropdown-item>
   <van-dropdown-item title="{{ !sceneQuery.sortType ? '排序' : null }}" value="{{ sceneQuery.sortType }}"
     options="{{ sortOptions }}" bind:change="handleSceneSortChange"></van-dropdown-item>
   <van-dropdown-item title="{{ !sceneQuery.timeType ? '时间' : null }}" value="{{ sceneQuery.timeType }}"

@@ -1,0 +1,8 @@
+/* pages/workTag/workTag.wxss */
+
+@import '../workGlamour/workGlamour.wxss';
+@import '../../templates/tag-item/tag-item.wxss';
+
+.btn {
+  padding: 10px;
+}

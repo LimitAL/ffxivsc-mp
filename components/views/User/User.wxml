@@ -83,6 +83,9 @@
         <ContentWrapper list="{{ chakaData }}" title="摄影作品" user-type="{{ type }}" type="chaka" mkey="chakaId"
           idStr="chakaId" height="250rpx" loading="{{ workLoading }}"
           navigator="/pages/workChaka/workChaka?authorId={{ authorId }}" fit="cover" />
+        <ContentWrapper wx:if="{{ type === 'self' }}" list="{{ tagData }}" title="摄影标签" user-type="{{ type }}"
+          type="tag" mkey="tagId" idStr="tagId" height="250rpx" loading="{{ tagLoading }}"
+          navigator="/pages/workTag/workTag?authorId={{ authorId }}" fit="cover" />
       </view>
     </van-tab>
     <van-tab title="收藏" name="{{ 1 }}">

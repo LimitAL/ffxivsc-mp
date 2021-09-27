@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "摄影标签",
+  "usingComponents": {
+    "ffxivsc-scroll-view": "/components/base/ffxivsc-scroll-view/ffxivsc-scroll-view",
+    "van-image": "@vant/weapp/image/index",
+    "van-button": "@vant/weapp/button/index",
+    "van-icon": "@vant/weapp/icon/index"
+  }
+}

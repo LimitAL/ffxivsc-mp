@@ -1,0 +1,30 @@
+.flex-row {
+  display: flex;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.vex-image {
+  vertical-align: middle;
+}
+
+.content-item {
+  position: relative;
+  margin: 1.5px;
+}
+
+.template-tag-content-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  color: #fff;
+  /* text-shadow: 1px 1px 2px #000; */
+}

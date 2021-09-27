@@ -87,18 +87,18 @@ App({
             }).catch(e => {
               // 用户数据有效性校验未通过，进行服务器登陆
               console.log('用户数据有效性校验未通过，重置用户登陆态');
-              return this.miniProgramLogin();
+              return this.miniProgramLogin().then(reslove).catch(reject);
             });
           } else {
             // 未能获取到本地数据，进行服务器登陆
             console.log('缓存读取错误，未能获取到本地数据，进行服务器登陆', res.errMsg);
-            return this.miniProgramLogin();
+            return this.miniProgramLogin().then(reslove).catch(reject);
           }
         },
         fail: e => {
           // 未能获取到本地数据，进行服务器登陆
           console.log('缓存读取错误，未能获取到本地数据，进行服务器登陆', e.errMsg);
-          return this.miniProgramLogin();
+          return this.miniProgramLogin().then(reslove).catch(reject);
         }
       });
     });
@@ -151,6 +151,7 @@ App({
   },
   // 获取全局数据
   getGlobalData() {
+    let self = this;
     return new Promise((reslove) => {
       if (this.globalData.userInfo.uid && !this.isLogin) {
         console.log('用户数据已存在，数据同步');
@@ -158,8 +159,8 @@ App({
       } else {
         setTimeout(() => {
           console.log('延时等待登陆态');
-          return this.globalData();
-        }, 300);
+          return self.getGlobalData().then(reslove);
+        }, 1000);
       }
     });
   },

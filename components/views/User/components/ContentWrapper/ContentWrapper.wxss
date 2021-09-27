@@ -1,5 +1,7 @@
 /* components/views/User/components/ContentWrapper/ContentWrapper.wxss */
 
+@import '../../../../../templates/tag-item/tag-item.wxss';
+
 /* 通用标题及其伪元素 */
 .block-header {
   position: relative;

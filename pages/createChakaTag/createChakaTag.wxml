@@ -1,0 +1,19 @@
+<!--pages/createChakaTag/createChakaTag.wxml-->
+<ffxivsc-label-layout class="container" title="{{ tagId ? '编辑' : '新建' }}标签" subTitle="公共标签创建后无法编辑">
+  <view class="control flex-col">
+    <view class="action">
+      <ffxivsc-input label="标签名" placeholder="请输入10个字以内的标签名" value="{{ name }}" max-length="{{ 10 }}"
+        bind:input="handleNameInput" />
+      <van-cell custom-class="vex-van-cell" use-label-slot border="{{ false }}" wx:if="{{ !tagId }}">
+        <view class="title flex-row flex-between" slot="title">
+          <text>是否创建私有标签</text>
+          <van-switch checked="{{ isPrivate === 1 }}" size="20px" bind:change="onIsPrivateChange" />
+        </view>
+        <view class="desc" slot="label">※最多可创建三个，只有私有标签可编辑和删除</view>
+      </van-cell>
+      <van-button block round class="login-btn" type="info" loading="{{ loading }}" bind:click="handleClickBtn">{{ tagId
+        ? '保存编辑' : '新建' }}
+      </van-button>
+    </view>
+  </view>
+</ffxivsc-label-layout>

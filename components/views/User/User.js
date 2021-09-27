@@ -48,7 +48,10 @@ Component({
     // 收藏列表
     collectionLoading: true,
     cChakaData: [],
-    cGlamourData: []
+    cGlamourData: [],
+    // 标签列表
+    tagLoading: true,
+    tagData: [],
   },
   methods: {
     init() {
@@ -82,6 +85,7 @@ Component({
         });
         this.getWorksData('works/myWorks', query);
         this.getCollectionData('collection/myCollections', query);
+        this.getTagList('works/myTagList', query);
       } else {
         query.authorId = this.properties.authorId;
         this.getBaseInfo({
@@ -91,6 +95,7 @@ Component({
         });
         this.getWorksData('works/authorWorks', query);
         this.getCollectionData('collection/authorCollections', query);
+        // this.getTagList('works/authorTagList', query); 查看他人不显示标签
       }
     },
     getBaseInfo(data) { // 获取基本信息
@@ -110,16 +115,16 @@ Component({
           headImageUrl: res.data.headImageUrl,
           name: res.data.name,
           signature: res.data.signature,
-          email: res.data.email,
-          phone: res.data.mobile,
-          blackState: res.data.blackState,
+          email: res.data.email || '',
+          phone: res.data.mobile || '',
+          blackState: res.data.blackState || '',
           nickname: res.data.nickname,
           worldId: res.data.worldId,
           characterName: res.data.characterName,
-          homePage: res.data.homePage,
+          homePage: res.data.homepage,
           nickname: res.data.nickname,
           signature: res.data.signature,
-          isDownload: res.data.isDownload
+          isDownload: res.data.isDownload || ''
         }
         this.setData(DATA);
         this.properties.type === 'self' && APP.updateUserInfo(res.data);
@@ -163,6 +168,22 @@ Component({
         });
       });
     },
+    // 获取标签
+    getTagList(url, data) {
+      api({
+        url,
+        data
+      }).then(res => {
+        this.setData({
+          tagLoading: false,
+          tagData: res.data.list,
+        });
+      }).catch(() => {
+        this.setData({
+          tagLoading: false
+        });
+      });
+    },
     // 关注交互
     handleTapFork() {
       wx.showLoading({
@@ -200,6 +221,7 @@ Component({
         this.sendBlackStateSwitch();
       }
     },
+    // 执行拉黑\取消拉黑
     sendBlackStateSwitch() {
       wx.showLoading({
         title: '正在处理',
