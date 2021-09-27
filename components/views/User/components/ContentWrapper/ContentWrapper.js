@@ -55,6 +55,10 @@ Component({
    * 组件的方法列表
    */
   methods: {
-
+    handleTapCreateTag() {
+      wx.navigateTo({
+        url: '/pages/createChakaTag/createChakaTag'
+      });
+    }
   }
 })
