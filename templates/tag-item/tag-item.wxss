@@ -11,6 +11,10 @@
   vertical-align: middle;
 }
 
+.template-tag-item-vex-image {
+  --image-placeholder-background-color: #666;
+}
+
 .content-item {
   position: relative;
   margin: 1.5px;
