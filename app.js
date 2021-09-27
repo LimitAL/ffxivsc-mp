@@ -119,20 +119,17 @@ App({
               // 远程用户信息获取成功，更新本地数据
               this.resetUserInfo();
               this.updateUserInfo(res.data);
-              console.log('[全局登陆]小程序标准登陆成功！');
               log.info('[全局登陆]小程序标准登陆成功！');
               this.isLogin = false;
               reslove(res);
             }).catch(e => {
               // 远程用户信息获取失败，转本地业务
-              console.log('[全局登陆]小程序标准登陆未成功1:', e.data.message);
               log.info('[全局登陆]小程序标准登陆未成功1:', e.data.message);
               this.resetUserInfo();
               this.isLogin = false;
               reject(e);
             });
           } else {
-            console.log('[全局登陆]小程序标准登陆未成功2:', e.errMsg);
             log.info('[全局登陆]小程序标准登陆未成功2:', e.errMsg);
             this.resetUserInfo();
             this.isLogin = false;
@@ -140,7 +137,6 @@ App({
           }
         },
         fail: err => {
-          console.log('[全局登陆]小程序标准登陆未成功3:', err.data.message);
           log.info('[全局登陆]小程序标准登陆未成功3:', err.data.message);
           this.resetUserInfo();
           this.isLogin = false;
@@ -190,12 +186,10 @@ App({
         if (e.errMsg.indexOf('ok') > -1 && e.data) {
           this.globalData.deviceInfo = e.data;
         } else {
-          console.log('未获取到本地设备信息', e.errMsg);
           log.warn('[设备信息获取]设备信息获取失败！', e.errMsg)
         }
       },
       fail: err => {
-        console.log('未获取到本地设备信息', err.errMsg);
         log.warn('[设备信息获取]设备信息获取失败！', err.errMsg)
       }
     });

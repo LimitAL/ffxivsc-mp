@@ -2,14 +2,17 @@ var log = wx.getRealtimeLogManager ? wx.getRealtimeLogManager() : null;
 
 export default {
   info() {
+    console.log('info', arguments);
     if (!log) return;
     log.info.apply(log, arguments);
   },
   warn() {
+    console.log('warn', arguments);
     if (!log) return;
     log.warn.apply(log, arguments);
   },
   error() {
+    console.log('error', arguments);
     if (!log) return;
     log.error.apply(log, arguments);
   },
