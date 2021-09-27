@@ -99,6 +99,7 @@ Page({
   onSelect(e) {
     switch (e.detail.index) {
     case 2:
+      this.shareCallback();
       this.selectComponent('#wb-share-button').click();
       break;
     case 3:
@@ -138,6 +139,7 @@ Page({
 
   // 转发
   onShareAppMessage(e) {
+    this.shareCallback();
     return {
       title: this.data.subject.title,
       path: '/pages/detail/detail?id=' + this.data.subject.glamourId,
@@ -147,6 +149,7 @@ Page({
 
   // 转发到朋友圈
   onShareTimeline(e) {
+    this.shareCallback();
     return {
       title: this.data.subject.title,
       path: '/pages/detail/detail?id=' + this.data.subject.glamourId,
@@ -155,8 +158,9 @@ Page({
   },
 
   // 转发成功回调
-  onUserOpStatistic: function (e) {
-    if (e.op == 'share' && APP.globalData.userInfo.uid) {
+  shareCallback() {
+    if (APP.globalData.userInfo.uid) {
+      log.info('[作品转发回调]作品转发回调', this.data.subject.glamourId);
       api({
         url: 'glamour/glamourShare',
         method: 'POST',
@@ -168,5 +172,4 @@ Page({
       });
     }
   }
-
 })

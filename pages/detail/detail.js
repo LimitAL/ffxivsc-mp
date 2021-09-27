@@ -47,6 +47,7 @@ Page({
 
   // 转发
   onShareAppMessage(e) {
+    this.shareCallback();
     return {
       title: this.data.subject.title,
       path: '/pages/detail/detail?id=' + this.options.id + '&type=' + this.data.type,
@@ -55,26 +56,27 @@ Page({
 
   // 转发到朋友圈
   onShareTimeline(e) {
+    this.shareCallback();
     return {
       title: this.data.subject.title,
       path: '/pages/detail/detail?id=' + this.options.id + '&type=' + this.data.type,
     };
   },
 
-  // 转发成功回调 （企业微信专用事件）
-  // onUserOpStatistic: function (e) {
-  //   if (e.op == 'share' && APP.globalData.userInfo.uid) {
-  //     log.info('[作品转发回调]作品转发回调', this.data.subject.glamourId);
-  //     api({
-  //       url: 'glamour/glamourShare',
-  //       method: 'POST',
-  //       data: {
-  //         uid: APP.globalData.userInfo.uid,
-  //         token: APP.globalData.userInfo.token,
-  //         glamourId: this.data.subject.glamourId
-  //       }
-  //     });
-  //   }
-  // }
+  // 转发成功回调
+  shareCallback() {
+    if (APP.globalData.userInfo.uid) {
+      log.info('[作品转发回调]作品转发回调', this.data.subject.glamourId);
+      api({
+        url: 'glamour/glamourShare',
+        method: 'POST',
+        data: {
+          uid: APP.globalData.userInfo.uid,
+          token: APP.globalData.userInfo.token,
+          glamourId: this.data.subject.glamourId
+        }
+      });
+    }
+  }
 
 })
