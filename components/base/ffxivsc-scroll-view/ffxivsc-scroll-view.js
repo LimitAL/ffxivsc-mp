@@ -73,7 +73,7 @@ Component({
       });
     },
     customRefresh() { // 自定义刷新触发 ！需由上级组件触发
-      console.log('custom start');
+      // console.log('custom start');
       wx.showLoading({
         title: '正在获取'
       });
@@ -87,7 +87,7 @@ Component({
       });
     },
     loadingFinished() { // 加载结束 ! 需由上级组件主动触发
-      console.log('finished custom');
+      // console.log('finished custom');
       if (this.data._customLoadingToast) {
         wx.hideLoading();
       }

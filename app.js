@@ -188,10 +188,14 @@ App({
       success: e => {
         if (e.errMsg.indexOf('ok') > -1 && e.data) {
           this.globalData.deviceInfo = e.data;
+        } else {
+          console.log('未获取到本地设备信息', e.errMsg);
+          log.warn('[设备信息获取]设备信息获取失败！', e.errMsg)
         }
       },
-      fail: () => {
-        console.log('未获取到本地设备信息');
+      fail: err => {
+        console.log('未获取到本地设备信息', err.errMsg);
+        log.warn('[设备信息获取]设备信息获取失败！', err.errMsg)
       }
     });
     wx.getSystemInfo({
