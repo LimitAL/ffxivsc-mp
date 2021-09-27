@@ -144,6 +144,7 @@ Page({
       method: 'POST',
       data: params
     }).then((res) => {
+      APP.globalData.refreshFlag.work = true;
       const PAGES = getCurrentPages();
       const PrevPage = PAGES[PAGES.length - 2];
       PrevPage.resetFileds();
@@ -180,6 +181,7 @@ Page({
       method: 'POST',
       data: params
     }).then(() => {
+      APP.globalData.refreshFlag.work = true;
       const PAGES = getCurrentPages();
       const PrevPage = PAGES[PAGES.length - 2];
       PrevPage.resetFileds();

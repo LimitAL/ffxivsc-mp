@@ -17,6 +17,12 @@ App({
   },
   globalData: {
     userInfo: userinfo(), // 用户基本信息
+    refreshFlag: {
+      base: true,
+      work: true,
+      collection: true,
+      tag: true
+    },
     collection: { // 用户收藏夹
       _glamour: false,
       glamour: [],

@@ -203,6 +203,7 @@ Component({
           title: res.message,
           icon: 'success'
         });
+        APP.globalData.refreshFlag.work = true;
         if (this.properties.editId) {
           wx.redirectTo({
             url: '/pages/detail/detail?id=' + this.properties.editId + '&type=chaka',

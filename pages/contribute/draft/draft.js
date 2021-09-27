@@ -62,6 +62,7 @@ Page({
               draftId: ID
             }
           }).then(() => {
+            APP.globalData.refreshFlag.work = true;
             const LIST = this.data.list;
             LIST.splice(INDEX, 1);
             this.setData({

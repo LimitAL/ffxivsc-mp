@@ -59,6 +59,7 @@ Page({
       } else {
         PrevPage.tagNameReset = params.tagName;
       }
+      APP.globalData.refreshFlag.tag = true;
       setTimeout(() => {
         wx.navigateBack();
       }, 1500);

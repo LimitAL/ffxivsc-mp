@@ -110,6 +110,7 @@ Page({
             wx.showToast({
               title: '删除成功',
             });
+            APP.globalData.refreshFlag.tag = true;
             setTimeout(() => {
               wx.navigateBack();
             }, 1500);

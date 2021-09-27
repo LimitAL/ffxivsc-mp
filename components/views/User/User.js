@@ -54,7 +54,7 @@ Component({
     tagData: [],
   },
   methods: {
-    init() {
+    init(info = ['base', 'work', 'collection', 'tag']) {
       // 获取胶囊信息
       const MenuBtnInfo = wx.getMenuButtonBoundingClientRect();
       let params = {
@@ -78,14 +78,14 @@ Component({
           name: APP.globalData.userInfo.name,
         });
         this.setData(params);
-        this.getBaseInfo({
+        info.indexOf('base') > -1 && this.getBaseInfo({
           uid: APP.globalData.userInfo.uid,
           token: APP.globalData.userInfo.token,
           showType: 'detail'
         });
-        this.getWorksData('works/myWorks', query);
-        this.getCollectionData('collection/myCollections', query);
-        this.getTagList('works/myTagList', query);
+        info.indexOf('work') > -1 && this.getWorksData('works/myWorks', query);
+        info.indexOf('collection') > -1 && this.getCollectionData('collection/myCollections', query);
+        info.indexOf('tag') > -1 && this.getTagList('works/myTagList', query);
       } else {
         query.authorId = this.properties.authorId;
         this.getBaseInfo({
@@ -127,7 +127,10 @@ Component({
           isDownload: res.data.isDownload || ''
         }
         this.setData(DATA);
-        this.properties.type === 'self' && APP.updateUserInfo(res.data);
+        if (this.properties.type === 'self') {
+          APP.updateUserInfo(res.data);
+          APP.globalData.refreshFlag.base = false;
+        }
       }).catch(e => {
         if (e.data.status === 2) {
           APP.resetUserInfo();
@@ -145,6 +148,9 @@ Component({
           glamourData: res.data.glamour,
           chakaData: res.data.chaka
         });
+        if (this.properties.type === 'self') {
+          APP.globalData.refreshFlag.work = false;
+        }
       }).catch(() => {
         this.setData({
           workLoading: false
@@ -162,6 +168,9 @@ Component({
           cGlamourData: res.data.glamour,
           cChakaData: res.data.chaka
         });
+        if (this.properties.type === 'self') {
+          APP.globalData.refreshFlag.collection = false;
+        }
       }).catch(() => {
         this.setData({
           workLoading: false
@@ -178,6 +187,9 @@ Component({
           tagLoading: false,
           tagData: res.data.list,
         });
+        if (this.properties.type === 'self') {
+          APP.globalData.refreshFlag.tag = false;
+        }
       }).catch(() => {
         this.setData({
           tagLoading: false

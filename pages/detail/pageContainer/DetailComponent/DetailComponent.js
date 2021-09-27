@@ -227,6 +227,7 @@ Component({
         }, wx.showToast.bind(this, {
           title: res.message || '操作成功',
         }));
+        APP.globalData.refreshFlag.collection = true;
         this.triggerEvent('collectionChange');
       }).catch(() => {
         wx.hideLoading();
