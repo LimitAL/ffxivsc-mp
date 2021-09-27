@@ -59,56 +59,12 @@ App({
     // 初始化设备信息
     this.initDeviceInfo();
     // 开始登陆
-    this.miniProgramLogin();
+    this.localDataLoad();
   },
-  miniProgramLogin() {
-    this.isLogin = true
-    // 获取远程用户数据
-    wx.login({
-      success: e => {
-        if (e.errMsg.indexOf('ok') > -1) {
-          api({
-            url: 'user/checkLoginFromMiniProgram',
-            data: {
-              type: 1, // 此处需做QQ、微信环境判断
-              code: e.code
-            }
-          }).then(res => {
-            // 远程用户信息获取成功，更新本地数据
-            this.resetUserInfo();
-            this.updateUserInfo(res.data);
-            log.info('[全局登陆]小程序标准登陆成功！');
-            this.isLogin = false;
-          }).catch(e => {
-            // 远程用户信息获取失败，转本地业务
-            console.log('[全局登陆]小程序标准登陆未成功:', e.data.message);
-            log.info('[全局登陆]小程序标准登陆未成功:', e.data.message);
-            this.checkSessionToLogin();
-          });
-        } else {
-          this.checkSessionToLogin();
-        }
-      },
-      fail: this.checkSessionToLogin.bind(this)
-    });
-  },
-  // 获取全局数据
-  getGlobalData() {
-    return new Promise((reslove) => {
-      if (this.globalData.userInfo.uid && !this.isLogin) {
-        console.log('用户数据已存在，数据同步');
-        reslove(this.globalData.userInfo);
-      } else {
-        setTimeout(() => {
-          console.log('延时等待登陆态');
-          return this.globalData();
-        }, 300);
-      }
-    });
-  },
-  // 用户信息有效性校验，并初始化登录
-  checkSessionToLogin() {
+  localDataLoad() {
+    // 冷启动本地数据加载
     return new Promise((reslove, reject) => {
+      this.isLogin = true;
       // 尝试获取本地用户数据
       wx.getStorage({
         key: field.USER_INFO,
@@ -125,29 +81,86 @@ App({
               }
             }).then(() => {
               // 数据有效性校验通过，本地快速登陆完成
+              console.log('数据有效性校验通过，本地快速登陆完成');
               reslove(this.globalData.userInfo);
               this.isLogin = false;
             }).catch(e => {
-              // 用户数据有效性校验未通过，重置用户登陆态
-              reject(e);
+              // 用户数据有效性校验未通过，进行服务器登陆
               console.log('用户数据有效性校验未通过，重置用户登陆态');
-              this.resetUserInfo();
-              this.isLogin = false;
+              return this.miniProgramLogin();
             });
           } else {
-            // 未能获取到本地数据，登陆结束
-            console.log('storage success reject');
-            reject(res);
-            this.isLogin = false;
+            // 未能获取到本地数据，进行服务器登陆
+            console.log('缓存读取错误，未能获取到本地数据，进行服务器登陆', res.errMsg);
+            return this.miniProgramLogin();
           }
         },
         fail: e => {
-          // 未能获取到本地数据，登陆结束
-          console.log('未能获取到本地数据，登陆结束');
-          reject(e);
-          this.isLogin = false;
+          // 未能获取到本地数据，进行服务器登陆
+          console.log('缓存读取错误，未能获取到本地数据，进行服务器登陆', e.errMsg);
+          return this.miniProgramLogin();
         }
       });
+    });
+  },
+  miniProgramLogin() {
+    // 获取远程用户数据
+    return new Promise((reslove, reject) => {
+      wx.login({
+        success: e => {
+          if (e.errMsg.indexOf('ok') > -1) {
+            api({
+              url: 'user/checkLoginFromMiniProgram',
+              data: {
+                type: 1, // 此处需做QQ、微信环境判断
+                code: e.code
+              }
+            }).then(res => {
+              // 远程用户信息获取成功，更新本地数据
+              this.resetUserInfo();
+              this.updateUserInfo(res.data);
+              console.log('[全局登陆]小程序标准登陆成功！');
+              log.info('[全局登陆]小程序标准登陆成功！');
+              this.isLogin = false;
+              reslove(res);
+            }).catch(e => {
+              // 远程用户信息获取失败，转本地业务
+              console.log('[全局登陆]小程序标准登陆未成功1:', e.data.message);
+              log.info('[全局登陆]小程序标准登陆未成功1:', e.data.message);
+              this.resetUserInfo();
+              this.isLogin = false;
+              reject(e);
+            });
+          } else {
+            console.log('[全局登陆]小程序标准登陆未成功2:', e.errMsg);
+            log.info('[全局登陆]小程序标准登陆未成功2:', e.errMsg);
+            this.resetUserInfo();
+            this.isLogin = false;
+            reject(e);
+          }
+        },
+        fail: err => {
+          console.log('[全局登陆]小程序标准登陆未成功3:', err.data.message);
+          log.info('[全局登陆]小程序标准登陆未成功3:', err.data.message);
+          this.resetUserInfo();
+          this.isLogin = false;
+          reject(err);
+        }
+      });
+    });
+  },
+  // 获取全局数据
+  getGlobalData() {
+    return new Promise((reslove) => {
+      if (this.globalData.userInfo.uid && !this.isLogin) {
+        console.log('用户数据已存在，数据同步');
+        reslove(this.globalData.userInfo);
+      } else {
+        setTimeout(() => {
+          console.log('延时等待登陆态');
+          return this.globalData();
+        }, 300);
+      }
     });
   },
   // 更新用户信息
