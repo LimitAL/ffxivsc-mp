@@ -1,6 +1,7 @@
 // pages/detail/detail.js
 
 import { api } from "../../utils/http";
+import log from "../../utils/log";
 const APP = getApp();
 
 Page({
@@ -19,7 +20,6 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad: function (options) {
-    console.log('run', options);
     this.setData({
       glamourId: options.id,
       type: options.type || 'glamour'
@@ -32,7 +32,10 @@ Page({
       });
     }
   },
+
+  // 收藏状态改变
   handleCollectionChange() {
+    // 重置收藏夹更新标志
     APP.resetCollection(this.data.type);
   },
 
@@ -58,19 +61,20 @@ Page({
     };
   },
 
-  // 转发成功回调
-  onUserOpStatistic: function (e) {
-    if (e.op == 'share' && APP.globalData.userInfo.uid) {
-      api({
-        url: 'glamour/glamourShare',
-        method: 'POST',
-        data: {
-          uid: APP.globalData.userInfo.uid,
-          token: APP.globalData.userInfo.token,
-          glamourId: this.data.subject.glamourId
-        }
-      });
-    }
-  }
+  // 转发成功回调 （企业微信专用事件）
+  // onUserOpStatistic: function (e) {
+  //   if (e.op == 'share' && APP.globalData.userInfo.uid) {
+  //     log.info('[作品转发回调]作品转发回调', this.data.subject.glamourId);
+  //     api({
+  //       url: 'glamour/glamourShare',
+  //       method: 'POST',
+  //       data: {
+  //         uid: APP.globalData.userInfo.uid,
+  //         token: APP.globalData.userInfo.token,
+  //         glamourId: this.data.subject.glamourId
+  //       }
+  //     });
+  //   }
+  // }
 
 })

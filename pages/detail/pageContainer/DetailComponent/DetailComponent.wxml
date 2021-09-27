@@ -6,13 +6,11 @@
   <swiper class="swiper" current="{{ current }}" bindchange="handleSwiperChange">
     <swiper-item wx:if="{{ type === 'glamour' }}" class="swiper-item flex-col flex-align-center"
       wx:for="{{ data.glamourUrls }}" wx:key="index" data-index="{{ index }}" bindtap="handleTapSwiperItem">
-      <image class="image" style="{{ index === 1 ? 'background-color: #0dc160' : '' }}" src="{{ item }}"
-        mode="heightFix" />
+      <image class="image" src="{{ item }}" mode="heightFix" />
     </swiper-item>
     <swiper-item wx:if="{{ type === 'chaka'}}" class="swiper-item flex-col flex-align-center" wx:for="{{ data.images }}"
       wx:key="index" data-index="{{ index }}" bindtap="handleTapSwiperItem">
-      <image class="image" style="{{ index === 1 ? 'background-color: #0dc160' : '' }}" src="{{ item.imageUrl }}"
-        mode="aspectFit" />
+      <image class="image" src="{{ item.imageUrl }}" mode="aspectFit" />
     </swiper-item>
   </swiper>
 
