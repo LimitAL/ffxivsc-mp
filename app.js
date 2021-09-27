@@ -2,12 +2,9 @@
 import 'umtrack-wx';
 import field from './configs/field';
 import log from './utils/log';
-import {
-  getColSpan
-} from './utils/util';
-import {
-  api
-} from './utils/http';
+import { getColSpan } from './utils/util';
+import { api } from './utils/http';
+import { userinfo } from './configs/initData';
 const ENV = wx.getAccountInfoSync();
 
 App({
@@ -19,27 +16,7 @@ App({
     uploadUserInfo: true // 自动上传用户信息，设为false取消上传，默认为false
   },
   globalData: {
-    userInfo: { // 用户基本信息
-      token: '',
-      uid: '',
-      email: '',
-      phone: '',
-      avatar: '',
-      beCollectionNum: 0,
-      beGreatNum: 0,
-      collectionNum: 0,
-      fansNum: 0,
-      forkNum: 0,
-      worksNum: 0,
-      headImageUrl: 'http://static.arinsinfinity.com/ffxiv/ffxivsc/H87b0eeeb4c3344d6a908bda4947f578cg.jpg',
-      name: '',
-      nickname: '',
-      homePage: '',
-      worldId: 0,
-      characterName: '',
-      signature: '',
-      isDownload: 0
-    },
+    userInfo: userinfo(), // 用户基本信息
     collection: { // 用户收藏夹
       _glamour: false,
       glamour: [],
@@ -148,14 +125,14 @@ App({
   // 获取全局数据
   getGlobalData() {
     let self = this;
-    return new Promise((reslove) => {
+    return new Promise((reslove, reject) => {
       if (this.globalData.userInfo.uid && !this.isLogin) {
         console.log('用户数据已存在，数据同步');
         reslove(this.globalData.userInfo);
       } else {
         setTimeout(() => {
-          console.log('延时等待登陆态');
-          return self.getGlobalData().then(reslove);
+          console.log('等待登陆状态更新');
+          return self.getGlobalData().then(reslove).catch(reject);
         }, 1000);
       }
     });
@@ -231,27 +208,7 @@ App({
   },
   // 重置用户数据
   resetUserInfo() {
-    this.globalData.userInfo = {
-      token: '',
-      uid: '',
-      email: '',
-      phone: '',
-      avatar: '',
-      beCollectionNum: 0,
-      beGreatNum: 0,
-      collectionNum: 0,
-      fansNum: 0,
-      forkNum: 0,
-      worksNum: 0,
-      headImageUrl: 'http://static.arinsinfinity.com/ffxiv/ffxivsc/H87b0eeeb4c3344d6a908bda4947f578cg.jpg',
-      name: '',
-      nickname: '',
-      homePage: '',
-      worldId: 0,
-      characterName: '',
-      signature: '',
-      isDownload: 0
-    };
+    this.globalData.userInfo = userinfo();
     this.globalData.collection = { // 用户收藏夹
       _glamour: false,
       glamour: [],
@@ -260,7 +217,6 @@ App({
     };
     wx.removeStorage({ key: field.USER_INFO });
   },
-
 
   onError(e) {
     log.warn('[全局异常捕获]', e);
