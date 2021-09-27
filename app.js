@@ -17,17 +17,17 @@ App({
   },
   globalData: {
     userInfo: userinfo(), // 用户基本信息
-    refreshFlag: {
-      base: true,
-      work: true,
-      collection: true,
-      tag: true
+    refreshFlag: { // 个人数据更新标志位，标志位为true时，个人面板需调用接口更新数据
+      base: true, // 个人基本信息
+      work: true, // 投稿信息
+      collection: true, // 收藏信息
+      tag: true, // 摄影标签信息
     },
     collection: { // 用户收藏夹
       _glamour: false,
-      glamour: [],
+      glamour: [], // 幻化收藏夹
       _chaka: false,
-      chaka: []
+      chaka: [] // 摄影收藏夹
     },
     deviceInfo: {
       deviceOrientation: 'portrait', // 屏幕方向
@@ -35,7 +35,7 @@ App({
       windowHeight: 750, // 设备窗口高度
       span: 'xs', // 栅格类型
     },
-    envVersion: ENV.miniProgram.envVersion || 'release'
+    envVersion: ENV.miniProgram.envVersion || 'release' // 当前运行环境（线上环境｜体验环境｜开发环境）
   },
   isLogin: false, // 登陆执行状态
   onLaunch() {

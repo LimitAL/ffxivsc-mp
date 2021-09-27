@@ -16,9 +16,6 @@ STYLE_OPTIONS.unshift({
   value: 0
 });
 Component({
-  /**
-   * 组件的属性列表
-   */
   properties: {
     sceneQuery: {
       type: Object
@@ -32,10 +29,6 @@ Component({
       value: ''
     }
   },
-
-  /**
-   * 组件的初始数据
-   */
   data: {
     timeOptions: TIME.map((item, index) => {
       return {
@@ -51,10 +44,6 @@ Component({
     }),
     styleOption: STYLE_OPTIONS,
   },
-
-  /**
-   * 组件的方法列表
-   */
   methods: {
     // 标签变更（摄影）提交到上一级处理
     onTapSelectTag() {
