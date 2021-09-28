@@ -226,6 +226,12 @@ App({
       _chaka: false,
       chaka: []
     };
+    this.globalData.refreshFlag = {
+      base: true,
+      work: true,
+      collection: true,
+      tag: true,
+    };
     wx.removeStorage({ key: field.USER_INFO });
   },
 
