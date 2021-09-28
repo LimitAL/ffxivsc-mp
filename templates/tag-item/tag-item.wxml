@@ -7,8 +7,9 @@
     </view>
     <view class="template-tag-content-info">
       <text>{{ tag }}</text>
-      <view class="flex-row">
-        <van-icon name="/images/icon/tag1.svg" size="20px"></van-icon>
+      <view class="template-tag-content-info-number flex-row">
+        <!-- <van-icon name="/images/icon/tag1.svg" size="20px"></van-icon> -->
+        <text class="iconfont i-sc-tag"></text>
         <text>{{ chakaNum }}</text>
       </view>
     </view>
