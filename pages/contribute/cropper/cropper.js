@@ -21,7 +21,8 @@ Page({
       max_width: APP.globalData.deviceInfo.windowWidth - 40,
       max_height: APP.globalData.deviceInfo.windowHeight,
     }
-    if (options.type === '1') {
+    switch (options.type) {
+    case '2':
       data.width = APP.globalData.deviceInfo.windowWidth - 40;
       data.height = 400;
       data.disable_ratio = false;
@@ -37,10 +38,14 @@ Page({
         },
         fail: wx.navigateBack.bind(this)
       });
-    } else {
+      break;
+    case '3':
+      data.width = APP.globalData.deviceInfo.windowWidth - 40;
+      data.height = data.width / 16 * 5;
+      this.generateInit(options, data);
+    default:
       this.generateInit(options, data);
     }
-
   },
   generateInit(options, data) {
     this.setData(data);
@@ -81,25 +86,32 @@ Page({
       uid: APP.globalData.userInfo.uid,
       token: APP.globalData.userInfo.token,
       file: e.detail.url,
-      type: this.options.type === '0' ? 1 : 2,
-      zone: this.options.type === '0' ? 'glamour' : 'chaka'
+      type: this.options.type,
+      zone: this.options.zone
     }).then(res => {
-      const PAGES = getCurrentPages();
-      const PrevPage = PAGES[PAGES.length - 2];
-      const ID = parseInt(this.options.id);
-      const IMAGES = PrevPage.data.images;
-      const INDEX = IMAGES.findIndex(item => item.dragId === ID);
-      IMAGES[INDEX].url = res.data.url;
-      IMAGES[INDEX].id = res.data.id;
-      // 追加上传ITEM判断 - 开始
-      if (IMAGES.length < this.data.max) {
-        IMAGES.push(PrevPage.generateImageItem());
+      if (this.options.type !== '3') {
+        const PAGES = getCurrentPages();
+        const PrevPage = PAGES[PAGES.length - 2];
+        const ID = parseInt(this.options.id);
+        const IMAGES = PrevPage.data.images;
+        const INDEX = IMAGES.findIndex(item => item.dragId === ID);
+        IMAGES[INDEX].url = res.data.url;
+        IMAGES[INDEX].id = res.data.id;
+        // 追加上传ITEM判断 - 开始
+        if (IMAGES.length < this.data.max) {
+          IMAGES.push(PrevPage.generateImageItem());
+        }
+        // 追加上传ITEM判断 - 结束
+        PrevPage.setData({
+          images: IMAGES,
+        });
+        wx.hideLoading();
+      } else {
+        const eventChannel = this.getOpenerEventChannel();
+        eventChannel.emit('onConfirmChange', {
+          data: res.data.url
+        });
       }
-      // 追加上传ITEM判断 - 结束
-      PrevPage.setData({
-        images: IMAGES,
-      });
-      wx.hideLoading();
       wx.navigateBack();
     }).catch(err => {
       if (err.status === 2) {

@@ -66,15 +66,24 @@ Page({
   // 转发成功回调
   shareCallback() {
     if (APP.globalData.userInfo.uid) {
-      log.info('[作品转发回调]作品转发回调', this.data.subject.glamourId);
+      let url, data = {
+        uid: APP.globalData.userInfo.uid,
+        token: APP.globalData.userInfo.token,
+        platform: 'wechat'
+      };
+      if (this.data.type === 'glamour') {
+        url = 'glamour/glamourShare';
+        data.glamourId = this.options.id;
+      } else {
+        return false; // 接口没开放
+        url = 'glamour/chakaShare';
+        data.chakaId = this.options.id;
+      }
+      log.info('[作品转发回调]作品转发回调', this.data.type, data.uid, this.options.id);
       api({
-        url: 'glamour/glamourShare',
+        url,
         method: 'POST',
-        data: {
-          uid: APP.globalData.userInfo.uid,
-          token: APP.globalData.userInfo.token,
-          glamourId: this.data.subject.glamourId
-        }
+        data
       });
     }
   }

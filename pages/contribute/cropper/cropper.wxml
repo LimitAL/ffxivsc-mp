@@ -24,7 +24,7 @@
   <view class="button">
     <van-button round block type="info" bind:click="handleClickSubmit">确认上传</van-button>
   </view>
-  <view class="ratio-selection flex-row" wx:if="{{ type === 1 }}" catchtap="handleChangeRatio">
+  <view class="ratio-selection flex-row" wx:if="{{ type === 2 }}" catchtap="handleChangeRatio">
     <text class="ratio-selection-item" data-index="1">1:1</text>
     <text class="ratio-selection-item" data-index="2">3:4</text>
     <text class="ratio-selection-item" data-index="3">标准</text>

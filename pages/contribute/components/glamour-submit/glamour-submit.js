@@ -3,6 +3,8 @@ import { CHAKA_STYLE } from '../../../../configs/options';
 import { api } from '../../../../utils/http';
 const APP = getApp();
 
+const UPLOAD_ZONE = ['glamour', 'chaka', 'user'];
+
 Component({
   properties: {
     draftId: { // 草稿ID，此项有值时代表页面为草稿编辑模式
@@ -105,12 +107,12 @@ Component({
         sourceType: ['album'],
         success: e => {
           if (e.errMsg.indexOf('ok') > -1 && e.tempFilePaths.length > 0) {
-            console.log(e);
             wx.navigateTo({
               url: '/pages/contribute/cropper/cropper?url=' +
                 e.tempFilePaths[0] +
                 '&id=' + DATA.dragId +
-                '&type=' + this.data.active +
+                '&type=' + (this.data.active + 1) +
+                '&zone=' + UPLOAD_ZONE[this.data.active] +
                 '&max=' + (this.data.active === 0 ? 3 : 9),
             });
           }

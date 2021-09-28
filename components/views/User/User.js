@@ -264,6 +264,65 @@ Component({
     },
     handleTapReturn() {
       wx.navigateBack();
+    },
+    handleTapHeaderImg() {
+      if (this.properties.type === 'self') {
+        let _self = this;
+        wx.showModal({
+          title: '修改顶图',
+          content: '要修改顶图吗？',
+          success: res => {
+            res.confirm && wx.chooseImage({
+              count: 1,
+              sizeType: ['original', 'compressed'],
+              sourceType: ['album'],
+              success: e => {
+                if (e.errMsg.indexOf('ok') > -1 && e.tempFilePaths.length > 0) {
+                  wx.navigateTo({
+                    url: '/pages/contribute/cropper/cropper?url=' +
+                      e.tempFilePaths[0] +
+                      '&type=3' +
+                      '&zone=user',
+                    events: {
+                      onConfirmChange(e) {
+                        console.log('event', e);
+                        _self.updateHeaderImg(e.data);
+                      }
+                    }
+                  });
+                }
+              }
+            });
+          }
+        });
+      }
+    },
+    // 更新用户顶图
+    updateHeaderImg(url) {
+      wx.showLoading({
+        title: '正在更新',
+      });
+      api({
+        url: 'user/updateHeadImage',
+        method: 'POST',
+        data: {
+          uid: APP.globalData.userInfo.uid,
+          token: APP.globalData.userInfo.token,
+          headImageUrl: url
+        }
+      }).then(() => {
+        this.setData({
+          headImageUrl: url
+        });
+        APP.updateUserinfo({
+          headImageUrl: url
+        });
+        wx.showToast({
+          title: '更新成功'
+        });
+      }).catch(() => {
+        wx.hideLoading();
+      });
     }
   }
 })

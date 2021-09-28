@@ -21,7 +21,7 @@
     </view>
   </van-nav-bar>
   <!-- 用户顶图 -->
-  <view class="user-head">
+  <view class="user-head" bindtap="handleTapHeaderImg">
     <image class="user-head-image" mode="aspectFill"
       src="{{ headImageUrl || 'http://static.arinsinfinity.com/ffxiv/ffxivsc/H87b0eeeb4c3344d6a908bda4947f578cg.jpg' }}" />
   </view>
