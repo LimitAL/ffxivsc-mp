@@ -1,7 +1,9 @@
 /* pages/share/share.wxss */
+
 .wrapper {
   padding-top: 20px;
   background-color: var(--background-color-secondary);
+  font-family: 'custom';
 }
 
 .template-item {

@@ -1,3 +1,5 @@
+import { genFontElem, fontClass } from '../utils/copyright';
+
 export const wxml = (data) => {
   let str = '';
   data.item.forEach(item => {
@@ -10,15 +12,83 @@ export const wxml = (data) => {
         <view class="info">
           <text class="no">${data.glamourId}</text>
           <text class="title">${data.title}</text>
-          <text class="username">${data.name}</text>
+          <text class="username">@${data.name}</text>
           ${str}
         </view>
       </view>
-      <text class="copyright">FINAL FANTASY XIV © 2010 - 2021 SQUARE ENIX CO. LTD. All Rights Reserverd. 该模版由光之收藏家生成</text>
+      <text class="copyright">
+        ${genFontElem('F')}
+        ${genFontElem('I')}
+        ${genFontElem('N')}
+        ${genFontElem('A')}
+        ${genFontElem('L')}
+        ${genFontElem('')}
+        ${genFontElem('F')}
+        ${genFontElem('A')}
+        ${genFontElem('N')}
+        ${genFontElem('T')}
+        ${genFontElem('A')}
+        ${genFontElem('S')}
+        ${genFontElem('Y')}
+        ${genFontElem('')}
+        ${genFontElem('X')}
+        ${genFontElem('I')}
+        ${genFontElem('V')}
+        ${genFontElem('')}
+        ${genFontElem('©')}
+        ${genFontElem('2')}
+        ${genFontElem('0')}
+        ${genFontElem('1')}
+        ${genFontElem('0')}
+        ${genFontElem('-')}
+        ${genFontElem('2')}
+        ${genFontElem('0')}
+        ${genFontElem('2')}
+        ${genFontElem('1')}
+        ${genFontElem('')}
+        ${genFontElem('S')}
+        ${genFontElem('Q')}
+        ${genFontElem('U')}
+        ${genFontElem('A')}
+        ${genFontElem('R')}
+        ${genFontElem('E')}
+        ${genFontElem('')}
+        ${genFontElem('E')}
+        ${genFontElem('N')}
+        ${genFontElem('I')}
+        ${genFontElem('X')}
+        ${genFontElem('')}
+        ${genFontElem('C')}
+        ${genFontElem('O')}
+        ${genFontElem('.')}
+        ${genFontElem('')}
+        ${genFontElem('A')}
+        ${genFontElem('l')}
+        ${genFontElem('l')}
+        ${genFontElem('')}
+        ${genFontElem('R')}
+        ${genFontElem('i')}
+        ${genFontElem('g')}
+        ${genFontElem('h')}
+        ${genFontElem('t')}
+        ${genFontElem('s')}
+        ${genFontElem('')}
+        ${genFontElem('R')}
+        ${genFontElem('e')}
+        ${genFontElem('s')}
+        ${genFontElem('e')}
+        ${genFontElem('r')}
+        ${genFontElem('v')}
+        ${genFontElem('e')}
+        ${genFontElem('r')}
+        ${genFontElem('d')}
+        ${genFontElem('.')}
+        <text class="font font-text">该模版由光之收藏家生成</text>
+      </text>
     </view>
   `
 };
-
+// FINAL FANTASY XIV © 2010 - 2021 SQUARE ENIX CO. LTD. All Rights Reserverd. 
 export const style = {
   container: {
     position: 'relative',
@@ -71,6 +141,8 @@ export const style = {
     fontSize: 8
   },
   copyright: {
+    flexDirection: 'row',
+    justifyContent: 'center',
     position: 'absolute',
     left: 0,
     right: 0,
@@ -82,4 +154,5 @@ export const style = {
     fontSize: 7.4,
     lineHeight: 8
   },
+  ...fontClass
 }

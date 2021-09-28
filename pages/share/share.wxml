@@ -9,8 +9,8 @@
     <view class="flex-row flex-between" slot="title">
       <view>分享作品</view>
       <view class="flex-row">
-        <view class="template-item {{ template === index ? 'template-item-selected' : '' }}"
-          wx:for="{{ templateList }}" wx:key="value" bindtap="handleSwitchTemplate" data-index="{{ index }}">{{
+        <view class="template-item {{ template === index ? 'template-item-selected' : '' }}" wx:for="{{ templateList }}"
+          wx:key="value" bindtap="handleSwitchTemplate" data-index="{{ index }}">{{
           item.label }}</view>
       </view>
     </view>

@@ -44,10 +44,11 @@ App({
     // 开始登陆
     this.localDataLoad();
     // wx.loadFontFace({
-    //   family: 'Bitstream Vera Serif Bold',
-    //   source: 'url("https:////at.alicdn.com/t/font_2840125_5txmikgn7k.ttf?t=1632798843273")',
+    //   global: true,
+    //   family: 'custom',
+    //   source: 'url("https://static.arinsinfinity.com/font/ffxiv.ttf")',
     //   success: console.log
-    // })
+    // });
   },
   localDataLoad() {
     // 冷启动本地数据加载

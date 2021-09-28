@@ -1,3 +1,5 @@
+import { genFontElem, fontClass } from '../utils/copyright';
+
 export const wxml = (data) => {
   let str = '';
   data.item.forEach(item => {
@@ -12,7 +14,7 @@ export const wxml = (data) => {
           <view class="userinfo">
             <view class="userinfo-left">
               <view class="block"></view>
-              <text class="username">${data.name}</text>
+              <text class="username">@${data.name}</text>
               <text class="title">${data.title}</text>
               <text class="title ffxivsc">FINAL FANTASY XIV www.ffxivsc.cn</text>
             </view>
@@ -27,9 +29,78 @@ export const wxml = (data) => {
             <text class="no">${data.glamourId}</text>
             <text class="cate">${data.raceName}-${data.sexName}/${data.jobName}</text>
           </view>
+          <view class="footer-line line"></view>
         </view>
       </view>
-      <text class="copyright">FINAL FANTASY XIV © 2010 - 2021 SQUARE ENIX CO. LTD. All Rights Reserverd. 该模版由光之收藏家生成</text>
+      <text class="copyright">
+        ${genFontElem('F')}
+        ${genFontElem('I')}
+        ${genFontElem('N')}
+        ${genFontElem('A')}
+        ${genFontElem('L')}
+        ${genFontElem('')}
+        ${genFontElem('F')}
+        ${genFontElem('A')}
+        ${genFontElem('N')}
+        ${genFontElem('T')}
+        ${genFontElem('A')}
+        ${genFontElem('S')}
+        ${genFontElem('Y')}
+        ${genFontElem('')}
+        ${genFontElem('X')}
+        ${genFontElem('I')}
+        ${genFontElem('V')}
+        ${genFontElem('')}
+        ${genFontElem('©')}
+        ${genFontElem('2')}
+        ${genFontElem('0')}
+        ${genFontElem('1')}
+        ${genFontElem('0')}
+        ${genFontElem('-')}
+        ${genFontElem('2')}
+        ${genFontElem('0')}
+        ${genFontElem('2')}
+        ${genFontElem('1')}
+        ${genFontElem('')}
+        ${genFontElem('S')}
+        ${genFontElem('Q')}
+        ${genFontElem('U')}
+        ${genFontElem('A')}
+        ${genFontElem('R')}
+        ${genFontElem('E')}
+        ${genFontElem('')}
+        ${genFontElem('E')}
+        ${genFontElem('N')}
+        ${genFontElem('I')}
+        ${genFontElem('X')}
+        ${genFontElem('')}
+        ${genFontElem('C')}
+        ${genFontElem('O')}
+        ${genFontElem('.')}
+        ${genFontElem('')}
+        ${genFontElem('A')}
+        ${genFontElem('l')}
+        ${genFontElem('l')}
+        ${genFontElem('')}
+        ${genFontElem('R')}
+        ${genFontElem('i')}
+        ${genFontElem('g')}
+        ${genFontElem('h')}
+        ${genFontElem('t')}
+        ${genFontElem('s')}
+        ${genFontElem('')}
+        ${genFontElem('R')}
+        ${genFontElem('e')}
+        ${genFontElem('s')}
+        ${genFontElem('e')}
+        ${genFontElem('r')}
+        ${genFontElem('v')}
+        ${genFontElem('e')}
+        ${genFontElem('r')}
+        ${genFontElem('d')}
+        ${genFontElem('.')}
+        <text class="font font-text">该模版由光之收藏家生成</text>
+      </text>
     </view>
   `
 };
@@ -82,18 +153,6 @@ export const style = {
     textAlign: 'right',
     backgroundColor: '#fff',
   },
-  no: {
-    width: 30,
-    height: 20,
-    fontSize: 8,
-    textAlign: 'left',
-  },
-  cate: {
-    width: 150,
-    height: 20,
-    textAlign: 'right',
-    fontSize: 8,
-  },
   title: {
     whiteSpace: 'normal',
     width: 120,
@@ -128,6 +187,9 @@ export const style = {
     height: 2,
     backgroundColor: '#333'
   },
+  footerLine: {
+    marginTop: 15,
+  },
   block: {
     marginTop: 4,
     marginBottom: 4,
@@ -136,12 +198,29 @@ export const style = {
     backgroundColor: '#333'
   },
   footer: {
-    width: 170,
+    position: 'absolute',
+    left: 10,
+    width: 160,
     height: 20,
-    flexDirection: 'row'
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  },
+  no: {
+    width: 30,
+    height: 20,
+    fontSize: 8,
+    textAlign: 'left',
+    justifyContent: 'flex-start'
+  },
+  cate: {
+    width: 140,
+    height: 20,
+    textAlign: 'right',
+    fontSize: 8,
   },
   copyright: {
-    // paddingLeft: 20,
+    flexDirection: 'row',
+    justifyContent: 'center',
     position: 'absolute',
     left: 0,
     right: 0,
@@ -149,10 +228,11 @@ export const style = {
     width: 375,
     height: 20,
     textAlign: 'center',
-    // scale: 0.5,
-    fontSize: 7
+    fontSize: 7.4,
+    lineHeight: 8
   },
   ffxivsc: {
     fontSize: 7
-  }
+  },
+  ...fontClass
 }
