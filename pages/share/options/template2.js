@@ -1,6 +1,6 @@
 import { genFontElem, fontClass } from '../utils/copyright';
 
-export const wxml = (data) => {
+export const wxml = (data, image) => {
   let str = '';
   data.item.forEach(item => {
     str = str + `<text class="item">${item.name}${item.color?(' / '+item.color):''}</text>`;
@@ -8,7 +8,7 @@ export const wxml = (data) => {
   return `
     <view class="container">
       <view class="wrapper">
-        <image class="image" src="${data.glamourUrls[0]}"></image>
+        <image class="image" src="${image}"></image>
         <view class="info">
           <view class="line"></view>
           <view class="userinfo">
@@ -16,7 +16,41 @@ export const wxml = (data) => {
               <view class="block"></view>
               <text class="username">@${data.name}</text>
               <text class="title">${data.title}</text>
-              <text class="title ffxivsc">FINAL FANTASY XIV www.ffxivsc.cn</text>
+              <text class="title ffxivsc">
+                ${genFontElem('F')}
+                ${genFontElem('I')}
+                ${genFontElem('N')}
+                ${genFontElem('A')}
+                ${genFontElem('L')}
+                ${genFontElem('')}
+                ${genFontElem('F')}
+                ${genFontElem('A')}
+                ${genFontElem('N')}
+                ${genFontElem('T')}
+                ${genFontElem('A')}
+                ${genFontElem('S')}
+                ${genFontElem('Y')}
+                ${genFontElem('')}
+                ${genFontElem('X')}
+                ${genFontElem('I')}
+                ${genFontElem('V')}
+                ${genFontElem('')}
+                ${genFontElem('w')}
+                ${genFontElem('w')}
+                ${genFontElem('w')}
+                ${genFontElem('.')}
+                ${genFontElem('f')}
+                ${genFontElem('f')}
+                ${genFontElem('x')}
+                ${genFontElem('i')}
+                ${genFontElem('v')}
+                ${genFontElem('s')}
+                ${genFontElem('c')}
+                ${genFontElem('.')}
+                ${genFontElem('c')}
+                ${genFontElem('o')}
+                ${genFontElem('m')}
+              </text>
             </view>
             <view class="userinfo-right">
               <image class="avatar" src="${data.avatar}"></image>
@@ -130,7 +164,7 @@ export const style = {
   avatar: {
     marginTop: 30,
     width: 30,
-    height: 30
+    height: 30,
   },
   userinfo: {
     paddingLeft: 10,
@@ -229,10 +263,11 @@ export const style = {
     height: 20,
     textAlign: 'center',
     fontSize: 7.4,
-    lineHeight: 8
+    lineHeight: 8,
+    color: '#999',
   },
   ffxivsc: {
-    fontSize: 7
+    flexDirection: 'row',
   },
   ...fontClass
 }

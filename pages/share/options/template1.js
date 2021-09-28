@@ -1,6 +1,6 @@
 import { genFontElem, fontClass } from '../utils/copyright';
 
-export const wxml = (data) => {
+export const wxml = (data, image) => {
   let str = '';
   data.item.forEach(item => {
     str = str + `<text class="item">${item.name}${item.color?(' / '+item.color):''}</text>`;
@@ -8,7 +8,7 @@ export const wxml = (data) => {
   return `
     <view class="container">
       <view class="wrapper">
-        <image class="image" src="${data.glamourUrls[0]}"></image>
+        <image class="image" src="${image}"></image>
         <view class="info">
           <text class="no">${data.glamourId}</text>
           <text class="title">${data.title}</text>
@@ -152,7 +152,8 @@ export const style = {
     textAlign: 'center',
     // scale: 0,
     fontSize: 7.4,
-    lineHeight: 8
+    lineHeight: 8,
+    color: '#999',
   },
   ...fontClass
 }

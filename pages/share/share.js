@@ -40,19 +40,34 @@ Page({
       key: field.SHARE_TEMPLATE,
       success: res => {
         if (res.errMsg.indexOf('ok') > -1) {
-          this.setData({
-            subject: res.data,
-            'share.title': res.data.title,
-            'share.content': res.data.description,
-            'share.image_url': res.data.glamourUrls[0]
+          wx.downloadFile({
+            url: res.data.glamourUrls[0],
+            success: e => {
+              console.log(e);
+              if (res.errMsg.indexOf('ok') > -1) {
+                this.setData({
+                  subject: res.data,
+                  'share.title': res.data.title,
+                  'share.content': res.data.description,
+                  'share.image_url': e.tempFilePath
+                });
+                this.initWidget(res.data);
+              } else {
+                log.warn('[作品分享]网络图片下载失败', e.errMsg);
+              }
+            },
+            fail: e => {
+              log.warn('[作品分享]网络图片下载失败', e.errMsg);
+            }
           });
-          this.initWidget(res.data);
         } else {
           wx.showToast({ title: '分享模板生成失败' });
+          log.warn('[作品分享]分享模板生成失败', res.errMsg);
         }
       },
-      fail: () => {
+      fail: e => {
         wx.showToast({ title: '分享模板生成失败' });
+        log.warn('[作品分享]分享模板生成失败', e.errMsg);
       }
     });
   },
@@ -69,7 +84,7 @@ Page({
   generateCanvas(data) {
     const TEMPLATE = this.data.templateList[this.data.template];
     const p1 = this.widget.renderToCanvas({
-      wxml: TEMPLATE.html(data),
+      wxml: TEMPLATE.html(data, this.data.share.image_url),
       style: TEMPLATE.css
     });
     p1.then(res => {

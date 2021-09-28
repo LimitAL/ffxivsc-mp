@@ -1,7 +1,7 @@
 // 字母\数字宽度字典
 export const fontWidthMap = {
   '': 3,
-  '.': 3,
+  '.': 2,
   '©': 6,
   '-': 4,
   '1': 3,
@@ -26,7 +26,7 @@ export const fontWidthMap = {
   j: 3,
   k: 3,
   l: 2,
-  m: 3,
+  m: 5,
   n: 3,
   o: 3,
   p: 3,
@@ -36,7 +36,7 @@ export const fontWidthMap = {
   t: 3,
   u: 3,
   v: 4,
-  w: 3,
+  w: 5,
   x: 3,
   y: 3,
   z: 3,
@@ -76,7 +76,6 @@ export const fontClass = {
     lineHeight: 7,
     height: 8,
     textAlign: 'center',
-    color: '#999',
   },
   font2: {
     width: 2,
