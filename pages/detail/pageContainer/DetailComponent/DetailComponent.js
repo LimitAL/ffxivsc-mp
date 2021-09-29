@@ -249,20 +249,19 @@ Component({
     },
     // 分享
     handleTapShare() {
-      if (this.properties.type === 'glamour') {
-        wx.setStorage({
-          key: field.SHARE_TEMPLATE,
-          data: this.data.data,
-          success: wx.navigateTo.bind(this, {
-            url: '/pages/share/share'
-          })
-        });
+      let url;
+      if (this.data.type === 'glamour') {
+        url = '/pages/share/share?type=' + this.properties.type
       } else {
-        wx.showToast({
-          title: '摄影暂时无法转发',
-          icon: 'none'
-        });
+        url = '/pages/canvas/canvas';
       }
+      wx.setStorage({
+        key: field.SHARE_TEMPLATE,
+        data: this.data.data,
+        success: wx.navigateTo.bind(this, {
+          url
+        })
+      });
     },
     // 选择面板操作
     handleSelectAction(e) {

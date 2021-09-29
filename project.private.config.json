@@ -159,7 +159,7 @@
         {
           "name": "pages/share/share",
           "pathName": "pages/share/share",
-          "query": "",
+          "query": "type=chaka",
           "scene": null
         },
         {
@@ -190,6 +190,12 @@
           "name": "pages/chakaByTag/chakaByTag",
           "pathName": "pages/chakaByTag/chakaByTag",
           "query": "id=6&text=%E8%89%BE%E6%AC%A7%E6%B3%BD%E4%BA%9A%E5%9C%B0%E7%90%86%E9%A2%91%E9%81%93",
+          "scene": null
+        },
+        {
+          "name": "pages/canvas/canvas",
+          "pathName": "pages/canvas/canvas",
+          "query": "",
           "scene": null
         }
       ]

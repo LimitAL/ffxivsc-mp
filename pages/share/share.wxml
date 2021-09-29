@@ -1,7 +1,7 @@
 <!--pages/share/share.wxml-->
 <view class="wrapper flex-col flex-align-center">
-  <WB-shareButton ak="{{appkey}}" shareData="{{share}}" id="wb-share-button"></WB-shareButton>
-  <wxml-to-canvas class="widget" width="375" height="550"></wxml-to-canvas>
+  <WB-shareButton ak="{{ appkey }}" shareData="{{ share }}" id="wb-share-button"></WB-shareButton>
+  <wxml-to-canvas class="widget" width="{{ width }}" height="{{ height }}"></wxml-to-canvas>
   <van-share-sheet overlay="{{ false }}" show="{{ true }}" cancel-text="" options="{{ options }}" bind:select="onSelect"
     bind:close="onClose">
     <view class="flex-row flex-between" slot="title">

@@ -1,14 +1,15 @@
 import field from "../../configs/field";
 import log from '../../utils/log';
 import { api } from "../../utils/http";
-import { wxml, style } from './options/template1';
-import { wxml as wxml2, style as style2 } from './options/template2';
+import { wxml, style, wxml2, style2 } from './options/glamour/index';
 const APP = getApp();
 
 // pages/share/share.js
 Page({
   data: {
     imageUrl: '',
+    width: 375,
+    height: 750,
     template: 0,
     templateList: [
       { label: '模板1', value: '', html: wxml, css: style },

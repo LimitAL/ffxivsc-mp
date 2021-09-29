@@ -43,12 +43,13 @@ App({
     this.initDeviceInfo();
     // 开始登陆
     this.localDataLoad();
-    // wx.loadFontFace({
-    //   global: true,
-    //   family: 'custom',
-    //   source: 'url("https://static.arinsinfinity.com/font/ffxiv.ttf")',
-    //   success: console.log
-    // });
+    // 加载网络字体
+    wx.loadFontFace({
+      family: 'custom',
+      source: 'url("https://static.arinsinfinity.com/font/Pacifico.ttf")',
+      scopes: ['webview', 'native'],
+      success: console.log
+    });
   },
   localDataLoad() {
     // 冷启动本地数据加载

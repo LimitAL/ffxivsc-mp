@@ -51,6 +51,7 @@
     "pages/settings/resetPwd/resetPwd",
     "pages/reports/report/report",
     "pages/reports/reportAdditions/reportAdditions",
+    "pages/canvas/canvas",
     "pages/webview/webview"
   ],
   "window": {

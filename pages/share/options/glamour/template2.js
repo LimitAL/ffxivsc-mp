@@ -1,4 +1,4 @@
-import { genFontElem, fontClass } from '../utils/copyright';
+import { genFontElem, fontClass } from '../../utils/copyright';
 
 export const wxml = (data, image) => {
   let str = '';
