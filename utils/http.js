@@ -50,3 +50,29 @@ export function upload({ uid, file, type, zone, token }) {
     });
   });
 }
+
+export function getImageStream(data) {
+  return new Promise((reslove, reject) => {
+    wx.request({
+      url: BASE_URL + 'app/getImage',
+      data: data || {},
+      responseType: 'arraybuffer',
+      success: res => {
+        if (res.errMsg.indexOf('ok') > -1 && res.statusCode === 200) {
+          reslove(res.data);
+        } else {
+          wx.showModal({
+            content: res.data.message || res.data.error,
+            showCancel: false
+          });
+          console.log('err', res, url);
+          reject(res);
+        }
+      },
+      fail: e => {
+        console.log('err', e);
+        reject(e);
+      }
+    });
+  });
+}

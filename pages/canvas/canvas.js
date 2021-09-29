@@ -1,10 +1,11 @@
 // pages/canvas/canvas.js
 import field from "../../configs/field";
 import log from '../../utils/log';
-import { api } from "../../utils/http";
+import { api, getImageStream } from "../../utils/http";
 
 const device = wx.getSystemInfoSync();
 const pWidth = device.screenWidth;
+const APP = getApp();
 const TEMPLATES = [
   { width: 720, height: 950, imageHeight: pWidth - 60 },
   { width: 720, height: 1500, imageHeight: (pWidth - 60) / 9 * 16 },
@@ -47,30 +48,44 @@ Page({
       key: field.SHARE_TEMPLATE,
       success: res => {
         if (res.errMsg.indexOf('ok') > -1) {
-          wx.downloadFile({
+          getImageStream({
             url: res.data.images[0].imageUrl,
-            success: e => {
-              if (res.errMsg.indexOf('ok') > -1) {
-                this.setData({
-                  subject: res.data
-                });
-                this.initWidget(res.data);
-              } else {
-                log.warn('[作品分享]网络图片下载失败', e.errMsg);
-              }
-            },
-            fail: e => {
-              log.warn('[作品分享]网络图片下载失败', e.errMsg);
-            }
+            uid: APP.globalData.userInfo.uid,
+            token: APP.globalData.userInfo.token
+          }).then(e => {
+            res.data.images[0].imageUrl = 'data:image/png;base64,' + wx.arrayBufferToBase64(e);
+            this.setData({
+              subject: res.data
+            });
+            this.initWidget(res.data);
           });
+          // wx.downloadFile({
+          //   url: res.data.images[0].imageUrl,
+          //   success: e => {
+          //     if (res.errMsg.indexOf('ok') > -1) {
+          //       res.data.images[0].imageUrl = e.tempFilePath;
+          //       this.setData({
+          //         subject: res.data
+          //       });
+          //       this.initWidget(res.data);
+          //     } else {
+          //       wx.showToast({ title: '分享模板生成失败', icon: 'none' });
+          //       log.warn('[作品分享]网络图片下载失败1', e.errMsg);
+          //     }
+          //   },
+          //   fail: e => {
+          //     wx.showToast({ title: '分享模板生成失败', icon: 'none' });
+          //     log.warn('[作品分享]网络图片下载失败2', e.errMsg);
+          //   }
+          // });
         } else {
-          wx.showToast({ title: '分享模板生成失败' });
-          log.warn('[作品分享]分享模板生成失败', res.errMsg);
+          wx.showToast({ title: '分享模板生成失败', icon: 'none' });
+          log.warn('[作品分享]分享模板生成失败3', res.errMsg);
         }
       },
       fail: e => {
-        wx.showToast({ title: '分享模板生成失败' });
-        log.warn('[作品分享]分享模板生成失败', e.errMsg);
+        wx.showToast({ title: '分享模板生成失败', icon: 'none' });
+        log.warn('[作品分享]分享模板生成失败4', e.errMsg);
       }
     });
   },
@@ -165,6 +180,15 @@ Page({
 
   // 切换模板
   handleSwitchTemplate(e) {
+    if (!this.data.subject) {
+      return wx.showModal({
+        content: '模板生成异常',
+        showCancel: false,
+        success: e => {
+          e.confirm && wx.navigateBack();
+        }
+      })
+    }
     wx.showLoading({
       title: '正在切换',
     });
