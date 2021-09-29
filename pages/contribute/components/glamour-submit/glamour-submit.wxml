@@ -6,9 +6,10 @@
       bind:change="handleInputField" data-key="title" value="{{ title }}" />
   </van-cell>
   <van-cell title="投稿说明" use-label-slot border="{{ false }}">
-    <van-field class="field-control" slot="label" custom-class="vex-field-control" placeholder="填写投稿的说明"
-      bind:change="handleInputField" data-key="description" value="{{ description }}" type="textarea"
-      autosize="{{ { minHeight: 60 } }}" show-word-limit maxlength="100" />
+    <van-field class="field-control" slot="label" custom-class="vex-field-control"
+      placeholder="{{ active === 1 ? '在哪里拍的？天气如何？分享一下吧！' : '填写投稿的说明' }}" bind:change="handleInputField"
+      data-key="description" value="{{ description }}" type="textarea" autosize="{{ { minHeight: 60 } }}"
+      show-word-limit maxlength="100" />
   </van-cell>
   <van-cell wx:if="{{ active === 0 }}" title="主题活动" isLink value="{{ eventId ? eventTitle : '请选择' }}"
     border="{{ false }}" url="/pages/contribute/eventSelect/eventSelect?type=1" />
@@ -17,7 +18,8 @@
   <block wx:if="{{ active === 1 }}">
     <van-cell use-label-slot title="投稿信息" border="{{ false }}">
       <view class="chaka-field flex-col" slot="label">
-        <van-cell isLink value="{{ styleLabel || '请选择' }}" border="{{ false }}" bind:click="handleTapStyle" use-label-slot>
+        <van-cell isLink value="{{ styleLabel || '请选择' }}" border="{{ false }}" bind:click="handleTapStyle"
+          use-label-slot>
           <text slot="title">分类<text class="tips-text">（必填）</text></text>
           <text slot="label" class="style-label">※如您的作品使用了合成技法，请选择合成分类</text>
         </van-cell>
@@ -31,9 +33,9 @@
   <van-cell use-label-slot border="{{ false }}">
     <text slot="title">投稿图片<text class="tips-text">（首张封面必传）</text></text>
     <view slot="label" class="column">
-      <wxp-drag generic:item="image-item" list-data="{{ images }}" columns="{{ 3 }}"
-        item-height="108" active-mode="{{ active }}" bind:sortend="handleSortEnd"
-        bind:click="handleClickImage" bind:remove="handleRemoveImage">
+      <wxp-drag generic:item="image-item" list-data="{{ images }}" columns="{{ 3 }}" item-height="108"
+        active-mode="{{ active }}" bind:sortend="handleSortEnd" bind:click="handleClickImage"
+        bind:remove="handleRemoveImage">
       </wxp-drag>
     </view>
   </van-cell>
