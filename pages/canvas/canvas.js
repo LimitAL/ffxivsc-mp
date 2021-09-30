@@ -23,7 +23,7 @@ const THEME_STYLE = {
     color1: '#fff',
     color2: '#dfdfdf',
   }
-}
+};
 
 Page({
   data: {
@@ -66,9 +66,13 @@ Page({
             uid: APP.globalData.userInfo.uid,
             token: APP.globalData.userInfo.token
           }).then(e => {
+            const originImageUrl = res.data.images[0].imageUrl;
             res.data.images[0].imageUrl = 'data:image/png;base64,' + wx.arrayBufferToBase64(e);
             this.setData({
-              subject: res.data
+              subject: res.data,
+              'share.title': res.data.title,
+              'share.content': res.data.description,
+              'share.image_url': originImageUrl
             });
             this.initWidget(res.data);
           });
@@ -127,7 +131,6 @@ Page({
         let descArray = [];
         let str = subject.description;
         let i = 0;
-        // console.log(textWidth);
         while (str.length > 0) {
           descArray.push(str.substring(i, 30));
           str = str.substring(i + 30);
@@ -254,4 +257,4 @@ Page({
       });
     }
   }
-})
+});
