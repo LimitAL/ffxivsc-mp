@@ -9,7 +9,7 @@ const APP = getApp();
 const TEMPLATES = [
   { width: 720, height: 750 },
   { width: 720, height: 750 },
-  { width: 720, height: 1500 },
+  // { width: 720, height: 1500 },
 ];
 
 const THEME_STYLE = {
