@@ -251,7 +251,7 @@ Component({
     handleTapShare() {
       let url;
       if (this.data.type === 'glamour') {
-        url = '/pages/share/share?type=' + this.properties.type
+        url = '/pages/canvasForGlamour/canvasForGlamour'
       } else {
         url = '/pages/canvas/canvas';
       }

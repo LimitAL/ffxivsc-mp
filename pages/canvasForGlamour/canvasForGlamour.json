@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "分享幻化",
+  "usingComponents": {
+    "van-share-sheet": "@vant/weapp/share-sheet/index",
+    "WB-shareButton": "/components/plugins/WB-shareButton/WB-shareButton"
+  }
+}

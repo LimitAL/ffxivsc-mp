@@ -193,8 +193,8 @@
           "scene": null
         },
         {
-          "name": "pages/canvas/canvas",
-          "pathName": "pages/canvas/canvas",
+          "name": "pages/canvasForGlamour/canvasForGlamour",
+          "pathName": "pages/canvasForGlamour/canvasForGlamour",
           "query": "",
           "scene": null
         }

@@ -52,6 +52,7 @@
     "pages/reports/report/report",
     "pages/reports/reportAdditions/reportAdditions",
     "pages/canvas/canvas",
+    "pages/canvasForGlamour/canvasForGlamour",
     "pages/webview/webview"
   ],
   "window": {

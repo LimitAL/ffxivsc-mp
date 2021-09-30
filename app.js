@@ -47,7 +47,7 @@ App({
     // 加载网络字体
     wx.loadFontFace({
       family: 'custom',
-      source: 'url("https://static.arinsinfinity.com/font/Pacifico.ttf")',
+      source: 'url("https://static.arinsinfinity.com/font/SCIN-Bold-2.ttf")',
       scopes: ['webview', 'native'],
       success: console.log
     });

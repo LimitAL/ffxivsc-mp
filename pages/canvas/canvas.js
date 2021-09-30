@@ -217,13 +217,6 @@ Page({
     }
   },
 
-  // handleChangeTemplate(e) {
-  //   this.setData({
-  //     templateIndex: e.currentTarget.dataset.index
-  //   });
-  //   this.initWidget(this.data.subject);
-  // }
-
   // 转发
   onShareAppMessage(e) {
     this.shareCallback();
