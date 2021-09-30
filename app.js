@@ -193,6 +193,7 @@ App({
           span: getColSpan(result.windowWidth),
           theme: result.theme || 'light'
         };
+        console.log(result);
         wx.setStorage({
           key: field.DEVICE_INFO,
           data: this.globalData.deviceInfo

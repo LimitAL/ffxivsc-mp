@@ -116,6 +116,7 @@ Page({
         // console.log(canvas);
         // ctx.clearRect(0, 0, pWidth, 100);
         // 绘制背景色
+        console.log('render', APP.globalData.deviceInfo.theme, THEME_STYLE[APP.globalData.deviceInfo.theme]);
         ctx.fillStyle = THEME_STYLE[APP.globalData.deviceInfo.theme].bgc;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         this['renderTemplate' + (this.data.templateIndex + 1)](subject, ctx, canvas);
