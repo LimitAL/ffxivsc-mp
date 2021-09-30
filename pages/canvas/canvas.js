@@ -12,6 +12,19 @@ const TEMPLATES = [
   { width: 720, height: 700, imageHeight: (pWidth - 60) / 16 * 9 },
 ];
 
+const THEME_STYLE = {
+  light: {
+    bgc: '#fff',
+    color1: '#232323',
+    color2: '#242424',
+  },
+  dark: {
+    bgc: '#333',
+    color1: '#fff',
+    color2: '#dfdfdf',
+  }
+}
+
 Page({
   data: {
     template: TEMPLATES,
@@ -59,25 +72,6 @@ Page({
             });
             this.initWidget(res.data);
           });
-          // wx.downloadFile({
-          //   url: res.data.images[0].imageUrl,
-          //   success: e => {
-          //     if (res.errMsg.indexOf('ok') > -1) {
-          //       res.data.images[0].imageUrl = e.tempFilePath;
-          //       this.setData({
-          //         subject: res.data
-          //       });
-          //       this.initWidget(res.data);
-          //     } else {
-          //       wx.showToast({ title: '分享模板生成失败', icon: 'none' });
-          //       log.warn('[作品分享]网络图片下载失败1', e.errMsg);
-          //     }
-          //   },
-          //   fail: e => {
-          //     wx.showToast({ title: '分享模板生成失败', icon: 'none' });
-          //     log.warn('[作品分享]网络图片下载失败2', e.errMsg);
-          //   }
-          // });
         } else {
           wx.showToast({ title: '分享模板生成失败', icon: 'none' });
           log.warn('[作品分享]分享模板生成失败3', res.errMsg);
@@ -118,21 +112,21 @@ Page({
         // console.log(canvas);
         // ctx.clearRect(0, 0, pWidth, 100);
         // 绘制背景色
-        ctx.fillStyle = "#fff";
+        ctx.fillStyle = THEME_STYLE[APP.globalData.deviceInfo.theme].bgc;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-        // 绘制用户名
+        // 绘制作品名
         ctx.font = "20px serif";
-        ctx.fillStyle = "#232323";
+        ctx.fillStyle = THEME_STYLE[APP.globalData.deviceInfo.theme].color1;
         ctx.fillText(subject.title, 10 * dpr, imageHeight + 50, imageWidth);
         // 绘制用户名
+        const textWidth = ctx.measureText(subject.title);
         ctx.font = "10px serif";
-        ctx.fillStyle = "#242424";
-        ctx.fillText('@' + subject.name, 17.5 * dpr + (subject.title.length * 20), imageHeight + 52, 157.5 * dpr);
+        ctx.fillStyle = THEME_STYLE[APP.globalData.deviceInfo.theme].color2;
+        ctx.fillText('@' + subject.name, 12 * dpr + textWidth.width, imageHeight + 52, 157.5 * dpr);
         // 绘制描述
         let descArray = [];
         let str = subject.description;
         let i = 0;
-        // const textWidth = ctx.measureText(str);
         // console.log(textWidth);
         while (str.length > 0) {
           descArray.push(str.substring(i, 30));

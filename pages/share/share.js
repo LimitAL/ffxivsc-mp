@@ -41,6 +41,21 @@ Page({
       key: field.SHARE_TEMPLATE,
       success: res => {
         if (res.errMsg.indexOf('ok') > -1) {
+          // getImageStream({
+          //   url: res.data.glamourUrls[0],
+          //   uid: APP.globalData.userInfo.uid,
+          //   token: APP.globalData.userInfo.token
+          // }).then(e => {
+          //   const originImageUrl = res.data.glamourUrls[0];
+          //   res.data.glamourUrls[0] = 'data:image/png;base64,' + wx.arrayBufferToBase64(e);
+          //   this.setData({
+          //     subject: res.data,
+          //     'share.title': res.data.title,
+          //     'share.content': res.data.description,
+          //     'share.image_url': originImageUrl
+          //   });
+          //   this.initWidget(res.data);
+          // });
           wx.downloadFile({
             url: res.data.glamourUrls[0],
             success: e => {
@@ -85,7 +100,7 @@ Page({
   generateCanvas(data) {
     const TEMPLATE = this.data.templateList[this.data.template];
     const p1 = this.widget.renderToCanvas({
-      wxml: TEMPLATE.html(data, this.data.share.image_url),
+      wxml: TEMPLATE.html(data, data.glamourUrls[0]),
       style: TEMPLATE.css
     });
     p1.then(res => {

@@ -34,6 +34,7 @@ App({
       windowWidth: 375, // 设备窗口宽度
       windowHeight: 750, // 设备窗口高度
       span: 'xs', // 栅格类型
+      theme: 'light'
     },
     envVersion: ENV.miniProgram.envVersion || 'release' // 当前运行环境（线上环境｜体验环境｜开发环境）
   },
@@ -189,7 +190,8 @@ App({
           deviceOrientation: result.deviceOrientation,
           windowWidth: result.windowWidth,
           windowHeight: result.windowHeight,
-          span: getColSpan(result.windowWidth)
+          span: getColSpan(result.windowWidth),
+          theme: result.theme || 'light'
         };
         wx.setStorage({
           key: field.DEVICE_INFO,
@@ -237,8 +239,16 @@ App({
     wx.removeStorage({ key: field.USER_INFO });
   },
 
+  // 用户主题模式切换回调
+  onThemeChange(e) {
+    this.globalData.deviceInfo.theme = e.theme;
+    wx.setStorage({
+      key: field.DEVICE_INFO,
+      data: this.globalData.deviceInfo
+    });
+  },
+
   onError(e) {
     log.warn('[全局异常捕获]', e);
-  }
-
+  },
 })
