@@ -6,7 +6,7 @@
     <custom-drag list-data="{{ list }}" columns="{{ 3 }}" item-height="{{ windowWidth / 3 }}"
       active-mode="{{ type === 'glamour' ? 1 : 0 }}" extraNodes="{{ extraNodes }}" bind:sortend="handleSortEnd"
       bind:click="handleClickImage" bind:remove="handleRemoveImage">
-      <view slot="plus" class="extra" bindtap="handleTapAdd">
+      <view slot="plus" class="extra" bindtap="handleTapAdd" wx:if="{{ ids.length < 20 }}">
         <van-icon name="plus" size="80px" color="#666" />
       </view>
     </custom-drag>
