@@ -6,7 +6,7 @@ import { getElemHeight } from "../../../../utils/util";
 
 // pages/detail/components/DetailComponent.js
 const APP = getApp();
-let startX = 0; // 手指初始坐标
+// let startX = 0; // 手指初始坐标
 let startY = 0;
 
 const URL = {
@@ -83,6 +83,14 @@ Component({
     positonHeight: 0, // 有效位置
     menuBtnBottom: 0,
   },
+  // 触摸开始时间
+  touchStartTime: 0,
+  // 触摸结束时间
+  touchEndTime: 0,
+  // 最后一次单击事件点击发生时间
+  lastTapTime: 0,
+  // 单击事件点击后要触发的函数
+  lastTapTimeoutFunc: null,
   lifetimes: {
     attached() {
       this.setData({
@@ -369,7 +377,7 @@ Component({
       //     icon: 'none'
       //   });
       // }
-      const INDEX = e.currentTarget.dataset.index;
+      // const INDEX = e.currentTarget.dataset.index;
       let urls = [],
         current = '';
       if (this.data.type === 'glamour') {
@@ -377,11 +385,15 @@ Component({
       } else {
         urls = this.data.data.images.map(item => item.imageUrl);
       }
-      current = urls[INDEX];
+      // current = urls[INDEX];
       wx.previewImage({
-        current,
+        current: 0,
         urls
       });
+    },
+    // 触摸中止
+    handleTouchCancel() {
+      console.log('handleTouchCancel');
     },
     // 滑动相关
     onTouchStart(e) {
@@ -427,6 +439,60 @@ Component({
             showAction: true,
             position: 0
           });
+        }
+      }
+    },
+    /// 触摸开始触发的事件
+    touchStart: function (e) {
+      this.touchStartTime = e.timeStamp
+    },
+    /// 触摸结束触发的事件
+    touchEnd: function (e) {
+      this.touchEndTime = e.timeStamp
+    },
+    /// 长按
+    longTap: function (e) {
+      console.log("long tap")
+      if (this.data.data.collectionStatus === 0) {
+        this.handleTapCollection();
+      }
+    },
+
+    /// 单击、双击
+    multipleTap: function (e) {
+      var that = this
+      // 控制点击事件在350ms内触发，加这层判断是为了防止长按时会触发点击事件
+      if (that.touchEndTime - that.touchStartTime < 350) {
+        // 当前点击的时间
+        var currentTime = e.timeStamp
+        var lastTapTime = that.lastTapTime
+        // 更新最后一次点击时间
+        that.lastTapTime = currentTime
+
+        // 如果两次点击时间在300毫秒内，则认为是双击事件
+        if (currentTime - lastTapTime < 300) {
+          console.log("double tap")
+          // 成功触发双击事件时，取消单击事件的执行
+          clearTimeout(that.lastTapTimeoutFunc);
+          // wx.showModal({
+          //   title: '提示',
+          //   content: '双击事件被触发',
+          //   showCancel: false
+          // })
+          if (this.data.data.greatStatus === 0) {
+            this.handleTapGreat();
+          }
+        } else {
+          // 单击事件延时300毫秒执行，这和最初的浏览器的点击300ms延时有点像。
+          that.lastTapTimeoutFunc = setTimeout(function () {
+            console.log("tap")
+            // wx.showModal({
+            //   title: '提示',
+            //   content: '单击事件被触发',
+            //   showCancel: false
+            // })
+            that.handleTapSwiperItem();
+          }, 300);
         }
       }
     },
