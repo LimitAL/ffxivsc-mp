@@ -3,5 +3,6 @@
   "usingComponents": {
     "User": "/components/views/User/User",
     "Empty": "/components/views/Empty/Empty"
-  }
+  },
+  "enablePullDownRefresh": true
 }

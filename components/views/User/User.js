@@ -131,10 +131,12 @@ Component({
           APP.updateUserInfo(res.data);
           APP.globalData.refreshFlag.base = false;
         }
+        wx.stopPullDownRefresh();
       }).catch(e => {
         if (e.data.status === 2) {
           APP.resetUserInfo();
         }
+        wx.stopPullDownRefresh();
       });
     },
     // 获取投稿

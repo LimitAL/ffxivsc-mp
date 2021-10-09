@@ -30,5 +30,15 @@ Page({
   // 获取全局数据中“数据更新标志位”，进行Object -> Array转换，并仅获取其中值为True的项
   getAppRefreshFlagToArray() {
     return Object.keys(APP.globalData.refreshFlag).filter(name => APP.globalData.refreshFlag[name]);
+  },
+
+  onPullDownRefresh() {
+    APP.globalData.refreshFlag = {
+      base: true,
+      work: true,
+      collection: true,
+      tag: true,
+    };
+    this.userElement.init();
   }
 })
