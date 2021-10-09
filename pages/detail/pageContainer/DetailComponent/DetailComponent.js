@@ -6,7 +6,7 @@ import { getElemHeight } from "../../../../utils/util";
 
 // pages/detail/components/DetailComponent.js
 const APP = getApp();
-// let startX = 0; // 手指初始坐标
+let startX = 0; // 手指初始坐标
 let startY = 0;
 
 const URL = {
