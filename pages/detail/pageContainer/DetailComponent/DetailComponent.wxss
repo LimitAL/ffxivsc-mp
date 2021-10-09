@@ -111,7 +111,8 @@
 }
 
 .chaka-tag-item {
-  margin-right: 30px;
+  margin-right: 20px;
+  white-space: nowrap;
 }
 
 .chaka-tag-icon {

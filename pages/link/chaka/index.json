@@ -1,0 +1,5 @@
+{
+  "usingComponents": {
+    "Scene": "/components/views/Scene/Scene"
+  }
+}

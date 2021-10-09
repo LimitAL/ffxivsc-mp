@@ -40,6 +40,9 @@ const SHOW_URL = {
 }
 
 Component({
+  options: {
+    styleIsolation: 'apply-shared'
+  },
   properties: {
     glamourId: {
       type: Number,
@@ -64,6 +67,7 @@ Component({
     oprationShow: false, // 投稿操作弹层
     actions: [
       { name: '置顶', color: '#b0f566', function: 'top' },
+      { name: '关联其他作品', function: 'link', color: '#1991ff' },
       { name: '编辑', function: 'edit' },
       { name: '隐藏', function: 'hidden' },
       { name: '删除', color: '#f00', function: 'delete' }
@@ -282,6 +286,14 @@ Component({
             oprationShow: false,
             'actions[0].name': res.data.topStatus === 1 ? '取消置顶' : '置顶'
           });
+        });
+        break;
+      case 'link':
+        this.setData({
+          oprationShow: false
+        });
+        wx.navigateTo({
+          url: '/pages/workForLink/workForLink?type=' + this.properties.type,
         });
         break;
       case 'edit':

@@ -1,0 +1,5 @@
+<!--pages/link/glamour/index.wxml-->
+<view class="wrapper">
+  <Glamour id="glamour" wx:if="{{ glamourQuery.chakaId }}" headHeight="{{ headHeight }}" resizable="{{ resizable }}"
+    resizableRPX="{{ resizableRPX }}" url="chaka/linkGlamourList" extra-data="{{ glamourQuery }}" />
+</view>

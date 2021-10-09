@@ -1,0 +1,5 @@
+<!--pages/link/chaka/index.wxml-->
+<view class="wrapper">
+  <Scene id="scene" wx:if="{{ sceneQuery.glamourId }}" headHeight="{{ headHeight }}" resizable="{{ resizable }}"
+    resizableRPX="{{ resizableRPX }}" span="{{ span }}" url="glamour/linkChakaList" extra-data="{{ sceneQuery }}" />
+</view>

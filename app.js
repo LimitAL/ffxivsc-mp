@@ -103,7 +103,7 @@ App({
             api({
               url: 'user/checkLoginFromMiniProgram',
               data: {
-                type: 1, // 此处需做QQ、微信环境判断
+                type: 1, // TODO: 此处需做QQ、微信环境判断
                 code: e.code
               }
             }).then(res => {

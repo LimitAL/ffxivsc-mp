@@ -16,11 +16,13 @@ Page({
       timeType: 0,
       sortType: 0,
     },
+    isVisibleOnly: 0
   },
 
   onLoad: function (options) {
     this.setData({
       authorId: options.authorId,
+      isVisibleOnly: options.isVisibleOnly ? parseInt(options.isVisibleOnly) : 0,
       ready: true
     });
   },
@@ -28,7 +30,8 @@ Page({
   handleGetData(e) {
     let url, data = Object.assign({
       uid: APP.globalData.userInfo.uid,
-      token: APP.globalData.userInfo.token
+      token: APP.globalData.userInfo.token,
+      isVisibleOnly: this.data.isVisibleOnly
     }, e.detail, this.data.sceneQuery);
     if (this.data.authorId) {
       url = 'works/authorChakaList';
@@ -61,5 +64,30 @@ Page({
   triggerRefresh() {
     const scroll = this.selectComponent('.scroll-view');
     scroll.customRefresh();
+  },
+
+  handleTapItem(e) {
+    const ID = e.currentTarget.dataset.id;
+    if (this.data.isVisibleOnly === 1) {
+      const PAGES = getCurrentPages();
+      const PrevPage = PAGES[PAGES.length - 2];
+      const ITEM = this.data.list.find(item => item.chakaId === ID);
+      let list = PrevPage.data.list;
+      let ids = PrevPage.data.ids;
+      if (ids.indexOf(ID) > -1) {
+        return wx.showModal({
+          content: '这个作品已经在关联列表了',
+          showCancel: false
+        });
+      }
+      list.push(ITEM);
+      ids.push(ID);
+      PrevPage.setData({ list, ids });
+      wx.navigateBack();
+    } else {
+      wx.navigateTo({
+        url: '/pages/detail/detail?id=' + ID + '&type=chaka',
+      })
+    }
   }
 })

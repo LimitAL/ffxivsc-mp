@@ -1,0 +1,6 @@
+/* pages/workForLink/components/item/item.wxss */
+
+.image {
+  width: calc(100vw / 3);
+  height: calc(100vw / 3);
+}

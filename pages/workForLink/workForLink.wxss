@@ -1,0 +1,18 @@
+/* pages/workForLink/workForLink.wxss */
+
+.extra {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(100vw / 3);
+  height: calc(100vw / 3);
+  background-color: var(--background-color);
+}
+
+.btn {
+  padding: 10px;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}

@@ -31,20 +31,29 @@
         <view class="popup-left-des">【{{ data.glamourId || data.chakaId }}】{{ data.title }}</view>
         <!-- 投稿描述 -->
         <view class="popup-left-des">{{ data.description }}</view>
-        <!-- 分类标签 -->
-        <view class="popup-left-tags" wx:if="{{ data.glamourId }}">{{ data.jobName }} / {{ data.raceName }} / {{
-          data.sexName }}</view>
-        <!-- 摄影标签 -->
-        <view class="popup-left-tags flex-row" wx:else>
-          <navigator class="chaka-tag-item flex-row flex-align-center"
-            url="/pages/chakaByTag/chakaByTag?id={{ data.styleId }}&text={{ data.styleName }}&hide=style">
-            <image class="chaka-tag-icon" src="/images/icon/tag1.svg" />
-            <text>{{ data.styleName }}</text>
-          </navigator>
-          <navigator class="chaka-tag-item flex-row flex-align-center" wx:if="{{ data.tagId }}"
-            url="/pages/chakaByTag/chakaByTag?id={{ data.tagId }}&text={{ data.tag }}&hide=tag">
-            <image class="chaka-tag-icon" src="/images/icon/tags.svg" />
-            <text>{{ data.tag }}</text>
+        <view class="popup-left-tags flex-row">
+          <!-- 分类标签 -->
+          <block wx:if="{{ data.glamourId }}">
+            <view class="chaka-tag-item flex-row flex-align-center">{{ data.jobName }} / {{ data.raceName }} / {{
+              data.sexName }}</view>
+          </block>
+          <!-- 摄影标签 -->
+          <block wx:else>
+            <navigator class="chaka-tag-item flex-row flex-align-center"
+              url="/pages/chakaByTag/chakaByTag?id={{ data.styleId }}&text={{ data.styleName }}&hide=style">
+              <image class="chaka-tag-icon" src="/images/icon/tag1.svg" />
+              <text>{{ data.styleName }}</text>
+            </navigator>
+            <navigator class="chaka-tag-item flex-row flex-align-center" wx:if="{{ data.tagId }}"
+              url="/pages/chakaByTag/chakaByTag?id={{ data.tagId }}&text={{ data.tag }}&hide=tag">
+              <image class="chaka-tag-icon" src="/images/icon/tags.svg" />
+              <text>{{ data.tag }}</text>
+            </navigator>
+          </block>
+          <navigator wx:if="{{ data.linkNum }}" class="chaka-tag-item flex-row flex-align-center"
+            url="/pages/link/{{ type === 'glamour' ? 'chaka' : 'glamour' }}/index?id={{ data.glamourId || data.chakaId }}&title={{ data.title }}">
+            <text class="iconfont i-sc-link"></text>
+            <text>有{{ data.linkNum }}个关联{{ data.glamourId ? '摄影' : '幻化' }}</text>
           </navigator>
         </view>
       </view>

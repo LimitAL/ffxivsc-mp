@@ -1,0 +1,18 @@
+<!--pages/workForLink/workForLink.wxml-->
+<view class="wrapper">
+  <glamour-dropdown glamour-query="{{ glamourQuery }}" bind:change="handleGlamourDropdownChange" />
+  <ffxivsc-scroll-view wx:if="{{ type }}" class="scroll-view" headHeight="{{ 0 }}" bind:onload="handleGetData"
+    finished="{{ finished }}" empty="{{ empty }}">
+    <custom-drag list-data="{{ list }}" columns="{{ 3 }}" item-height="{{ windowWidth / 3 }}"
+      active-mode="{{ type === 'glamour' ? 1 : 0 }}" extraNodes="{{ extraNodes }}" bind:sortend="handleSortEnd"
+      bind:click="handleClickImage" bind:remove="handleRemoveImage">
+      <view slot="plus" class="extra" bindtap="handleTapAdd">
+        <van-icon name="plus" size="80px" color="#666" />
+      </view>
+    </custom-drag>
+  </ffxivsc-scroll-view>
+</view>
+
+<view class="btn">
+  <van-button block round type="info" loading="{{ loading }}" bind:click="handleSubmit">完成编辑</van-button>
+</view>

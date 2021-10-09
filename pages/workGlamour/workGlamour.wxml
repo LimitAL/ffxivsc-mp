@@ -4,8 +4,7 @@
   <ffxivsc-scroll-view wx:if="{{ ready }}" class="scroll-view" headHeight="{{ headHeight }}" bind:onload="handleGetData"
     finished="{{ finished }}" empty="{{ empty }}">
     <view class="block-content flex-row">
-      <navigator class="content-item" wx:for="{{ list }}" wx:key="glamourId"
-        url="/pages/detail/detail?id={{ item.glamourId }}">
+      <view class="content-item" wx:for="{{ list }}" wx:key="glamourId" data-id="{{ item.glamourId }}" catchtap="handleTapItem">
         <van-image custom-class="vex-image" image-class="vex-image-class" src="{{ item.coverUrl }}" width="244rpx"
           height="433.778rpx" />
         <view class="content-info-prev flex-row">
@@ -25,7 +24,7 @@
             <van-icon size="18px" name="clock-o" color="{{ item.isVisible === 0 ? '#1991ff' : '#f00' }}" />
           </view>
         </view>
-      </navigator>
+      </view>
     </view>
   </ffxivsc-scroll-view>
 
