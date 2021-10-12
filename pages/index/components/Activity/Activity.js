@@ -27,21 +27,38 @@ Component({
   },
   methods: {
     // 加载页面数据
-    async initData() {
-      try {
-        await this.getSwiperBanner();
-        await this.getRecommendEventList();
-        await this.getEventList();
-        if (this.data.swipers.length === 0 && this.data.recommendEventEmpty && this.data.eventEmpty) {
+    initData() {
+      const scroll = this.selectComponent('.scroll-view');
+      this.getActivityState().then(async () => {
+        try {
+          await this.getSwiperBanner();
+          await this.getRecommendEventList();
+          await this.getEventList();
+        } catch (e) {
+          console.log('活动接口列表异常', e);
           this.setData({
             globalEmpty: true
           });
         }
-      } catch (e) {
-        console.error(e);
-      }
-      const scroll = this.selectComponent('.scroll-view');
-      scroll.loadingFinished();
+        scroll.loadingFinished();
+      }).catch(e => {
+        this.setData({
+          globalEmpty: true
+        });
+        scroll.loadingFinished();
+      });
+
+    },
+    // 获取全站活动状态
+    getActivityState() {
+      return new Promise((reslove, reject) => {
+        api({
+          url: 'event/hasEvent'
+        }, false).then(res => {
+          console.log(res);
+          reslove(res);
+        }).catch(reject);
+      });
     },
     // 获取全站轮播
     getSwiperBanner() {

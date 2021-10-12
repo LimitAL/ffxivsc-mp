@@ -1,7 +1,7 @@
 // const BASE_URL = 'https://test.app.ffxivsc.cn/';
 const BASE_URL = 'https://app.ffxivsc.cn/';
 
-export function api({ url, method, data }) {
+export function api({ url, method, data }, showModal = true) {
   return new Promise((reslove, reject) => {
     wx.request({
       url: BASE_URL + url,
@@ -14,7 +14,7 @@ export function api({ url, method, data }) {
         if (res.errMsg.indexOf('ok') > -1 && res.statusCode === 200 && res.data.status === 1) {
           reslove(res.data);
         } else {
-          url !== 'user/checkLoginFromMiniProgram' && wx.showModal({
+          url !== 'user/checkLoginFromMiniProgram' && showModal && wx.showModal({
             content: res.data.message || res.data.error,
             showCancel: false
           });
