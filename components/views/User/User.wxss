@@ -145,3 +145,7 @@
 .vex-tabs {
   --tabs-line-height: 40px;
 }
+
+.vex-tab-item{
+  width: 100vw;
+}

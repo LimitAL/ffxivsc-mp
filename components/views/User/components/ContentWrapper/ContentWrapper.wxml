@@ -1,6 +1,6 @@
 <!--components/views/User/components/ContentWrapper/ContentWrapper.wxml-->
 <import src="../../../../../templates/tag-item/tag-item.wxml" />
-<view class="flex-col">
+<view class="main-wrapper flex-col">
   <view class="block flex-row flex-align-center">
     <view class="block-header">{{ title }}</view>
     <navigator url="{{ navigator }}" class="view-more" wx:if="{{ list.length > 0 }}">

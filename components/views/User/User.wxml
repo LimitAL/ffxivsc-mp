@@ -76,7 +76,7 @@
   </view>
   <van-tabs class="vex-tabs" active="{{ active }}" line-width="187.5" swipeable animated title-active-color="#1890ff"
     bind:change="onChange">
-    <van-tab title="作品" name="{{ 0 }}">
+    <van-tab custom-class="vex-tab-item" title="作品" name="{{ 0 }}">
       <view class="flex-col">
         <ContentWrapper list="{{ glamourData }}" title="幻化作品" user-type="{{ type }}" loading="{{ workLoading }}"
           height="433.778rpx" navigator="/pages/workGlamour/workGlamour?authorId={{ authorId }}" fit="fill" />
@@ -88,7 +88,7 @@
           navigator="/pages/workTag/workTag?authorId={{ authorId }}" fit="cover" />
       </view>
     </van-tab>
-    <van-tab title="收藏" name="{{ 1 }}">
+    <van-tab  custom-class="vex-tab-item"title="收藏" name="{{ 1 }}">
       <ContentWrapper list="{{ cGlamourData }}" title="幻化作品" user-type="{{ type }}" loading="{{ collectionLoading }}"
         height="433.778rpx" navigator="/pages/collection/collection?type=1&authorId={{ authorId }}" fit="fill" />
       <ContentWrapper list="{{ cChakaData }}" title="摄影作品" user-type="{{ type }}" type="chaka" mkey="chakaId"

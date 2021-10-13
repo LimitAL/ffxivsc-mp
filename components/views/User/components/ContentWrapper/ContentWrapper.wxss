@@ -2,6 +2,10 @@
 
 @import '../../../../../templates/tag-item/tag-item.wxss';
 
+.main-wrapper{
+  width: 100vw;
+}
+
 /* 通用标题及其伪元素 */
 .block-header {
   position: relative;
