@@ -34,7 +34,8 @@ export function upload({ uid, file, type, zone, token }) {
   return new Promise((reslove, reject) => {
     console.log('上传事件', arguments);
     wx.uploadFile({
-      url: BASE_URL + 'update/updateImage',
+      // url: BASE_URL + 'update/updateImage',
+      url: 'https://update.ffxivsc.cn/update/updateImage',
       filePath: file,
       name: 'file',
       formData: { uid, type, zone, token },
