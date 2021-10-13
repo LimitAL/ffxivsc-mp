@@ -64,6 +64,7 @@ Component({
     }
   },
   data: {
+    appPlatform: APP.globalData.appPlatform,
     oprationShow: false, // 投稿操作弹层
     actions: [
       { name: '置顶', color: '#b0f566', function: 'top' },

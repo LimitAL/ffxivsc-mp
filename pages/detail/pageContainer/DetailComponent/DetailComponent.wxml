@@ -7,7 +7,7 @@
     bindlongtap="longTap" bindtouchstart="touchStart" bindtouchend="touchEnd" bindtouchcancel="handleTouchCancel">
     <swiper-item wx:if="{{ type === 'glamour' }}" class="swiper-item flex-col flex-align-center"
       wx:for="{{ data.glamourUrls }}" wx:key="index" data-index="{{ index }}">
-      <image class="image" src="{{ item }}" mode="heightFix" />
+      <image class="image" src="{{ item }}" mode="{{ appPlatform === 'wechat' ? 'heightFix' : 'widthFix' }}" />
     </swiper-item>
     <swiper-item wx:if="{{ type === 'chaka'}}" class="swiper-item flex-col flex-align-center" wx:for="{{ data.images }}"
       wx:key="index" data-index="{{ index }}">

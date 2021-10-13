@@ -40,6 +40,10 @@
   background: rgba(0, 0, 0, .3);
 }
 
+.swiper-item {
+  justify-content: center;
+}
+
 .image {
   background-color: rgba(0, 0, 0, 0.5);
   height: 100%;
