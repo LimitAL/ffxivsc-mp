@@ -14,7 +14,7 @@ export function api({ url, method, data }, showModal = true) {
         if (res.errMsg.indexOf('ok') > -1 && res.statusCode === 200 && res.data.status === 1) {
           reslove(res.data);
         } else {
-          url !== 'user/checkLoginFromMiniProgram' && showModal && wx.showModal({
+          showModal && wx.showModal({
             content: res.data.message || res.data.error,
             showCancel: false
           });

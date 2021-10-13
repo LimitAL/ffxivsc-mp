@@ -6,16 +6,19 @@ import { getColSpan } from './utils/util';
 import { api } from './utils/http';
 import { userinfo } from './configs/initData';
 const ENV = wx.getAccountInfoSync();
+const SYSTEM = wx.getSystemInfoSync();
+const appPlatform = SYSTEM.AppPlatform || 'wechat';
 
 App({
   umengConfig: {
     appKey: '613821f43776cb0e717b458d', // 由友盟分配的APP_KEY
-    useOpenid: true,
-    autoGetOpenid: true,
+    useOpenid: appPlatform === 'wechat',
+    autoGetOpenid: appPlatform === 'wechat',
     debug: false, //是否打开调试模式
-    uploadUserInfo: true // 自动上传用户信息，设为false取消上传，默认为false
+    uploadUserInfo: appPlatform === 'wechat' // 自动上传用户信息，设为false取消上传，默认为false
   },
   globalData: {
+    appPlatform,
     userInfo: userinfo(), // 用户基本信息
     refreshFlag: { // 个人数据更新标志位，标志位为true时，个人面板需调用接口更新数据
       base: true, // 个人基本信息
@@ -103,10 +106,10 @@ App({
             api({
               url: 'user/checkLoginFromMiniProgram',
               data: {
-                type: 1, // TODO: 此处需做QQ、微信环境判断
+                type: appPlatform === 'wechat' ? 1 : 2,
                 code: e.code
               }
-            }).then(res => {
+            }, false).then(res => {
               // 远程用户信息获取成功，更新本地数据
               this.resetUserInfo();
               this.updateUserInfo(res.data);
