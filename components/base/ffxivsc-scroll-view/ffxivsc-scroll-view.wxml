@@ -5,7 +5,7 @@
   refresher-threshold="{{ threshold }}" refresher-enabled="{{ true }}" refresher-default-style="none"
   bindrefresherrefresh="refresherrefresh" refresher-triggered="{{ refresherTriggered }}"
   bindrefresherpulling="refresherpulling">
-  <template is="refresher-area" data="{{ status }}" />
+  <template is="refresher-area" data="{{ status }}" wx:if="{{ appPlatform === 'wechat' }}" />
   <view id="{{ scrollToElementName }}"></view>
   <slot></slot>
   <van-loading wx:if="{{ loading }}" custom-class="vex-loading">加载中..</van-loading>

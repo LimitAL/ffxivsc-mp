@@ -1,4 +1,6 @@
 // components/base/ffxivsc-scroll-view/ffxivsc-scroll-view.js
+const APP = getApp();
+
 Component({
   properties: {
     headHeight: { // 导航高度，本组件根据此高度计算剩余可用高度
@@ -19,6 +21,7 @@ Component({
     }
   },
   data: {
+    appPlatform: APP.globalData.appPlatform,
     threshold: 80, // 下拉阈值
     status: 0, // 控件状态 [0:等待][1:到达刷新阈值][2:刷新中]
     loading: true, // 加载状态
