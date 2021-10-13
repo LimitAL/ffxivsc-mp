@@ -1,0 +1,55 @@
+/** app.wxss **/
+
+@import './styles/theme.wxss';
+/* @import './assets/font_2840125_doxp6jjwnu6/iconfont.wxss'; */
+
+page {
+  height: 100%;
+  font-size: 12px;
+  color: var(--text-color);
+}
+
+.container {
+  background-color: var(--background-color);
+  height: 100%;
+}
+
+.flex-row {
+  display: flex;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-align-center {
+  align-items: center;
+}
+
+.flex-between {
+  justify-content: space-between;
+}
+
+/* 通用标题及其伪元素 */
+.block-header {
+  position: relative;
+  margin: 8px 0;
+  padding: 0 12px;
+}
+
+.block-header::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 4px;
+  width: 4px;
+  background-color: var(--primary-color);
+}
+
+/* AppleSafe */
+.apple-safe-bottom {
+  height: env(safe-area-inset-bottom);
+}

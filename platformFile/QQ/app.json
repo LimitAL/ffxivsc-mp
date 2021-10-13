@@ -1,0 +1,103 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/login/login",
+    "pages/trend/trend",
+    "pages/sort/sort",
+    "pages/logs/logs",
+    "pages/trend/list/appMsgList/appMsgList",
+    "pages/trend/list/collectionsMsgList/collectionsMsgList",
+    "pages/trend/list/greatMsgList/greatMsgList",
+    "pages/trend/list/fansMsgList/fansMsgList",
+    "pages/user/user",
+    "pages/user/index/index",
+    "pages/user/modify/modify",
+    "pages/user/avatar-cropper/index",
+    "pages/userList/userList",
+    "pages/workGlamour/workGlamour",
+    "pages/workChaka/workChaka",
+    "pages/workTag/workTag",
+    "pages/link/glamour/index",
+    "pages/link/chaka/index",
+    "pages/workForLink/workForLink",
+    "pages/search/main/main",
+    "pages/search/item/item",
+    "pages/search/glamour/glamour",
+    "pages/search/scene/scene",
+    "pages/search/glamourByItem/glamourByItem",
+    "pages/activityDetail/activityDetail",
+    "pages/contribute/create/create",
+    "pages/contribute/eventSelect/eventSelect",
+    "pages/contribute/additions/additions",
+    "pages/contribute/draft/draft",
+    "pages/contribute/draftEdit/draftEdit",
+    "pages/contribute/workEdit/workEdit",
+    "pages/contribute/cropper/cropper",
+    "pages/selectTag/selectTag",
+    "pages/lead/lead",
+    "pages/detail/detail",
+    "pages/chakaByTag/chakaByTag",
+    "pages/createChakaTag/createChakaTag",
+    "pages/author/author",
+    "pages/audit/audit",
+    "pages/collectionContent/collectionContent",
+    "pages/collection/collection",
+    "pages/collectionActions/collectionActions",
+    "pages/auditRules/auditRules",
+    "pages/canvas/canvas",
+    "pages/canvasForGlamour/canvasForGlamour",
+    "pages/register/username/username",
+    "pages/register/validate/validate",
+    "pages/register/password/password",
+    "pages/settings/setting/setting",
+    "pages/settings/account/account",
+    "pages/settings/security/security",
+    "pages/settings/resetPwd/resetPwd",
+    "pages/reports/report/report",
+    "pages/reports/reportAdditions/reportAdditions",
+    "pages/webview/webview"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarTitleText": "ffxivsc",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#000000",
+    "selectedColor": "#000000",
+    "backgroundColor": "#fff",
+    "borderStyle": "black",
+    "list": [{
+      "pagePath": "pages/index/index",
+      "text": "首页",
+      "iconPath": "/images/tabbar/home.png",
+      "selectedIconPath": "/images/tabbar/homeSelected.png"
+    }, {
+      "pagePath": "pages/sort/sort",
+      "text": "发现",
+      "iconPath": "/images/tabbar/tag.png",
+      "selectedIconPath": "/images/tabbar/tagSelected.png"
+    }, {
+      "pagePath": "pages/contribute/create/create",
+      "text": "投稿",
+      "iconPath": "/images/tabbar/contribute.png",
+      "selectedIconPath": "/images/tabbar/contributeSelected.png"
+    }, {
+      "pagePath": "pages/trend/trend",
+      "text": "消息",
+      "iconPath": "/images/tabbar/trend.png",
+      "selectedIconPath": "/images/tabbar/trendSelected.png"
+    }, {
+      "pagePath": "pages/user/user",
+      "text": "我的",
+      "iconPath": "/images/tabbar/user.png",
+      "selectedIconPath": "/images/tabbar/userSelected.png"
+    }]
+  },
+  "resizable": true,
+  "darkmode": true,
+  "themeLocation": "configs/theme.json",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}
