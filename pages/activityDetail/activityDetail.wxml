@@ -8,8 +8,10 @@
     <van-image width="100%" fit="widthFix" height="100%" src="{{ data.coverImageUrl }}" />
     <view class="header-info flex-col">
       <text class="header-main-text">{{ data.eventTitle }}</text>
-      <text wx:if="{{ data.endTime }}">{{ wxs.getDateTime(data.startTime, 3) }} ~ {{ wxs.getDateTime(data.endTime, 3) }}</text>
-      <text wx:else>长期活动</text>
+      <view>
+        <text>{{ wxs.getDateTime(data.startTime, 3) }}</text>
+        <text> ~ {{ data.endTime ? wxs.getDateTime(data.endTime, 3) : '长期活动' }}</text>
+      </view>
     </view>
   </view>
   <view class="block-wrapper flex-col">
@@ -17,6 +19,16 @@
       <text class="count-down-head">距离活动结束还有</text>
       <van-count-down format="DD 天 HH 时 mm 分 ss 秒" time="{{ time }}" />
     </view>
+    <!-- 活动介绍 -->
+    <view class="block-header flex-row flex-align-center flex-between">
+      <text class="block-header-title">活动介绍</text>
+    </view>
+    <view class="activity-rules flex-col">
+      <view class="ul">
+        <view class="li" wx:for="{{ description }}" wx:key="index">{{ item }}</view>
+      </view>
+    </view>
+    <!-- 活动规则 -->
     <view class="block-header flex-row flex-align-center flex-between">
       <text class="block-header-title">活动规则</text>
     </view>
@@ -34,11 +46,11 @@
         <text class="block-header-tag">最新</text>
       </view>
     </view>
-    <!-- <wxRow>
+    <wxRow>
       <wxCol class="scroll-item" wx:for="{{ list }}" wx:key="glamourId" xs="12" sm="8" md="6" lg="4" xl="4">
-        <template is="glamour-item" data="{{ resizableRPX, ...item }}" />
+        <template is="{{ data.eventType === 1 ? 'glamour-item' : 'scene-item' }}" data="{{ resizableRPX, ...item }}" />
       </wxCol>
-    </wxRow> -->
+    </wxRow>
     <ffxivsc-empty wx:if="{{ !loading && finished && list.length === 0 }}" />
   </view>
   <view class="fixed-btn">

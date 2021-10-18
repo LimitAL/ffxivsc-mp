@@ -19,6 +19,7 @@ Page({
     resizableRPX: true, // RPX兼容模式
     span: 'xs', // 栅格类型
     eventRequire: [], // 活动要求（处理后）
+    description: [], // 活动规则（处理后）
   },
   onLoad: function (options) {
     this.getData();
@@ -49,7 +50,8 @@ Page({
     }).then(res => {
       this.setData({
         data: res.data,
-        eventRequire: res.data.eventRequire.split('\\n'),
+        eventRequire: res.data.eventRequire.split(/\n/),
+        description: res.data.description.split(/\n/),
         time: res.data.endTime ? (res.data.endTime * 1000) - new Date().getTime() : 0
       });
     });
