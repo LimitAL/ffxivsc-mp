@@ -4,6 +4,7 @@
     "van-skeleton": "@vant/weapp/skeleton/index",
     "van-image": "@vant/weapp/image/index",
     "van-popup": "@vant/weapp/popup/index",
-    "van-button": "@vant/weapp/button/index"
+    "van-button": "@vant/weapp/button/index",
+    "Empty":"../../../components/basic/ffxivsc-empty/ffxivsc-empty"
   }
 }

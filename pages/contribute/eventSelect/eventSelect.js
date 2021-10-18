@@ -26,6 +26,7 @@ Page({
       data: {
         uid: APP.globalData.userInfo.uid,
         type: this.options.type,
+        isSelectEvent: 1,
         page: this.page,
         pageSize: this.pageSize
       }

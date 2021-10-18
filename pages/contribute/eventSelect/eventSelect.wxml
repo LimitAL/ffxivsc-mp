@@ -5,6 +5,7 @@
     <van-image class="item-image" custom-class="item-image" image-class="vex-image-class" src="{{ item.coverImageUrl }}"
       fit="widthFix" width="100%" />
   </view>
+  <Empty wx:if="{{ list.length === 0 }}" />
 </view>
 
 <van-popup show="{{ current > -1 }}">
