@@ -28,6 +28,7 @@
         <text class="block-header-title">全部活动</text>
         <view class="block-header-action">
           <van-tabs active="{{ active }}" bind:change="onTabChange" line-width="20px">
+            <van-tab title="全部" name="{{ 0 }}"></van-tab>
             <van-tab title="幻化" name="{{ 1 }}"></van-tab>
             <van-tab title="摄影" name="{{ 2 }}"></van-tab>
             <van-tab title="站外" name="{{ 3 }}"></van-tab>

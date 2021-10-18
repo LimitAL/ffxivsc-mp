@@ -16,7 +16,7 @@ Component({
   },
   data: {
     globalEmpty: false,
-    active: 1,
+    active: 0,
     swipers: [],
     recommendEventList: [null, null, null],
     recommendEventSkeleton: true,
