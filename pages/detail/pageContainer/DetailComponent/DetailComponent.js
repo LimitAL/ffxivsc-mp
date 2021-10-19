@@ -83,7 +83,9 @@ Component({
     popupHeight: 0, // 投稿信息元素高度
     positonHeight: 0, // 有效位置
     menuBtnBottom: 0,
+    greatAnimate: false, // 点赞动画效果
   },
+  disabledAction: false, // 禁用连续操作
   // 触摸开始时间
   touchStartTime: 0,
   // 触摸结束时间
@@ -102,6 +104,9 @@ Component({
       this.setData({
         menuBtnBottom: MenuBtnInfo.bottom,
       });
+    },
+    detached() {
+      clearTimeout(this.disabledAction);
     }
   },
   methods: {
@@ -182,10 +187,21 @@ Component({
           showCancel: false
         });
       }
-      wx.showLoading({
-        title: '正在处理',
-        mask: true
+      if (this.disabledAction) return wx.showToast({
+        title: '操作太频繁了！',
+        icon: 'none'
       });
+      this.actionNext();
+      this.setData({
+        greatAnimate: this.data.data.greatStatus === 0
+      });
+      if (this.data.data.greatStatus === 1) {
+        wx.showLoading({
+          title: '正在处理',
+          mask: true
+        });
+      }
+      // console.log('greatAnimate', this.data.greatStatus, this.data.greatAnimate);
       api({
         url: GREAT_URL[this.properties.type],
         method: 'POST',
@@ -193,9 +209,8 @@ Component({
       }).then(res => {
         this.setData({
           data: Object.assign(this.data.data, this.renderReturn(res.data))
-        }, wx.showToast.bind(this, {
-          title: res.message || '操作成功',
-        }));
+        });
+        wx.hideLoading();
       }).catch(() => {
         wx.hideLoading();
       });
@@ -229,6 +244,10 @@ Component({
         title: '正在处理',
         mask: true
       });
+      if (this.data.data.collectionStatus === 0 && this.data.data.greatStatus === 0) {
+        // 收藏触发同步点赞
+        this.handleTapGreat();
+      }
       api({
         url: COLL_URL[this.properties.type],
         method: 'POST',
@@ -497,5 +516,10 @@ Component({
         }
       }
     },
+    actionNext() {
+      this.disabledAction = setTimeout(() => {
+        this.disabledAction = null;
+      }, 5000);
+    }
   }
 })

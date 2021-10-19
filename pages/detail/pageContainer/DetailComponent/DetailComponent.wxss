@@ -214,3 +214,24 @@
 .apple-safe-bottom {
   height: env(safe-area-inset-bottom);
 }
+
+.like-animate {
+  position: fixed;
+  top: 30%;
+  left: 0;
+  right: 0;
+  opacity: 0;
+  animation: great-animate .5s linear;
+}
+
+@keyframes great-animate {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  to {
+    transform: scale(5);
+    opacity: 0;
+  }
+}
