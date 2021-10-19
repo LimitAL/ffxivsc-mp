@@ -17,21 +17,18 @@
       </van-tabs>
     </view>
   </ffxivsc-custom-header>
-  <swiper class="swiper" style="height:calc(100vh - {{ headHeight }}px)" current="{{ active - 1 }}"
-    bindchange="handleSwiperChange">
+  <swiper class="swiper" style="height:calc(100vh - {{ headHeight }}px)" current="{{ active - 1 }}" bindchange="handleSwiperChange">
     <!-- 页面1 - 推荐 -->
     <!-- <view hidden="{{ active !== 0 }}" wx:if="{{ wxs.show(0, actived) }}">
     <Home headHeight=" {{ headHeight }}" />
   </view> -->
     <!-- 页面2 - 幻化 -->
     <swiper-item class="glamour-wrapper swiper-item">
-      <Glamour id="glamour" headHeight="{{ headHeight }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}"
-        span="{{ span }}" bind:onTapItem="handleTapGlamourItem" />
+      <Glamour id="glamour" headHeight="{{ headHeight }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}" span="{{ span }}" bind:onTapItem="handleTapGlamourItem" />
     </swiper-item>
     <!-- 页面3 - 摄影 -->
     <swiper-item class="swiper-item">
-      <Scene id="scene" wx:if="{{ wxs.show(2, actived) }}" headHeight="{{ headHeight }}" resizable="{{ resizable }}"
-        resizableRPX="{{ resizableRPX }}" span="{{ span }}" />
+      <Scene id="scene" wx:if="{{ wxs.show(2, actived) }}" headHeight="{{ headHeight }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}" span="{{ span }}" />
     </swiper-item>
     <!-- 页面4 - 活动 -->
     <swiper-item class="swiper-item">
@@ -43,3 +40,5 @@
 <page-container wx:if="{{ canIUsePageContianer }}" show="{{ pageContainerShow }}" custom-style="height:100%">
   <Detail />
 </page-container>
+
+<notice-dialog />

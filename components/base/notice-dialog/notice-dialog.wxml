@@ -1,0 +1,10 @@
+<!--components/base/notice-dialog/notice-dialog.wxml-->
+<view class="mask-layout" wx:if="{{ show }}" bindtap="handleTapClose">
+
+</view>
+
+<view class="dialog-container" wx:if="{{ show }}">
+  <view class="title">标题</view>
+  <scroll-view class="content" scroll-y>content</scroll-view>
+  <van-button block round type="primary" bind:click="handleTapClose">知道了</van-button>
+</view>

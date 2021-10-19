@@ -1,0 +1,32 @@
+/* components/base/notice-dialog/notice-dialog.wxss */
+.mask-layout {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 10;
+}
+
+.dialog-container {
+  position: fixed;
+  top: 30%;
+  left: 50%;
+  right: 0;
+  padding: 10px;
+  border-radius: 10px;
+  transform: translateX(-50%);
+  width: 300px;
+  background-color: var(--background-color);
+  box-shadow: var(--box-shadow1);
+}
+
+.title {
+  font-size: 18px;
+  text-align: center;
+}
+
+.content {
+  margin: 10px 0;
+  height: 200px;
+}

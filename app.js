@@ -5,6 +5,7 @@ import log from './utils/log';
 import { getColSpan } from './utils/util';
 import { api } from './utils/http';
 import { userinfo } from './configs/initData';
+import { Notice } from './classes/Notice';
 const ENV = wx.getAccountInfoSync();
 const SYSTEM = wx.getSystemInfoSync();
 const appPlatform = SYSTEM.AppPlatform || 'wechat';
@@ -14,11 +15,12 @@ App({
     appKey: '613821f43776cb0e717b458d', // 由友盟分配的APP_KEY
     useOpenid: appPlatform === 'wechat',
     autoGetOpenid: appPlatform === 'wechat',
-    debug: false, //是否打开调试模式
+    debug: false, // 是否打开调试模式
     uploadUserInfo: appPlatform === 'wechat' // 自动上传用户信息，设为false取消上传，默认为false
   },
   globalData: {
     appPlatform,
+    globalNotice: new Notice(),
     userInfo: userinfo(), // 用户基本信息
     refreshFlag: { // 个人数据更新标志位，标志位为true时，个人面板需调用接口更新数据
       base: true, // 个人基本信息
@@ -78,6 +80,7 @@ App({
               console.log('数据有效性校验通过，本地快速登陆完成');
               reslove(this.globalData.userInfo);
               this.isLogin = false;
+              this.getSystemMessage();
             }).catch(e => {
               // 用户数据有效性校验未通过，进行服务器登陆
               console.log('用户数据有效性校验未通过，重置用户登陆态');
@@ -116,6 +119,7 @@ App({
               log.info('[全局登陆]小程序标准登陆成功！');
               this.isLogin = false;
               reslove(res);
+              this.getSystemMessage();
             }).catch(e => {
               // 远程用户信息获取失败，转本地业务
               log.info('[全局登陆]小程序标准登陆未成功1:', e.data.message);
@@ -249,6 +253,26 @@ App({
     wx.setStorage({
       key: field.DEVICE_INFO,
       data: this.globalData.deviceInfo
+    });
+  },
+
+  // 获取系统通知
+  getSystemMessage() {
+    api({
+      url: 'message/appMessageList',
+      data: {
+        uid: this.globalData.userInfo.uid,
+        token: this.globalData.userInfo.token,
+        pageSize: 1
+      }
+    }).then(res => {
+      const ITEM = res.data.list[0];
+      this.globalData.globalNotice.setData({
+        isDialog: ITEM.isDialog,
+        messageId: ITEM.messageId,
+        title: ITEM.title,
+        content: ITEM.content.split(/\n/)
+      });
     });
   },
 
