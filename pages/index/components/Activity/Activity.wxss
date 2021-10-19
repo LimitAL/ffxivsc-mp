@@ -27,13 +27,20 @@
   overflow-x: visible;
 }
 
-.swiper {
+.activity-swiper {
+  height: 210px;
   border-radius: 6px;
   overflow: hidden;
 }
 
 .swiper-asset {
   width: 100%;
+  height: 210px;
+}
+
+.activity-swiper-item {
+  border-radius: 7px;
+  overflow: hidden;
 }
 
 /* 演示用滑块 开始 */

@@ -4,9 +4,9 @@
 <ffxivsc-scroll-view class="scroll-view" headHeight="{{ headHeight }}" bind:onload="initData">
   <view class="container" wx:if="{{ !globalEmpty }}">
     <!-- 轮播 -->
-    <swiper class="swiper" autoplay indicator-dots wx:if="{{ swipers.length > 0 }}">
-      <swiper-item wx:for="{{ swipers }}" wx:key="id">
-        <image src="{{ item.coverUrl }}" class="swiper-asset" mode="widthFix" />
+    <swiper class="activity-swiper" autoplay indicator-dots wx:if="{{ swipers.length > 0 }}">
+      <swiper-item class="activity-swiper-item" wx:for="{{ swipers }}" wx:key="id">
+        <image src="{{ item.coverUrl }}" class="swiper-asset" mode="aspectFit" />
       </swiper-item>
     </swiper>
     <!-- 活动推荐 -->

@@ -2,8 +2,7 @@
 <view class="wrapper flex-col">
   <van-skeleton row="3" custom-class="skeleton" wx:if="{{ skeleton }}" />
   <view class="item" wx:for="{{ list }}" wx:key="eventId" bindtap="handleTapEvent" data-index="{{ index }}">
-    <van-image class="item-image" custom-class="item-image" image-class="vex-image-class" src="{{ item.coverImageUrl }}"
-      fit="widthFix" width="100%" />
+    <van-image class="item-image" custom-class="item-image" image-class="vex-image-class" src="{{ item.coverImageUrl }}" fit="widthFix" width="100%" />
   </view>
   <Empty wx:if="{{ list.length === 0 }}" />
 </view>

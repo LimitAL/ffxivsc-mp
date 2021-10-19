@@ -22,6 +22,14 @@ Page({
     description: [], // 活动规则（处理后）
   },
   onLoad: function (options) {
+    if (options.type === '3') {
+      return wx.showModal({
+        content: '这是一个来自站外的活动，暂时无法在小程序查看详情',
+        confirmText: '返回',
+        showCancel: false,
+        success: wx.navigateBack.bind(this)
+      });
+    }
     this.getData();
     this.getWorkData();
     let resizableRPX = true;
