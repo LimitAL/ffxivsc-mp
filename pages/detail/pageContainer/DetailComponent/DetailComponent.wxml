@@ -81,20 +81,20 @@
       <van-icon class="fork-status-icon" custom-class="vex-fork-status-icon" name="{{ data.forkStatus === 0 ? 'add' : '/images/icon/switches.svg' }}" size="16px" color="{{ data.forkStatus === 0 ? '#f00' : '#0dc160' }}" />
     </block>
   </navigator>
-  <!-- 分享 -->
-  <view class="popup-right-action flex-col flex-align-center" catchtap="handleTapShare">
-    <van-icon name="share-o" size="30px" />
-    <text>{{ data.shareNumber }}</text>
+  <!-- 收藏 -->
+  <view class="popup-right-action flex-col flex-align-center" catchtap="handleTapCollection">
+    <van-icon name="{{ data.collectionStatus === 1 ? 'like' : 'like-o' }}" size="30px" color="{{ data.collectionStatus === 0 ? '#fff' : '#df333e' }}" />
+    <text>{{ data.collectionNumber }}</text>
   </view>
   <!-- 点赞 -->
   <view class="popup-right-action flex-col flex-align-center" catchtap="handleTapGreat">
     <van-icon name="{{ data.greatStatus === 1 ? 'good-job' : 'good-job-o' }}" size="30px" color="{{ data.greatStatus === 0 ? '#fff' : '#0dc160' }}" />
     <text>{{ data.greatNumber }}</text>
   </view>
-  <!-- 收藏 -->
-  <view class="popup-right-action flex-col flex-align-center" catchtap="handleTapCollection">
-    <van-icon name="{{ data.collectionStatus === 1 ? 'like' : 'like-o' }}" size="30px" color="{{ data.collectionStatus === 0 ? '#fff' : '#df333e' }}" />
-    <text>{{ data.collectionNumber }}</text>
+  <!-- 分享 -->
+  <view class="popup-right-action flex-col flex-align-center" catchtap="handleTapShare">
+    <van-icon name="share-o" size="30px" />
+    <text>{{ data.shareNumber }}</text>
   </view>
   <!-- 编辑 -->
   <view class="popup-right-action flex-col flex-align-center" wx:if="{{ data.forkStatus === -1 }}" catchtap="handleActions">
