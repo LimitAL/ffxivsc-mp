@@ -14,7 +14,8 @@ Component({
    * 组件的初始数据
    */
   data: {
-    show: false
+    show: false,
+    notice: null
   },
   lifetimes: {
     created() {
@@ -42,8 +43,9 @@ Component({
       });
     },
     showDialog() {
-      console.log('showDialog');
-      APP.globalData.globalNotice.isDialog === 1 && this.setData({
+      console.log('showDialog', APP.globalData.globalNotice);
+      this.setData({
+        notice: APP.globalData.globalNotice,
         show: true
       });
       wx.setStorage({ key: field.GLOBAL_NOTICE_ID, data: APP.globalData.globalNotice.messageId });

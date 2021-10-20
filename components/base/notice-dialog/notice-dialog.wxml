@@ -4,7 +4,11 @@
 </view>
 
 <view class="dialog-container" wx:if="{{ show }}">
-  <view class="title">标题</view>
-  <scroll-view class="content" scroll-y>content</scroll-view>
+  <view class="title">{{ notice.title }}</view>
+  <scroll-view class="content" scroll-y>
+    <view class="content-info">
+      <text wx:for="{{ notice.content }}" wx:key="index">{{ item }}</text>
+    </view>
+  </scroll-view>
   <van-button block round type="primary" bind:click="handleTapClose">知道了</van-button>
 </view>

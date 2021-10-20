@@ -276,7 +276,7 @@ App({
         isDialog: ITEM.isDialog,
         messageId: ITEM.messageId,
         title: ITEM.title,
-        content: ITEM.content.split(/\n/)
+        content: ITEM.content
       });
     });
   },

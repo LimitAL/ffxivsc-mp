@@ -14,7 +14,7 @@ export class Notice {
     this.isDialog = isDialog;
     this.messageId = messageId;
     this.title = title;
-    this.content = content;
+    this.content = content.split(/\n/);
     this.callback && this.callback();
   }
 }
