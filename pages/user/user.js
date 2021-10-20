@@ -9,9 +9,9 @@ Page({
   isLoad: true, // 是否正在首次启动中
 
   onLoad() {
-    this.setData({
-      uid: APP.globalData.userInfo.uid
-    });
+    // this.setData({
+    //   uid: APP.globalData.userInfo.uid
+    // });
     APP.getGlobalData().then(res => {
       this.setData({
         uid: res.uid
@@ -24,6 +24,9 @@ Page({
     });
   },
   onShow: function () {
+    this.setData({
+      uid: APP.globalData.userInfo.uid
+    });
     !this.isLoad && this.userElement.init(this.getAppRefreshFlagToArray());
   },
 

@@ -1,3 +1,5 @@
+import { api } from "../../../utils/http";
+
 // pages/settings/mobile/mobile.js
 const APP = getApp();
 
@@ -5,8 +7,9 @@ Page({
   data: {
     type: 'mobile', // 类型[mobile:手机号][email:邮箱]
     step: 0, // 当前状态 [0:展示状态][1:旧信息验证状态][2:新信息输入状态][3:新信息验证状态][4:变更完成状态]
-    error: true,
-    value: ''
+    error: false,
+    value: '',
+    loading: false
   },
   onLoad: function (options) {
     // console.log(APP.globalData.userInfo);
@@ -18,12 +21,12 @@ Page({
 
   // 转换到Step 1：发送旧设备验证请求，并切换到旧信息验证状态
   onTapChangeDevice() {
-    return wx.showToast({
-      title: '暂时未开放',
-      icon: 'none'
-    });
+    // return wx.showToast({
+    //   title: '暂时未开放',
+    //   icon: 'none'
+    // });
     this.setData({
-      step: 1
+      step: 2
     });
   },
 
@@ -31,14 +34,83 @@ Page({
   onTapDeviceValidate(e) {
     console.log('用户输入的验证码为：', e.detail);
     this.setData({
-      step: ++this.data.step
+      loading: true,
+      error: false
+    });
+    let url, params = {
+      uid: APP.globalData.userInfo.uid,
+      token: APP.globalData.userInfo.token,
+      code: e.detail
+    };
+    if (this.data.type === 'mobile') {
+      url = 'user/bindMobile';
+      params.mobile = this.data.value;
+    } else {
+      url = 'user/bindEmail';
+      params.email = this.data.value;
+    }
+    api({
+      url,
+      method: 'POST',
+      data: params
+    }).then(() => {
+      let updated = {};
+      updated[this.data.type === 'mobile' ? 'phone' : 'email'] = this.data.value;
+      APP.updateUserInfo(updated);
+      this.setData({
+        step: ++this.data.step,
+        loading: false
+      });
+    }).catch(() => {
+      this.setData({
+        loading: false,
+        error: true
+      });
     });
   },
 
   // 转换到Step 3：新设备输入，转换为新设备验证码发送状态
   handleNewDeviceValidate() {
     this.setData({
-      step: 3
+      loading: true
+    });
+    let url, params = {
+      uid: APP.globalData.userInfo.uid,
+      token: APP.globalData.userInfo.token,
+    };
+    if (this.data.type === 'mobile') {
+      url = 'sms/sendMobileCode';
+      params.mobile = this.data.value;
+    } else {
+      url = 'sms/sendEmailCode';
+      params.email = this.data.value;
+    }
+    api({
+      url,
+      method: 'POST',
+      data: params
+    }).then(() => {
+      this.setData({
+        step: 3,
+        loading: false
+      });
+    }).catch(() => {
+      this.setData({
+        loading: false
+      });
+    });
+  },
+
+  // 字段输入
+  handleValueInput(e) {
+    this.setData({
+      value: e.detail.value
+    });
+  },
+
+  handleClickReturn() {
+    wx.navigateBack({
+      delta: 2,
     });
   }
 })
