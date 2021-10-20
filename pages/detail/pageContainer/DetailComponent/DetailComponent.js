@@ -6,8 +6,6 @@ import { getElemHeight } from "../../../../utils/util";
 
 // pages/detail/components/DetailComponent.js
 const APP = getApp();
-let startX = 0; // 手指初始坐标
-let startY = 0;
 
 const URL = {
   glamour: 'glamour/glamourInfo',
@@ -86,15 +84,14 @@ Component({
     greatAnimate: false, // 点赞动画效果
     collectionPosition: 'bottom', // 收藏夹弹出位置
   },
+  startX: 0, // 手指初始坐标
+  startY: 0,
   disabledAction: false, // 禁用连续操作
-  // 触摸开始时间
-  touchStartTime: 0,
-  // 触摸结束时间
-  touchEndTime: 0,
-  // 最后一次单击事件点击发生时间
-  lastTapTime: 0,
-  // 单击事件点击后要触发的函数
-  lastTapTimeoutFunc: null,
+  touchStartTime: 0, // 触摸开始时间
+  touchEndTime: 0, // 触摸结束时间
+  lastTapTime: 0, // 最后一次单击事件点击发生时间
+  lastTapTimeoutFunc: null, // Interval
+
   lifetimes: {
     attached() {
       this.setData({
@@ -392,7 +389,7 @@ Component({
       });
     },
     // 点击预览
-    handleTapSwiperItem(e) {
+    handleTapSwiperItem() {
       // if (this.data.data.hasDownloadPermission === 0) {
       //   return wx.showToast({
       //     title: '作者设置了不允许下载哦',
@@ -400,8 +397,7 @@ Component({
       //   });
       // }
       // const INDEX = e.currentTarget.dataset.index;
-      let urls = [],
-        current = '';
+      let urls = [];
       if (this.data.type === 'glamour') {
         urls = this.data.data.glamourUrls;
       } else {
@@ -420,15 +416,14 @@ Component({
     // 滑动相关
     onTouchStart(e) {
       if (this.properties.type === 'glamour') {
-        startX = e.changedTouches[0].pageX;
-        startY = e.changedTouches[0].pageY;
+        this.startX = e.changedTouches[0].pageX;
+        this.startY = e.changedTouches[0].pageY;
       }
     },
-    // onTouchmove
     onTouchmove(e) {
       if (this.properties.type === 'glamour') {
         // 计算移动距离
-        const moveY = e.changedTouches[0].pageY - startY;
+        const moveY = e.changedTouches[0].pageY - this.startY;
         if (this.data.position === 0 && moveY < 0 && moveY >= -300) {
           this.setData({
             bottom: -moveY + (this.data.position * this.data.positonHeight)
@@ -440,12 +435,9 @@ Component({
           });
         }
       }
-      // console.log(this.data.positonHeight - this.data.bottom);
     },
-    // onTouchEnd
     onTouchEnd() {
       if (this.properties.type === 'glamour') {
-        // console.log(this.data.bottom, this.data.positonHeight);
         if (
           (this.data.position === 0 && this.data.bottom >= 100) ||
           (this.data.position === 1 && (this.data.positonHeight - this.data.bottom) < 100)
@@ -464,24 +456,22 @@ Component({
         }
       }
     },
-    /// 触摸开始触发的事件
-    touchStart: function (e) {
+    // 触摸开始触发的事件
+    touchStart(e) {
       this.touchStartTime = e.timeStamp
     },
-    /// 触摸结束触发的事件
-    touchEnd: function (e) {
+    // 触摸结束触发的事件
+    touchEnd(e) {
       this.touchEndTime = e.timeStamp
     },
     /// 长按
-    longTap: function () {
-      console.log("long tap")
+    longTap() {
       if (this.data.data.collectionStatus === 0) {
         this.handleTapCollection();
       }
     },
-
-    /// 单击、双击
-    multipleTap: function (e) {
+    // 单击、双击
+    multipleTap(e) {
       var that = this
       // 控制点击事件在350ms内触发，加这层判断是为了防止长按时会触发点击事件
       if (that.touchEndTime - that.touchStartTime < 350) {
@@ -493,26 +483,14 @@ Component({
 
         // 如果两次点击时间在300毫秒内，则认为是双击事件
         if (currentTime - lastTapTime < 300) {
-          console.log("double tap")
           // 成功触发双击事件时，取消单击事件的执行
           clearTimeout(that.lastTapTimeoutFunc);
-          // wx.showModal({
-          //   title: '提示',
-          //   content: '双击事件被触发',
-          //   showCancel: false
-          // })
           if (this.data.data.greatStatus === 0) {
             this.handleTapGreat();
           }
         } else {
-          // 单击事件延时300毫秒执行，这和最初的浏览器的点击300ms延时有点像。
+          // 单击事件延时300毫秒执行
           that.lastTapTimeoutFunc = setTimeout(function () {
-            console.log("tap")
-            // wx.showModal({
-            //   title: '提示',
-            //   content: '单击事件被触发',
-            //   showCancel: false
-            // })
             that.handleTapSwiperItem();
           }, 300);
         }
