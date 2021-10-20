@@ -126,12 +126,14 @@ App({
               this.resetUserInfo();
               this.isLogin = false;
               reject(e);
+              this.getSystemMessage();
             });
           } else {
             log.info('[全局登陆]小程序标准登陆未成功2:', e.errMsg);
             this.resetUserInfo();
             this.isLogin = false;
             reject(e);
+            this.getSystemMessage();
           }
         },
         fail: err => {
@@ -139,6 +141,7 @@ App({
           this.resetUserInfo();
           this.isLogin = false;
           reject(err);
+          this.getSystemMessage();
         }
       });
     });
@@ -258,15 +261,17 @@ App({
 
   // 获取系统通知
   getSystemMessage() {
+    let params = {
+      uid: this.globalData.userInfo.uid,
+    };
+    if (this.globalData.userInfo.token) {
+      params.token = this.globalData.userInfo.token;
+    }
     api({
-      url: 'message/appMessageList',
-      data: {
-        uid: this.globalData.userInfo.uid,
-        token: this.globalData.userInfo.token,
-        pageSize: 1
-      }
+      url: 'message/newAppMessage',
+      data: params
     }).then(res => {
-      const ITEM = res.data.list[0];
+      const ITEM = res.data;
       this.globalData.globalNotice.setData({
         isDialog: ITEM.isDialog,
         messageId: ITEM.messageId,
