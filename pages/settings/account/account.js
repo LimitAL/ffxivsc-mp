@@ -102,6 +102,10 @@ Page({
       show: false
     });
   },
+  // 响应动作面板点击事件
+  onSelect(e) {
+    console.log('onSelect', e);
+  },
 
   handleBindWeibo() {
     wx.showModal({

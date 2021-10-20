@@ -203,6 +203,12 @@
           "pathName": "pages/detail/detail",
           "query": "id=85102&type=glamour",
           "scene": null
+        },
+        {
+          "name": "pages/settings/account/account",
+          "pathName": "pages/settings/account/account",
+          "query": "",
+          "scene": null
         }
       ]
     }

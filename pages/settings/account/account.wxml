@@ -3,7 +3,7 @@
   <van-cell-group>
     <van-cell title="手机号" value="{{ mobile }}" isLink url="../security/security?type=mobile" />
     <van-cell title="邮箱" value="{{ email }}" isLink url="../security/security?type=email" />
-    <van-cell title="修改密码" isLink bind:click="onOpen" />
+    <!-- <van-cell title="修改密码" isLink bind:click="onOpen" /> -->
   </van-cell-group>
   <van-cell-group>
     <van-cell title="微博" value="{{ isBindWeibo === 1 ? '已' : '未' }}绑定" isLink bind:click="handleBindWeibo" />
