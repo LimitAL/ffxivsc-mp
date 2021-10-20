@@ -81,9 +81,23 @@ Page({
     if (this.data.type === 'mobile') {
       url = 'sms/sendMobileCode';
       params.mobile = this.data.value;
+      if (!/1\d{10}/.test(this.data.value)) {
+        wx.showToast({
+          title: '手机号格式不正确，请检查',
+          icon: 'none'
+        });
+        return this.setData({ loading: false });
+      }
     } else {
       url = 'sms/sendEmailCode';
       params.email = this.data.value;
+      if (!/^[a-zA-Z0-9_-]+@[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+)+$/.test(this.data.value)) {
+        wx.showToast({
+          title: '邮箱格式不正确，请检查',
+          icon: 'none'
+        });
+        return this.setData({ loading: false });
+      }
     }
     api({
       url,
