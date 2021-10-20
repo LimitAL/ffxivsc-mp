@@ -9,8 +9,10 @@ Page({
     step: 0, // 当前状态 [0:展示状态][1:旧信息验证状态][2:新信息输入状态][3:新信息验证状态][4:变更完成状态]
     error: false,
     value: '',
-    loading: false
+    loading: false,
+    cd: 60
   },
+  interval: null,
   onLoad: function (options) {
     // console.log(APP.globalData.userInfo);
     this.setData({
@@ -18,7 +20,9 @@ Page({
       value: APP.globalData.userInfo[options.type]
     });
   },
-
+  onUnload() {
+    clearInterval(this.interval);
+  },
   // 转换到Step 1：发送旧设备验证请求，并切换到旧信息验证状态
   onTapChangeDevice() {
     // return wx.showToast({
@@ -108,6 +112,15 @@ Page({
         step: 3,
         loading: false
       });
+      this.interval = setInterval(() => {
+        if (this.data.cd > 0) {
+          this.setData({
+            cd: --this.data.cd
+          });
+        } else {
+          clearInterval(this.interval);
+        }
+      }, 1000);
     }).catch(() => {
       this.setData({
         loading: false

@@ -26,7 +26,7 @@
       </view>
       <view class="flex-col">
         <text class="error-tips {{ error ? 'error-tips-show' : ''  }}">验证码输入错误，请重新输入</text>
-        <van-button block round class="btn" type="info" loading="{{ loading }}">重新获取验证码</van-button>
+        <van-button block round class="btn" type="info" loading="{{ loading }}" disabled="{{ cd > 0 }}">重新获取验证码{{ cd > 0 ? ('(' + cd + ')') : '' }}</van-button>
       </view>
     </ffxivsc-label-layout>
   </block>
