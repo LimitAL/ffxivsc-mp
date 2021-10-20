@@ -103,7 +103,7 @@
   <view class="apple-safe-bottom"></view>
 </view>
 
-<van-popup show="{{ show }}" position="bottom" bind:close="onClose" round>
+<van-popup custom-class="{{ collectionPosition === 'center' ? 'vex-popup' : '' }}" show="{{ show }}" position="{{ collectionPosition }}" bind:close="onClose" round>
   <view class="van-popup-title flex-col">
     <text class="van-popup-title-main">收藏夹</text>
     <text class="van-popup-title-sub">请选择收藏夹</text>

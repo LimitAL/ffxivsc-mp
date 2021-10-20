@@ -146,6 +146,10 @@
   background-color: #fff;
 }
 
+.vex-popup {
+  width: 300px;
+}
+
 .popup-footer {
   /* position: absolute;
   left: 0;

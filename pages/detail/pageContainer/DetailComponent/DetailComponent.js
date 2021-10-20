@@ -84,6 +84,7 @@ Component({
     positonHeight: 0, // 有效位置
     menuBtnBottom: 0,
     greatAnimate: false, // 点赞动画效果
+    collectionPosition: 'bottom', // 收藏夹弹出位置
   },
   disabledAction: false, // 禁用连续操作
   // 触摸开始时间
@@ -216,7 +217,7 @@ Component({
       });
     },
     // 点击收藏
-    handleTapCollection() {
+    handleTapCollection(e) {
       if (!APP.globalData.userInfo.uid) {
         return wx.showModal({
           content: '请先登录',
@@ -227,6 +228,7 @@ Component({
         this.handleTapCollectionAction({ currentTarget: { id: 0 } });
       } else {
         this.setData({
+          collectionPosition: e ? 'bottom' : 'center',
           show: true
         });
       }
@@ -471,7 +473,7 @@ Component({
       this.touchEndTime = e.timeStamp
     },
     /// 长按
-    longTap: function (e) {
+    longTap: function () {
       console.log("long tap")
       if (this.data.data.collectionStatus === 0) {
         this.handleTapCollection();
