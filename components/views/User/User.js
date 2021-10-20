@@ -116,7 +116,7 @@ Component({
           name: res.data.name,
           signature: res.data.signature,
           email: res.data.email || '',
-          phone: res.data.mobile || '',
+          mobile: res.data.mobile || '',
           blackState: res.data.blackState || '',
           nickname: res.data.nickname,
           worldId: res.data.worldId,

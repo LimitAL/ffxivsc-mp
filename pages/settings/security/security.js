@@ -15,7 +15,7 @@ Page({
     // console.log(APP.globalData.userInfo);
     this.setData({
       type: options.type,
-      value: APP.globalData.userInfo[options.type === 'mobile' ? 'phone' : 'email']
+      value: APP.globalData.userInfo[options.type]
     });
   },
 
@@ -55,7 +55,7 @@ Page({
       data: params
     }).then(() => {
       let updated = {};
-      updated[this.data.type === 'mobile' ? 'phone' : 'email'] = this.data.value;
+      updated[this.data.type] = this.data.value;
       APP.updateUserInfo(updated);
       this.setData({
         step: ++this.data.step,

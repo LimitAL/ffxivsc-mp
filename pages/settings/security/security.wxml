@@ -35,8 +35,8 @@
     <ffxivsc-label-layout class="container" title="绑定新{{ wxs.label(type) }}"
       subTitle="{{type === 'mobile' ? '目前只支持中国大陆地区手机号绑定' : '推荐使用QQ、163、新浪邮箱' }}">
       <view class="control flex-col">
-        <ffxivsc-input label="{{ wxs.label(type) }}" placeholder="请输入{{ wxs.label(type) }}"
-          bind:input="handleValueInput" labelWidth="{{ 40 }}" />
+        <ffxivsc-input label="{{ wxs.label(type) }}" placeholder="请输入{{ wxs.label(type) }}" type="{{ type === 'mobile' ? 'number' : 'text' }}"
+          bind:input="handleValueInput" labelWidth="{{ 40 }}" maxLength="{{ type === 'mobile' ? 11 : 50 }}" />
         <van-button block round class="action-btn" type="info" bind:click="handleNewDeviceValidate" loading="{{ loading }}">获取验证码</van-button>
       </view>
     </ffxivsc-label-layout>

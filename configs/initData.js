@@ -4,7 +4,7 @@ export function userinfo() {
     token: '',
     uid: '',
     email: '',
-    phone: '',
+    mobile: '',
     avatar: '',
     beCollectionNum: 0,
     beGreatNum: 0,

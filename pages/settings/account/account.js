@@ -17,11 +17,11 @@ Page({
     APP.getGlobalData().then(res => {
       let actions = [{ name: '通过旧密码修改' }];
       res.email && actions.unshift({ name: '通过邮箱修改' });
-      res.phone && actions.unshift({ name: '通过手机号修改' });
+      res.mobile && actions.unshift({ name: '通过手机号修改' });
       this.setData({
         actions,
         email: res.email,
-        mobile: res.phone ? res.phone.replace(/\d{7}(\d+)/, '*$1') : '',
+        mobile: res.mobile ? res.mobile.replace(/\d{7}(\d+)/, '*$1') : '',
         isBindForWeixinMiniProgram: res.isBindForWeixinMiniProgram,
         isBindForQQMiniProgram: res.isBindForQQMiniProgram,
         isBindWeibo: res.isBindWeibo,
