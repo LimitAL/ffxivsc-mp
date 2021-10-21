@@ -1,6 +1,6 @@
 <wxs src="../../utils/utils.wxs" module="wxs" />
 <template name="scene-item">
-  <navigator class="template-glamour-wrapper"
+  <navigator id="work-{{ chakaId || worksId }}" class="template-glamour-wrapper"
     url="/pages/detail/detail?id={{ chakaId || worksId }}&type={{ !type || type === 2 ? 'chaka' : 'glamour' }}"
     hover-class="none">
     <view class="template-glamour-item flex-col">

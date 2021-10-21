@@ -24,7 +24,21 @@ Component({
     },
     span: { // 栅格类型
       type: String,
-      value: 'xs'
+      value: 'xs',
+      observer: function (newVal) {
+        if (this.data.list.length > 0) {
+          console.log('栅格模式变更，重新构建数据。模式：', newVal);
+          // 栅格模式变更，重新构建数据
+          let list = []; // 二维数组解构
+          this.data.list.forEach(item => {
+            list.push(...item);
+          });
+          this.columnsPadding();
+          this.reloadView({ detail: { page: null } }, list, this.data.finished, () => {
+            // do something
+          });
+        }
+      }
     },
     url: { // 接口地址
       type: String,
@@ -58,8 +72,6 @@ Component({
   lifetimes: {
     attached() {
       this.columnsPadding();
-      // console.log(this.data.list, this.data.heights);
-
     }
   },
   methods: {
@@ -74,25 +86,27 @@ Component({
         if (e.detail.page === 1) {
           this.columnsPadding();
         }
-        const LIST = this.data.list;
-        const HEIGHTS = this.data.heights;
-        res.data.list.forEach(item => {
-          const CURRENT = this.getMinPosition(HEIGHTS);
-          // console.log(CURRENT, HEIGHTS);
-          LIST[CURRENT].push(item);
-          HEIGHTS[CURRENT] += item[this.properties.imageKey] ? item[this.properties.imageKey].imageHeight : 720;
-        });
-        this.setData({
-          list: LIST,
-          heights: HEIGHTS,
-          finished: res.data.isLastPage,
-          empty: e.detail.page === 1 && res.data.list.length === 0
-        }, () => {
-          const scroll = this.selectComponent('.scroll-view');
-          scroll.loadingFinished();
-          console.log(this.data);
-        });
-        // console.log(this.data.list, this.data.heights);
+        this.reloadView(e, res.data.list, res.data.isLastPage);
+      });
+    },
+    // 构建视图
+    reloadView(e, list, isLastPage, callback = null) {
+      const LIST = this.data.list;
+      const HEIGHTS = this.data.heights;
+      list.forEach(item => {
+        const CURRENT = this.getMinPosition(HEIGHTS);
+        LIST[CURRENT].push(item);
+        HEIGHTS[CURRENT] += item[this.properties.imageKey] ? item[this.properties.imageKey].imageHeight : 720;
+      });
+      this.setData({
+        list: LIST,
+        heights: HEIGHTS,
+        finished: isLastPage,
+        empty: e.detail.page === 1 && list.length === 0
+      }, () => {
+        const scroll = this.selectComponent('.scroll-view');
+        scroll.loadingFinished();
+        callback && callback();
       });
     },
     columnsPadding() { // 列数\数据列长度填充

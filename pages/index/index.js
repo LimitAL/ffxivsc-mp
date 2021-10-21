@@ -18,8 +18,8 @@ Page({
   onLoad() {
     let resizableRPX = true;
     if (APP.globalData.deviceInfo.windowWidth >= 768) {
-      resizableRPX = false;
-      this.data.resizableRPX = false;
+      // resizableRPX = false;
+      // this.data.resizableRPX = false;
       this.data.span = APP.globalData.deviceInfo.span;
     };
     // 获取导航高度
@@ -75,6 +75,10 @@ Page({
 
   // 窗口尺寸变更事件
   onResize(res) {
-    console.log('resize', res);
+    APP.globalData.deviceInfo.onResize(res);
+    this.setData({
+      resizable: res.deviceOrientation === 'portrait' ? 0 : 1,
+      span: APP.globalData.deviceInfo.span
+    });
   }
 })

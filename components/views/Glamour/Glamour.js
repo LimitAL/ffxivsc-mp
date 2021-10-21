@@ -32,6 +32,10 @@ Component({
     extraData: { // 扩展查询参数
       type: Object,
       value: {}
+    },
+    hasLastPage: { // 是否使用服务端返回的isLastPage字段判断是否为最后一页。设置为false时，无限刷新
+      type: Boolean,
+      value: true
     }
   },
   data: {
@@ -56,7 +60,7 @@ Component({
       }).then(res => {
         this.setData({
           list: e.detail.page === 1 ? res.data.list : this.data.list.concat(res.data.list),
-          finished: res.data.isLastPage,
+          finished: this.properties.hasLastPage ? res.data.isLastPage : false,
           empty: e.detail.page === 1 && res.data.list.length === 0
         }, () => {
           const scroll = this.selectComponent('.scroll-view');

@@ -24,7 +24,7 @@
   </view> -->
     <!-- 页面2 - 幻化 -->
     <swiper-item class="glamour-wrapper swiper-item">
-      <Glamour id="glamour" headHeight="{{ headHeight }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}" span="{{ span }}" bind:onTapItem="handleTapGlamourItem" />
+      <Glamour id="glamour" headHeight="{{ headHeight }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}" span="{{ span }}" has-last-page="{{ false }}" bind:onTapItem="handleTapGlamourItem" />
     </swiper-item>
     <!-- 页面3 - 摄影 -->
     <swiper-item class="swiper-item">

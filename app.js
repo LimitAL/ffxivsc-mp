@@ -2,10 +2,10 @@
 import 'umtrack-wx';
 import field from './configs/field';
 import log from './utils/log';
-import { getColSpan } from './utils/util';
 import { api } from './utils/http';
 import { userinfo } from './configs/initData';
 import { Notice } from './classes/Notice';
+import { DeviceInfo } from './classes/DeviceInfo';
 const ENV = wx.getAccountInfoSync();
 const SYSTEM = wx.getSystemInfoSync();
 const appPlatform = SYSTEM.AppPlatform || 'wechat';
@@ -34,19 +34,11 @@ App({
       _chaka: false,
       chaka: [] // 摄影收藏夹
     },
-    deviceInfo: {
-      deviceOrientation: 'portrait', // 屏幕方向
-      windowWidth: 375, // 设备窗口宽度
-      windowHeight: 750, // 设备窗口高度
-      span: 'xs', // 栅格类型
-      theme: 'light'
-    },
+    deviceInfo: new DeviceInfo(),
     envVersion: ENV.miniProgram.envVersion || 'release' // 当前运行环境（线上环境｜体验环境｜开发环境）
   },
   isLogin: false, // 登陆执行状态
   onLaunch() {
-    // 初始化设备信息
-    this.initDeviceInfo();
     // 开始登陆
     this.localDataLoad();
     // 加载网络字体
@@ -178,39 +170,6 @@ App({
   resetCollection(key) {
     this.globalData.collection['_' + key] = false;
   },
-  // 初始化、并重设设备信息
-  initDeviceInfo() {
-    // 取缓存设备信息
-    wx.getStorage({
-      key: field.DEVICE_INFO,
-      success: e => {
-        if (e.errMsg.indexOf('ok') > -1 && e.data) {
-          this.globalData.deviceInfo = e.data;
-        } else {
-          log.warn('[设备信息获取]设备信息获取失败！', e.errMsg)
-        }
-      },
-      fail: err => {
-        log.warn('[设备信息获取]设备信息获取失败！', err.errMsg)
-      }
-    });
-    wx.getSystemInfo({
-      success: (result) => {
-        this.globalData.deviceInfo = {
-          deviceOrientation: result.deviceOrientation,
-          windowWidth: result.windowWidth,
-          windowHeight: result.windowHeight,
-          span: getColSpan(result.windowWidth),
-          theme: result.theme || 'light'
-        };
-        console.log(result);
-        wx.setStorage({
-          key: field.DEVICE_INFO,
-          data: this.globalData.deviceInfo
-        });
-      }
-    });
-  },
   // 获取并更新收藏夹数据
   getCollection(type) {
     const KEY = type === 1 ? 'glamour' : 'chaka';
@@ -250,13 +209,8 @@ App({
     wx.removeStorage({ key: field.USER_INFO });
   },
 
-  // 用户主题模式切换回调
   onThemeChange(e) {
-    this.globalData.deviceInfo.theme = e.theme;
-    wx.setStorage({
-      key: field.DEVICE_INFO,
-      data: this.globalData.deviceInfo
-    });
+    this.globalData.deviceInfo.themeChange(e.theme);
   },
 
   // 获取系统通知

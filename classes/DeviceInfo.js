@@ -1,0 +1,99 @@
+import field from '../configs/field';
+
+export class DeviceInfo {
+  deviceOrientation = 'portrait'; // 屏幕方向
+  windowWidth = 375; // 设备窗口宽度
+  windowHeight = 750; // 设备窗口高度
+  span = 'xs'; // 栅格类型
+  theme = 'light'; // 当前主题模式
+
+  constructor() {
+    this.getStorage();
+    this.getSystemInfo();
+  }
+
+  // 取缓存设备信息
+  getStorage() {
+    wx.getStorage({
+      key: field.DEVICE_INFO,
+      success: e => {
+        if (e.errMsg.indexOf('ok') > -1 && e.data) {
+          this.deviceOrientation = e.data.deviceOrientation;
+          this.windowWidth = e.data.windowWidth;
+          this.windowHeight = e.data.windowHeight;
+          this.span = e.data.span;
+          this.theme = e.data.theme;
+        } else {
+          log.warn('[设备信息获取]设备信息获取失败！', e.errMsg)
+        }
+      },
+      fail: err => {
+        log.warn('[设备信息获取]设备信息获取失败！', err.errMsg)
+      }
+    });
+  }
+
+  // 从微信API获取当前设备信息
+  getSystemInfo() {
+    wx.getSystemInfo({
+      success: (result) => {
+        this.setDeviceInfo({
+          deviceOrientation: result.deviceOrientation,
+          windowWidth: result.windowWidth,
+          windowHeight: result.windowHeight,
+          theme: result.theme
+        });
+      }
+    });
+  }
+
+  // 变更设备信息，并保存到缓存内
+  setDeviceInfo({ deviceOrientation, windowWidth, windowHeight, theme }) {
+    this.deviceOrientation = deviceOrientation || this.deviceOrientation;
+    this.windowWidth = windowWidth || this.windowWidth;
+    this.windowHeight = windowHeight || this.windowHeight;
+    this.span = this.getColSpan(windowWidth || this.windowWidth);
+    this.theme = theme || this.theme || 'light';
+    wx.setStorage({
+      key: field.DEVICE_INFO,
+      data: {
+        deviceOrientation: this.deviceOrientation,
+        windowWidth: this.windowWidth,
+        windowHeight: this.windowHeight,
+        span: this.span,
+        theme: this.theme,
+      }
+    });
+  }
+
+  // 用户主题模式切换回调
+  themeChange(e) {
+    this.theme = e.theme;
+    this.setDeviceInfo();
+  }
+
+  // 设备尺寸改变事件
+  onResize(e) {
+    this.deviceOrientation = e.deviceOrientation;
+    this.windowHeight = e.size.windowHeight;
+    this.windowWidth = e.size.windowWidth;
+    this.span = this.getColSpan(e.size.windowWidth);
+  }
+
+  // 计算尺寸类型
+  getColSpan(width) {
+    if (width >= 1920) {
+      return 'xl';
+    }
+    if (width >= 1200) {
+      return 'lg';
+    }
+    if (width >= 992) {
+      return 'md';
+    }
+    if (width >= 768) {
+      return 'sm';
+    }
+    return 'xs';
+  }
+}
