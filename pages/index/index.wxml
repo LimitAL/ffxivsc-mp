@@ -28,7 +28,7 @@
     </swiper-item>
     <!-- 页面3 - 摄影 -->
     <swiper-item class="swiper-item">
-      <Scene id="scene" wx:if="{{ wxs.show(2, actived) }}" headHeight="{{ headHeight }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}" span="{{ span }}" />
+      <Scene id="scene" wx:if="{{ wxs.show(2, actived) }}" headHeight="{{ headHeight }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}" span="{{ span }}" has-last-page="{{ false }}" />
     </swiper-item>
     <!-- 页面4 - 活动 -->
     <swiper-item class="swiper-item">

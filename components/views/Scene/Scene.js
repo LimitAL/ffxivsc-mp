@@ -51,6 +51,10 @@ Component({
     imageKey: { // 图片Key
       type: String,
       value: 'images'
+    },
+    hasLastPage: { // 是否使用服务端返回的isLastPage字段判断是否为最后一页。设置为false时，无限刷新
+      type: Boolean,
+      value: true
     }
   },
   data: {
@@ -101,7 +105,7 @@ Component({
       this.setData({
         list: LIST,
         heights: HEIGHTS,
-        finished: isLastPage,
+        finished: this.properties.hasLastPage ? isLastPage : false,
         empty: e.detail.page === 1 && list.length === 0
       }, () => {
         const scroll = this.selectComponent('.scroll-view');
