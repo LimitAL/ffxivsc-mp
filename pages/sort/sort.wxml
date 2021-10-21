@@ -39,3 +39,5 @@
     </swiper-item>
   </swiper>
 </view>
+
+<tabbar-control />

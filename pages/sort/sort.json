@@ -1,6 +1,7 @@
 {
   "navigationStyle": "custom",
   "usingComponents": {
+    "tabbar-control": "/components/base/tabbar-control/tabbar-control",
     "ffxivsc-custom-header": "/components/basic/ffxivsc-custom-header/ffxivsc-custom-header",
     "glamour-dropdown": "/components/base/glamour-dropdown/glamour-dropdown",
     "chaka-dropdown": "/components/base/chaka-dropdown/chaka-dropdown",

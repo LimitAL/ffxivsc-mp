@@ -2,6 +2,7 @@
   "navigationStyle": "custom",
   "usingComponents": {
     "notice-dialog": "/components/base/notice-dialog/notice-dialog",
+    "tabbar-control": "/components/base/tabbar-control/tabbar-control",
     "ffxivsc-custom-header": "/components/basic/ffxivsc-custom-header/ffxivsc-custom-header",
     "Detail": "../detail/pageContainer/DetailComponent/DetailComponent",
     "van-icon": "@vant/weapp/icon/index",

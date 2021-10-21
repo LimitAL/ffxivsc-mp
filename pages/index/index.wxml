@@ -42,3 +42,5 @@
 </page-container>
 
 <notice-dialog />
+
+<tabbar-control />

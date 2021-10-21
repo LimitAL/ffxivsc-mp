@@ -1,0 +1,6 @@
+<!--components/base/tabbar-control/tabbar-control.wxml-->
+<match-media min-width="768">
+  <cover-view class="tabbar-control" bind:tap="handleTapSwitchTabBar">
+    <cover-view>TabBar</cover-view>
+  </cover-view>
+</match-media>
