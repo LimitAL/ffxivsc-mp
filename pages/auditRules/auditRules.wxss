@@ -1,1 +1,7 @@
 /* pages/auditRules/auditRules.wxss */
+.notice {
+  padding: 8px 10px;
+  background-color: #ffe8e7;
+  color: var(--text-color-secondary);
+  line-height: 20px;
+}
