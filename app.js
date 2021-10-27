@@ -224,7 +224,7 @@ App({
     api({
       url: 'message/newAppMessage',
       data: params
-    }).then(res => {
+    }, false).then(res => {
       const ITEM = res.data;
       this.globalData.globalNotice.setData({
         isDialog: ITEM.isDialog,
