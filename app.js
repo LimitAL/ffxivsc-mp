@@ -232,6 +232,8 @@ App({
         title: ITEM.title,
         content: ITEM.content
       });
+    }).catch(e => {
+      console.log('message', e);
     });
   },
 
