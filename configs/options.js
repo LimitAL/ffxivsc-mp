@@ -1,6 +1,7 @@
 // 职业&职能筛选
 export const JOB = [{
   text: '不限职业',
+  isSearchOnly: true,
   children: [{
     text: '不限职业',
     id: 0,
@@ -14,12 +15,12 @@ export const JOB = [{
     id: 1,
     type: 2,
     classJob: '所有职业',
-  },{
+  }, {
     text: '战斗精英通用',
     id: 8,
     type: 2,
     classJob: '所有职业',
-  },{
+  }, {
     text: '魔法导师通用',
     id: 9,
     type: 2,
@@ -57,6 +58,7 @@ export const JOB = [{
   }]
 }, {
   text: '职别',
+  isSearchOnly: true,
   children: [{
     text: '防护职业',
     id: 101,

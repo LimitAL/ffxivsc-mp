@@ -8,10 +8,10 @@ Page({
     /* Picker */
     jobShow: false,
     jobOptions: [{
-      values: JOB,
+      values: JOB.filter(item => !item.isSearchOnly),
       className: 'column1'
     }, {
-      values: JOB[0].children,
+      values: JOB[1].children,
       className: 'column2'
     }],
     raceShow: false,
