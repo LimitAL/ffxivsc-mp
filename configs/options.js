@@ -273,16 +273,6 @@ export const JOB_BY_SUBMIT = [{
     type: 2,
     classJob: '所有职业',
   }, {
-    text: '战斗精英通用',
-    id: 8,
-    type: 2,
-    classJob: '所有职业',
-  }, {
-    text: '魔法导师通用',
-    id: 9,
-    type: 2,
-    classJob: '所有职业',
-  }, {
     text: '防护职业通用',
     id: 2,
     type: 2,
@@ -303,6 +293,16 @@ export const JOB_BY_SUBMIT = [{
     type: 2,
     classJob: '吟游诗人 机工士 舞者',
   }, {
+    text: '战斗精英通用(防护+进攻)',
+    id: 8,
+    type: 2,
+    classJob: '所有职业',
+  }, {
+    text: '魔法导师通用(魔法+治疗)',
+    id: 9,
+    type: 2,
+    classJob: '所有职业',
+  }, {
     text: '生产职业通用',
     id: 6,
     type: 2,
@@ -311,45 +311,6 @@ export const JOB_BY_SUBMIT = [{
     text: '采集职业通用',
     id: 7,
     type: 2,
-    classJob: '大地使者',
-  }]
-}, {
-  text: '职别',
-  isSearchOnly: true,
-  children: [{
-    text: '防护职业',
-    id: 101,
-    type: 3,
-    classJob: '骑士 战士 暗黑骑士 绝枪战士',
-  }, {
-    text: '治疗职业',
-    id: 102,
-    type: 3,
-    classJob: '白魔法师 学者 占星术士',
-  }, {
-    text: '近战物理职业',
-    id: 103,
-    type: 3,
-    classJob: '武士 武僧 龙骑士 忍者',
-  }, {
-    text: '远程物理职业',
-    id: 104,
-    type: 3,
-    classJob: '吟游诗人 机工士 舞者',
-  }, {
-    text: '远程魔法职业',
-    id: 105,
-    type: 3,
-    classJob: '黑魔法师 召唤师 赤魔法师 青魔法师',
-  }, {
-    text: '生产职业',
-    id: 106,
-    type: 3,
-    classJob: '能工巧匠',
-  }, {
-    text: '采集职业',
-    id: 107,
-    type: 3,
     classJob: '大地使者',
   }]
 }, {
@@ -376,7 +337,7 @@ export const JOB_BY_SUBMIT = [{
     classJob: '绝枪战士',
   }]
 }, {
-  title: '治疗职业',
+  text: '治疗职业',
   children: [{
     text: '白魔法师',
     id: 102301,
@@ -399,7 +360,7 @@ export const JOB_BY_SUBMIT = [{
     classJob: '贤者',
   }]
 }, {
-  title: '近战物理职业',
+  text: '近战物理职业',
   children: [{
     text: '龙骑士',
     id: 103205,
@@ -427,7 +388,7 @@ export const JOB_BY_SUBMIT = [{
     classJob: '钐镰客',
   }]
 }, {
-  title: '远程物理职业',
+  text: '远程物理职业',
   children: [{
     text: '吟游诗人',
     id: 104209,
@@ -445,7 +406,7 @@ export const JOB_BY_SUBMIT = [{
     classJob: '舞者',
   }]
 }, {
-  title: '远程魔法职业',
+  text: '远程魔法职业',
   children: [{
     text: '黑魔法师',
     id: 105304,
@@ -468,7 +429,7 @@ export const JOB_BY_SUBMIT = [{
     classJob: '青魔法师',
   }]
 }, {
-  title: '能工巧匠',
+  text: '能工巧匠',
   children: [{
     text: '裁衣',
     id: 106401,
@@ -511,7 +472,7 @@ export const JOB_BY_SUBMIT = [{
     classJob: '所有职业',
   }]
 }, {
-  title: '大地使者',
+  text: '大地使者',
   children: [{
     text: '园艺',
     id: 107501,
