@@ -1,5 +1,5 @@
 // pages/contribute/additions/additions.js
-import { JOB, RACE, SEX } from '../../../configs/options';
+import { JOB_BY_SUBMIT, RACE, SEX } from '../../../configs/options';
 import { api } from '../../../utils/http';
 const APP = getApp();
 
@@ -8,10 +8,10 @@ Page({
     /* Picker */
     jobShow: false,
     jobOptions: [{
-      values: JOB.filter(item => !item.isSearchOnly),
+      values: JOB_BY_SUBMIT,
       className: 'column1'
     }, {
-      values: JOB[1].children,
+      values: JOB_BY_SUBMIT[0].children,
       className: 'column2'
     }],
     raceShow: false,
