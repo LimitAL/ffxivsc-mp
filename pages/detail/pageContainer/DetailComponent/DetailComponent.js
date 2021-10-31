@@ -168,6 +168,7 @@ Component({
           wx.hideLoading();
         });
         this.triggerEvent('subjectSubmit', this.data.data);
+        this.checkBackContent(res.data);
       }).catch(e => {
         wx.hideLoading();
         wx.showModal({
@@ -293,6 +294,17 @@ Component({
           url
         })
       });
+    },
+    // 投稿审核消息
+    checkBackContent(data) {
+      if (data.uid === APP.globalData.userInfo.uid && data.backContent) {
+        wx.showModal({
+          title: '投稿审核未通过',
+          content: data.backContent,
+          confirmText: '关闭',
+          showCancel: false,
+        });
+      }
     },
     // 选择面板操作
     handleSelectAction(e) {

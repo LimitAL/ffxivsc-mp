@@ -25,12 +25,12 @@ export const JOB = [{
     type: 2,
     classJob: '所有职业',
   }, {
-    text: '防护通用',
+    text: '防护职业通用',
     id: 2,
     type: 2,
     classJob: '骑士 战士 暗黑骑士 绝枪战士',
   }, {
-    text: '治疗通用',
+    text: '治疗职业通用',
     id: 3,
     type: 2,
     classJob: '白魔法师 学者 占星术士',
@@ -45,12 +45,12 @@ export const JOB = [{
     type: 2,
     classJob: '吟游诗人 机工士 舞者',
   }, {
-    text: '生产通用',
+    text: '生产职业通用',
     id: 6,
     type: 2,
     classJob: '能工巧匠',
   }, {
-    text: '采集通用',
+    text: '采集职业通用',
     id: 7,
     type: 2,
     classJob: '大地使者',
@@ -68,23 +68,28 @@ export const JOB = [{
     type: 3,
     classJob: '白魔法师 学者 占星术士',
   }, {
-    text: '远程魔法职业',
+    text: '近战物理职业',
     id: 103,
     type: 3,
-    classJob: '黑魔法师 召唤师 赤魔法师 青魔法师',
+    classJob: '武士 武僧 龙骑士 忍者',
   }, {
     text: '远程物理职业',
     id: 104,
     type: 3,
     classJob: '吟游诗人 机工士 舞者',
   }, {
-    text: '生产职业',
+    text: '远程魔法职业',
     id: 105,
+    type: 3,
+    classJob: '黑魔法师 召唤师 赤魔法师 青魔法师',
+  }, {
+    text: '生产职业',
+    id: 106,
     type: 3,
     classJob: '能工巧匠',
   }, {
     text: '采集职业',
-    id: 106,
+    id: 107,
     type: 3,
     classJob: '大地使者',
   }]
