@@ -157,7 +157,7 @@ Component({
         this.setData({
           data: this.renderReturn(res.data),
           'actions[0].name': res.data.isTop === 1 ? '取消置顶' : '置顶',
-          'actions[2].name': res.data.isVisible === 1 ? '隐藏' : '显示'
+          'actions[3].name': res.data.isVisible === 1 ? '隐藏' : '显示'
         }, () => {
           getElemHeight('#popup-area', this).then(height => {
             this.setData({
@@ -358,7 +358,7 @@ Component({
               isVisible: res.data.showStatus
             }),
             oprationShow: false,
-            'actions[2].name': res.data.showStatus === 1 ? '隐藏' : '显示'
+            'actions[3].name': res.data.showStatus === 1 ? '隐藏' : '显示'
           });
         });
         break;
