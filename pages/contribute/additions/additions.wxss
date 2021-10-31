@@ -73,3 +73,7 @@
   height: 10px;
   width: 100px;
 }
+
+.vex-cell-value-extra {
+  flex: 2 !important;
+}

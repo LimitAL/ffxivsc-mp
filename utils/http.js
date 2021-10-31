@@ -1,5 +1,5 @@
-const BASE_URL = 'https://test.app.ffxivsc.cn/';
-// const BASE_URL = 'https://app.ffxivsc.cn/';
+// const BASE_URL = 'https://test.app.ffxivsc.cn/';
+const BASE_URL = 'https://app.ffxivsc.cn/';
 
 export function api({ url, method, data }, showModal = true) {
   return new Promise((reslove, reject) => {
