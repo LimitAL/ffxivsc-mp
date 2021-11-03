@@ -83,6 +83,8 @@ Component({
     menuBtnBottom: 0,
     greatAnimate: false, // 点赞动画效果
     collectionPosition: 'bottom', // 收藏夹弹出位置
+    linkShow: false, // 道具关联弹窗
+    linkItem: null // 道具关联信息
   },
   startX: 0, // 手指初始坐标
   startY: 0,
@@ -398,6 +400,19 @@ Component({
     handleActionsClose() {
       this.setData({
         oprationShow: false
+      });
+    },
+    // 点击打开道具关联面板
+    handleClickItem(e) {
+      const ITEM = this.data.data.item[e.currentTarget.dataset.index];
+      this.setData({
+        linkItem: ITEM,
+        linkShow: true
+      });
+    },
+    handleCloseLinkModal() {
+      this.setData({
+        linkShow: false
       });
     },
     // 点击预览

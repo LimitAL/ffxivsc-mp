@@ -239,3 +239,27 @@
     opacity: 0;
   }
 }
+
+.link-action-button-btn {
+  padding: 10px 0;
+  width: 50%;
+  text-align: center;
+  color: #fff;
+}
+
+.link-action-button-btn-link {
+  background-color: #16c697;
+}
+
+.link-action-button-btn-source {
+  background-color: #41a4f4;
+}
+
+.lick-action-item-content {
+  padding: 10px;
+}
+
+.link-action-item-icon {
+  width: 80px;
+  height: 80px;
+}
