@@ -1,4 +1,5 @@
 <!--pages/detail/components/DetailComponent.wxml-->
+<wxs src="../../../../utils/utils.wxs" module="utils" />
 <view class="container" wx:if="{{ data }}">
   <van-nav-bar title="{{ current + 1 }}/{{ data.glamourUrls.length || data.images.length }}" left-arrow bind:click-left="onClickLeft" bind:click-right="onClickRight" fixed border="{{ false }}" custom-class="vex-nav-bar" />
   <swiper class="swiper" current="{{ current }}" bindchange="handleSwiperChange" bindtap="multipleTap" bindlongtap="longTap" bindtouchstart="touchStart" bindtouchend="touchEnd" bindtouchcancel="handleTouchCancel">
@@ -76,7 +77,7 @@
 <view class="popup-right flex-col flex-align-center" wx:if="{{ showAction }}">
   <!-- 作者信息 -->
   <navigator class="popup-right-action flex-col flex-align-center" url="/pages/author/author?id={{ data.uid || data.userId }}">
-    <image class="avatar" src="{{ data.avatar }}" />
+    <image class="avatar" src="{{ utils.userAvatar(data.avatar) }}" />
     <block wx:if="{{ data.forkStatus === 0 || data.forkStatus === 2 }}">
       <van-icon class="fork-status-icon" custom-class="vex-fork-status-icon" name="{{ data.forkStatus === 0 ? 'add' : '/images/icon/switches.svg' }}" size="16px" color="{{ data.forkStatus === 0 ? '#f00' : '#0dc160' }}" />
     </block>
@@ -119,7 +120,7 @@
 
 <van-popup show="{{ linkShow }}" position="bottom" bind:close="handleCloseLinkModal">
   <view class="link-action-container flex-col">
-    <view class="lick-action-item-content flex-row flex-between flex-align-center">
+    <view class="link-action-item-content flex-row flex-between flex-align-center">
       <image class="link-action-item-icon" src="https://img.ffxivsc.cn/FFxivSCImage/zh/{{ linkItem.name }}.png" />
       <text class="link-action-item-label">{{ linkItem.name }}</text>
     </view>
