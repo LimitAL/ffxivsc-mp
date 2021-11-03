@@ -43,6 +43,8 @@ Component({
           page: this.data._page,
           pageSize: this.data._pageSize
         });
+      } else {
+        this.setData({ loading: false });
       }
     }
   },

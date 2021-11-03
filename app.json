@@ -33,6 +33,7 @@
     "pages/search/glamour/glamour",
     "pages/search/scene/scene",
     "pages/search/glamourByItem/glamourByItem",
+    "pages/search/user/user",
     "pages/activityDetail/activityDetail",
     "pages/contribute/create/create",
     "pages/contribute/eventSelect/eventSelect",

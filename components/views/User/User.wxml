@@ -7,7 +7,7 @@
         <navigator class="user-head-action" url="/pages/settings/setting/setting">
           <van-icon custom-class="vex-nav-icon" name="setting-o" size="20px" color="#fff" />
         </navigator>
-        <navigator class="user-head-action" url="/pages/search/main/main">
+        <navigator class="user-head-action" url="/pages/search/user/user">
           <van-icon custom-class="vex-nav-icon" name="plus" size="20px" color="#fff" />
         </navigator>
       </block>

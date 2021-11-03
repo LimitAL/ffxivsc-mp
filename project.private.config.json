@@ -209,6 +209,12 @@
           "pathName": "pages/settings/account/account",
           "query": "",
           "scene": null
+        },
+        {
+          "name": "pages/search/user/user",
+          "pathName": "pages/search/user/user",
+          "query": "",
+          "scene": null
         }
       ]
     }
