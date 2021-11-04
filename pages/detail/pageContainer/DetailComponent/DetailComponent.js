@@ -527,6 +527,13 @@ Component({
       this.disabledAction = setTimeout(() => {
         this.disabledAction = null;
       }, 5000);
+    },
+    // 新建收藏夹
+    handleTapCreateCollection() {
+      console.log('handleTapCreateCollection');
+      wx.navigateTo({
+        url: '/pages/collectionActions/collectionActions?type=' + (this.properties.type === 'glamour' ? 1 : 2)
+      });
     }
   }
 })

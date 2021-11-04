@@ -2,7 +2,7 @@
 <wxs src="../../../../utils/utils.wxs" module="utils" />
 <view class="container" wx:if="{{ data }}">
   <van-nav-bar title="{{ current + 1 }}/{{ data.glamourUrls.length || data.images.length }}" left-arrow bind:click-left="onClickLeft" bind:click-right="onClickRight" fixed border="{{ false }}" custom-class="vex-nav-bar" />
-  <swiper class="swiper" current="{{ current }}" bindchange="handleSwiperChange" bindtap="multipleTap" bindlongtap="longTap" bindtouchstart="touchStart" bindtouchend="touchEnd" bindtouchcancel="handleTouchCancel">
+  <swiper class="swiper" current="{{ current }}" bindchange="handleSwiperChange" bindtap="multipleTap" bind:longpress="longTap" bindtouchstart="touchStart" bindtouchend="touchEnd" bindtouchcancel="handleTouchCancel">
     <swiper-item wx:if="{{ type === 'glamour' }}" class="swiper-item flex-col flex-align-center" wx:for="{{ data.glamourUrls }}" wx:key="index" data-index="{{ index }}">
       <image class="image" src="{{ item }}" mode="{{ appPlatform === 'wechat' ? 'heightFix' : 'widthFix' }}" />
     </swiper-item>
@@ -114,7 +114,7 @@
     <van-cell title="{{ item.favoriteName }}" value="{{ item.collectionNumber }}" is-link wx:for="{{ favorite }}" wx:key="favoriteId" bind:click="handleTapCollectionAction" id="{{ item.favoriteId }}"></van-cell>
   </scroll-view>
   <view class="van-popup-button">
-    <van-button round block type="info" bing:click="onClose">关闭</van-button>
+    <van-button round block type="info" size="small" bind:click="handleTapCreateCollection">新建收藏夹</van-button>
   </view>
 </van-popup>
 
