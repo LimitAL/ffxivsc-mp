@@ -11,8 +11,8 @@
             <van-image class="template-glamour-item-info-avatar" width="20px" height="20px" round src="{{ wxs.userAvatar(avatar) }}" />
             <text>{{ name }}</text>
           </view>
-          <view class="template-glamour-item-info-number flex-row flex-align-center">
-            <van-icon name="like-o" style="margin-right: 2px" />
+          <view class="template-glamour-item-info-number flex-row flex-align-center {{ collectionStatus === 1 ? 'template-glamour-item-info-collection' : null }}">
+            <van-icon name="{{ collectionStatus === 0 ? 'like-o' : 'like' }}" style="margin-right: 2px" />
             <text>{{ collectionNum }}</text>
           </view>
         </view>
