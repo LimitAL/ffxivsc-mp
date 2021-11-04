@@ -526,7 +526,7 @@ Component({
     actionNext() {
       this.disabledAction = setTimeout(() => {
         this.disabledAction = null;
-      }, 5000);
+      }, 3000);
     },
     // 新建收藏夹
     handleTapCreateCollection() {
