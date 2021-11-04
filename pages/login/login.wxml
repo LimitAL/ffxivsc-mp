@@ -5,13 +5,11 @@
     <text class="application-name">光之收藏家</text>
   </view>
   <view class="body flex-col flex-align-center">
-    <ffxivsc-input value="{{ account }}" class="body-control" label="用户名" placeholder="用户名/邮箱/手机号"
-      bind:input="handleInputAccount" />
-    <ffxivsc-input value="{{ password }}" class="body-control" label="密码" placeholder="请输入密码" type="password"
-      bind:input="handleInputPassword" />
-    <view class="reset-pwd flex-row">
+    <ffxivsc-input value="{{ account }}" class="body-control" label="用户名" placeholder="用户名/邮箱/手机号" max-length="{{ 100 }}" bind:input="handleInputAccount" />
+    <ffxivsc-input value="{{ password }}" class="body-control" label="密码" placeholder="请输入密码" type="password" bind:input="handleInputPassword" />
+    <!-- <view class="reset-pwd flex-row">
       <text>忘记密码?</text>
-    </view>
+    </view> -->
     <van-button block round class="login-btn" type="info" bind:click="handleSubmit">登录</van-button>
   </view>
   <ffxivsc-protocol checked="{{ checked }}" bind:change="onProtocolChange" />

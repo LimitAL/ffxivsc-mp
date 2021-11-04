@@ -1,5 +1,5 @@
 <!--pages/register/validate/validate.wxml-->
-<ffxivsc-label-layout class="container" title="输入验证码" subTitle="邮件验证码已发送至 806869597@qq.com">
+<ffxivsc-label-layout class="container" title="输入验证码" subTitle="邮件验证码已发送至 {{ email }}">
   <view>
     <ffxivsc-password-input bind:submit="handleSubmit" />
   </view>
