@@ -1,4 +1,12 @@
 /* pages/lead/lead.wxss */
+.vex-nav-bar {
+  background-color: transparent;
+  text-shadow: 1px 1px 2px #666;
+  --nav-bar-text-color: #fff;
+  --nav-bar-icon-color: #fff;
+  --nav-bar-background-color: transparent;
+}
+
 .container {
   background-image: url(https://pic.imgdb.cn/item/6108a2e15132923bf8ac9963.png);
   background-size: 100% auto;
@@ -24,6 +32,12 @@
 .slogan-logo {
   margin: 20px 0;
   height: 100px;
+}
+
+.slogn-sub-title,
+.slogan-title,
+.tips {
+  text-shadow: 2px 2px 2px #000;
 }
 
 .slogan-title {
