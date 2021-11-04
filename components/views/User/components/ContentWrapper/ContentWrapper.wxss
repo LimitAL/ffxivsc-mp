@@ -2,7 +2,7 @@
 
 @import '../../../../../templates/tag-item/tag-item.wxss';
 
-.main-wrapper{
+.main-wrapper {
   width: 100vw;
 }
 
@@ -80,4 +80,8 @@
 .empty-text {
   margin: 10px 0;
   color: var(--disabled-color);
+}
+
+.vex-button-class {
+  padding: 10px 40px;
 }

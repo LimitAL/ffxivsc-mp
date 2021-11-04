@@ -41,7 +41,7 @@
     </block>
     <view wx:if="{{ list.length === 0 && !loading }}" class="empty">
       <text class="empty-text">还没有任何东西哦！</text>
-      <van-button round type="info" size="small" wx:if="{{ type === 'tag' }}" bind:click="handleTapCreateTag">创建标签</van-button>
+      <van-button round plain type="info" size="small" wx:if="{{ type === 'tag' }}" bind:click="handleTapCreateTag" custom-class="vex-button-class">创建标签</van-button>
     </view>
   </view>
 </view>
