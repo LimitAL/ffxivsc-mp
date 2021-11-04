@@ -1,5 +1,6 @@
 // const BASE_URL = 'https://test.app.ffxivsc.cn/';
 const BASE_URL = 'https://app.ffxivsc.cn/';
+let showErrorModal = false;
 
 export function api({ url, method, data }, showModal = true) {
   return new Promise((reslove, reject) => {
@@ -14,10 +15,14 @@ export function api({ url, method, data }, showModal = true) {
         if (res.errMsg.indexOf('ok') > -1 && res.statusCode === 200 && res.data.status === 1) {
           reslove(res.data);
         } else {
-          showModal && wx.showModal({
-            content: res.data.message || res.data.error,
-            showCancel: false
-          });
+          if (showModal && !showErrorModal) {
+            showErrorModal = true;
+            wx.showModal({
+              content: res.data.message || res.data.error,
+              showCancel: false,
+              complete: () => { showErrorModal = false }
+            });
+          }
           console.log('err', res, url);
           reject(res);
         }
