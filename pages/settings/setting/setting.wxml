@@ -7,10 +7,10 @@
     <van-cell title="隐私" isLink url="/pages/webview/webview?type=privacy" />
     <van-cell title="用户注册协议" isLink url="/pages/webview/webview?type=user_agreement" />
   </van-cell-group>
-  <van-cell-group custom-class="vex-cell-group" bind:click="handleTapText">
+  <!-- <van-cell-group custom-class="vex-cell-group" bind:click="handleTapText">
     <van-cell title="意见反馈" isLink bind:click="handleTapText" />
     <van-cell title="版本" isLink bind:click="handleTapText" />
     <van-cell title="关于我们" isLink bind:click="handleTapText" />
-  </van-cell-group>
+  </van-cell-group> -->
   <view class="exit-btn" bindtap="handleTapExit">退出登录</view>
 </view>

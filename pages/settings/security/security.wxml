@@ -12,7 +12,7 @@
     <view class="mobile flex-col flex-align-center">
       <image src="/images/icon/{{ type === 'mobile' ? 'iPhoneX' : 'Compose_email' }}.svg" class="mobile-img" />
       <text class="tips">{{ value ? '当前绑定的' : '当前暂无绑定的' }}{{ wxs.label(type) }}</text>
-      <text class="number">{{ value }}</text>
+      <text class="number">{{ value || '' }}</text>
     </view>
     <view class="btn">
       <van-button block type="info" round bind:click="onTapChangeDevice">{{ value ? '更改' : '绑定' }}{{ wxs.label(type) }}</van-button>
