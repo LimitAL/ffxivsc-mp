@@ -1,6 +1,5 @@
-import {
-  api
-} from "../../../utils/http";
+import { api } from "../../../utils/http";
+import field from '../../../configs/field';
 import Dialog from '../../../miniprogram_npm/@vant/weapp/dialog/dialog';
 const APP = getApp();
 
@@ -86,6 +85,7 @@ Component({
         info.indexOf('work') > -1 && this.getWorksData('works/myWorks', query);
         info.indexOf('collection') > -1 && this.getCollectionData('collection/myCollections', query);
         info.indexOf('tag') > -1 && this.getTagList('works/myTagList', query);
+        this.initTabActive();
       } else {
         query.authorId = this.properties.authorId;
         this.getBaseInfo({
@@ -324,6 +324,32 @@ Component({
         });
       }).catch(() => {
         wx.hideLoading();
+      });
+    },
+    onTabChange(e) {
+      this.setData({
+        active: e.detail.name
+      });
+      this.setTabActive();
+    },
+    // 获取用户当前个人页Tab位置
+    initTabActive() {
+      wx.getStorage({
+        key: field.MY_PAGE_TAB,
+        success: res => {
+          if (res.errMsg.indexOf('ok') > -1) {
+            this.setData({
+              active: res.data
+            });
+          }
+        }
+      });
+    },
+    // 设置用户当前个人页Tab位置
+    setTabActive() {
+      wx.setStorage({
+        key: field.MY_PAGE_TAB,
+        data: this.data.active
       });
     }
   }
