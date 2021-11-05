@@ -10,7 +10,7 @@
     <view class="action-btn">
       <van-button type="info" round block loading="{{ loading }}" bind:click="handleTapUpdate">检查更新</van-button>
     </view>
-    <text class="copyright">Copyright 2018-2021 光之收藏家</text>
+    <text class="copyright">Copyright © 2018-2021 光之收藏家</text>
     <view class="apple-safe-bottom"></view>
   </view>
 </view>
