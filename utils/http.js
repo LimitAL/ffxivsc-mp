@@ -2,6 +2,7 @@
 const BASE_URL = 'https://app.ffxivsc.cn/';
 let showErrorModal = false;
 
+// 全局标准API请求
 export function api({ url, method, data }, showModal = true) {
   return new Promise((reslove, reject) => {
     wx.request({
@@ -35,6 +36,7 @@ export function api({ url, method, data }, showModal = true) {
   });
 }
 
+// 图片上传API
 export function upload({ uid, file, type, zone, token }) {
   return new Promise((reslove, reject) => {
     console.log('上传事件', arguments);
@@ -57,6 +59,7 @@ export function upload({ uid, file, type, zone, token }) {
   });
 }
 
+// 获取图片二进制流数据（用于canvas生成）
 export function getImageStream(data) {
   return new Promise((reslove, reject) => {
     wx.request({

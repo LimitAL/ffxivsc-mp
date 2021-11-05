@@ -1,4 +1,5 @@
 import field from '../configs/field';
+import log from '../utils/log';
 
 export class DeviceInfo {
   deviceOrientation = 'portrait'; // 屏幕方向
