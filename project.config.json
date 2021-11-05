@@ -1,12 +1,16 @@
 {
   "description": "项目配置文件",
   "packOptions": {
-    "ignore": [
-      {
-        "type": "folder",
-        "value": "platformFile"
-      }
-    ]
+    "ignore": [{
+      "type": "folder",
+      "value": "platformFile"
+    }]
+  },
+  "watchOptions": {
+    "ignore": [{
+      "type": "folder",
+      "value": ".svn"
+    }]
   },
   "setting": {
     "urlCheck": true,
