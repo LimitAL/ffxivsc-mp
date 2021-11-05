@@ -4,10 +4,13 @@
     "ignore": [{
       "type": "folder",
       "value": "platformFile"
+    }, {
+      "type": "folder",
+      "value": ".vscode"
     }]
   },
   "watchOptions": {
-    "ignore": [".git/**", "README.md", "CHANGELOG.md", "platformFile/**"]
+    "ignore": [".git/**/**", ".vscode/**/**", "README.md", "CHANGELOG.md", "platformFile/**/**"]
   },
   "setting": {
     "urlCheck": true,

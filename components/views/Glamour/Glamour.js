@@ -1,8 +1,8 @@
 // pages/index/components/Glamour/Glamour.js
-import {
-  api
-} from '../../../utils/http.js';
+import { api } from '../../../utils/http.js';
+import { imageLoadError } from '../../../utils/monitor';
 const APP = getApp();
+
 Component({
   options: {
     styleIsolation: 'apply-shared',
@@ -71,6 +71,7 @@ Component({
     triggerRefresh() {
       const scroll = this.selectComponent('.scroll-view');
       scroll.customRefresh();
-    }
+    },
+    imageLoadError
   }
 })

@@ -19,7 +19,7 @@ export class DeviceInfo {
       key: field.DEVICE_INFO,
       success: e => {
         if (e.errMsg.indexOf('ok') > -1 && e.data) {
-          log.info('[设备信息获取]LOG1', e.data);
+          // log.info('[设备信息获取]LOG1', e.data);
           this.deviceOrientation = e.data.deviceOrientation;
           this.windowWidth = e.data.windowWidth;
           this.windowHeight = e.data.windowHeight;

@@ -16,10 +16,8 @@
       <template is="tag-item" wx:for="{{ list }}" wx:key="tagId" data="{{ ...item }}" />
     </block>
     <block wx:else>
-      <navigator class="content-item" wx:for="{{ list }}" wx:key="mkey"
-        url="/pages/detail/detail?id={{ item[idStr] }}&type={{ type }}">
-        <van-image custom-class="vex-image" image-class="vex-image-class"
-          src="{{ item.coverUrl || item.images.imageUrl }}" fit="{{ fit }}" width="244rpx" height="{{ height }}" />
+      <navigator class="content-item" wx:for="{{ list }}" wx:key="mkey" url="/pages/detail/detail?id={{ item[idStr] }}&type={{ type }}">
+        <van-image custom-class="vex-image" image-class="vex-image-class" src="{{ item.coverUrl || item.images.imageUrl }}" fit="{{ fit }}" width="244rpx" height="{{ height }}" bind:error="imageLoadError" />
         <view class="content-info-prev flex-row">
           <view hidden="{{ userType === 'author' }}">
             <van-icon size="18px" name="/images/icon/eye-closed.svg" color="#e48c57" wx:if="{{ item.isShow === 0 }}" />

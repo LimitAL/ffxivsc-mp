@@ -7,7 +7,7 @@
         <view class="template-glamour-item-info-title">{{ title }}</view>
         <view class="template-glamour-item-info-footer flex-row flex-align-center flex-between">
           <view class="flex-row flex-align-center">
-            <van-image class="template-glamour-item-info-avatar" width="20px" height="20px" round src="{{ wxs.userAvatar(avatar) }}" />
+            <van-image class="template-glamour-item-info-avatar" width="20px" height="20px" round src="{{ wxs.userAvatar(avatar) }}" bind:error="imageLoadError" />
             <text>{{ name }}</text>
           </view>
           <view class="template-glamour-item-info-number flex-row flex-align-center {{ collectionStatus === 1 ? 'template-glamour-item-info-collection' : null }}">

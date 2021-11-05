@@ -1,4 +1,6 @@
 // components/views/User/components/ContentWrapper/ContentWrapper.js
+import { imageLoadError } from '../../../../../utils/monitor';
+
 Component({
   options: {
     styleIsolation: 'apply-shared'
@@ -59,6 +61,7 @@ Component({
       wx.navigateTo({
         url: '/pages/createChakaTag/createChakaTag'
       });
-    }
+    },
+    imageLoadError
   }
 })

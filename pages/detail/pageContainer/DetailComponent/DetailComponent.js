@@ -1,8 +1,7 @@
 import field from "../../../../configs/field";
-import {
-  api
-} from "../../../../utils/http";
+import { api } from "../../../../utils/http";
 import { getElemHeight } from "../../../../utils/util";
+import { imageLoadError } from '../../../../utils/monitor';
 
 // pages/detail/components/DetailComponent.js
 const APP = getApp();
@@ -534,6 +533,7 @@ Component({
       wx.navigateTo({
         url: '/pages/collectionActions/collectionActions?type=' + (this.properties.type === 'glamour' ? 1 : 2)
       });
-    }
+    },
+    imageLoadError
   }
 })
