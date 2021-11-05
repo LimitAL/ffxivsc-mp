@@ -9,7 +9,7 @@
   "watchOptions": {
     "ignore": [{
       "type": "folder",
-      "value": ".svn"
+      "value": ".git"
     }]
   },
   "setting": {
