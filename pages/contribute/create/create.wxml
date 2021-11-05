@@ -1,10 +1,10 @@
 <!--pages/contribute/create/create.wxml-->
 <view class="wrapper flex-col" wx:if="{{ uid }}">
-  <ffxivsc-custom-header id="ffxivsc-custom-header" before-width="140px" fixed border-bottom>
+  <ffxivsc-custom-header id="ffxivsc-custom-header" before-width="150px" fixed border-bottom>
     <view class="top-tabbar" slot="before">
       <van-tabs active="{{ active }}" bind:change="onTabChange" line-width="0">
-        <van-tab title="幻化投稿" title-style="{{ active === 0 ? 'font-size: 14px' : '' }}" name="{{ 0 }}"></van-tab>
-        <van-tab title="摄影投稿" title-style="{{ active === 1 ? 'font-size: 14px' : '' }}" name="{{ 1 }}"></van-tab>
+        <van-tab title="幻化投稿" title-style="{{ active === 0 ? 'font-size: 16px' : '' }}" name="{{ 0 }}"></van-tab>
+        <van-tab title="摄影投稿" title-style="{{ active === 1 ? 'font-size: 16px' : '' }}" name="{{ 1 }}"></van-tab>
       </van-tabs>
     </view>
   </ffxivsc-custom-header>
