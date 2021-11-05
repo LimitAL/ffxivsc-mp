@@ -35,6 +35,7 @@ App({
       chaka: [] // 摄影收藏夹
     },
     deviceInfo: new DeviceInfo(),
+    version: ENV.miniProgram.version,
     envVersion: ENV.miniProgram.envVersion || 'release' // 当前运行环境（线上环境｜体验环境｜开发环境）
   },
   isLogin: false, // 登陆执行状态

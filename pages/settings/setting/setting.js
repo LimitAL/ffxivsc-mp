@@ -6,7 +6,9 @@ Page({
   /**
    * 页面的初始数据
    */
-  data: {},
+  data: {
+    version: APP.globalData.version || APP.globalData.envVersion
+  },
   handleTapText() {
     wx.showToast({
       title: '还没有开通的功能',

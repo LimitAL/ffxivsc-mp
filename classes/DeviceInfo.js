@@ -72,8 +72,12 @@ export class DeviceInfo {
 
   // 用户主题模式切换回调
   themeChange(e) {
-    this.theme = e.theme;
-    this.setDeviceInfo();
+    this.setDeviceInfo({
+      deviceOrientation: this.deviceOrientation,
+      windowWidth: this.windowWidth,
+      windowHeight: this.windowHeight,
+      theme: e.theme
+    });
   }
 
   // 设备尺寸改变事件

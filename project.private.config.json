@@ -215,6 +215,12 @@
           "pathName": "pages/search/user/user",
           "query": "",
           "scene": null
+        },
+        {
+          "name": "pages/settings/version/version",
+          "pathName": "pages/settings/version/version",
+          "query": "",
+          "scene": null
         }
       ]
     }

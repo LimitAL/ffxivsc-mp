@@ -53,6 +53,7 @@
     "pages/settings/account/account",
     "pages/settings/security/security",
     "pages/settings/resetPwd/resetPwd",
+    "pages/settings/version/version",
     "pages/reports/report/report",
     "pages/reports/reportAdditions/reportAdditions",
     "pages/canvas/canvas",

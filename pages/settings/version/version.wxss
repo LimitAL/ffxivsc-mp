@@ -1,0 +1,41 @@
+/* pages/settings/version/version.wxss */
+
+.wrapper {
+  min-height: 100%;
+}
+
+.main {
+  flex-grow: 1;
+  padding: 20px 0;
+}
+
+.logo {
+  margin: 10px 0;
+  width: 80px;
+  height: 90px;
+}
+
+.name {
+  margin: 10px 0;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.title,
+.version {
+  color: #666;
+}
+
+.footer {
+  padding: 10px 0;
+}
+
+.action-btn {
+  margin: 40px 0;
+  width: 150px;
+}
+
+/* .vex-button-class {
+  margin: 40px 0;
+  padding: 5px 20px;
+} */
