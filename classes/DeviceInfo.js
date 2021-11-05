@@ -19,17 +19,18 @@ export class DeviceInfo {
       key: field.DEVICE_INFO,
       success: e => {
         if (e.errMsg.indexOf('ok') > -1 && e.data) {
+          log.info('[设备信息获取]LOG1', e.data);
           this.deviceOrientation = e.data.deviceOrientation;
           this.windowWidth = e.data.windowWidth;
           this.windowHeight = e.data.windowHeight;
           this.span = e.data.span;
           this.theme = e.data.theme;
         } else {
-          log.warn('[设备信息获取]设备信息获取失败！', e.errMsg)
+          log.warn('[设备信息获取]未能获取到设备信息', e)
         }
       },
       fail: err => {
-        log.warn('[设备信息获取]设备信息获取失败！', err.errMsg)
+        log.warn('[设备信息获取]设备信息获取失败', err)
       }
     });
   }
@@ -38,6 +39,7 @@ export class DeviceInfo {
   getSystemInfo() {
     wx.getSystemInfo({
       success: (result) => {
+        log.info('[设备信息获取]LOG2', result);
         this.setDeviceInfo({
           deviceOrientation: result.deviceOrientation,
           windowWidth: result.windowWidth,
@@ -50,6 +52,7 @@ export class DeviceInfo {
 
   // 变更设备信息，并保存到缓存内
   setDeviceInfo({ deviceOrientation, windowWidth, windowHeight, theme }) {
+    log.info('[设备信息获取]LOG3', deviceOrientation, this.deviceOrientation);
     this.deviceOrientation = deviceOrientation || this.deviceOrientation;
     this.windowWidth = windowWidth || this.windowWidth;
     this.windowHeight = windowHeight || this.windowHeight;
@@ -75,6 +78,7 @@ export class DeviceInfo {
 
   // 设备尺寸改变事件
   onResize(e) {
+    log.info('[设备信息获取]LOG4', e);
     this.deviceOrientation = e.deviceOrientation;
     this.windowHeight = e.size.windowHeight;
     this.windowWidth = e.size.windowWidth;
