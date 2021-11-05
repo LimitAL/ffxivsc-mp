@@ -1,29 +1,27 @@
 <!--components/views/User/User.wxml-->
 <wxs src="../../../utils/utils.wxs" module="wxs" />
 <view class="contianer flex-col">
-  <van-nav-bar fixed custom-class="vex-nav-bar" border="{{ false }}">
+  <van-nav-bar custom-class="vex-nav-bar" border="{{ false }}">
     <view slot="left" class="flex-row flex-align-center">
       <block wx:if="{{ type === 'self' }}">
         <navigator class="user-head-action" url="/pages/settings/setting/setting">
-          <van-icon custom-class="vex-nav-icon" name="setting-o" size="20px" color="#fff" />
+          <!-- <van-icon custom-class="vex-nav-icon" name="setting-o" size="20px" color="#fff" /> -->
+          <text class="iconfont i-sc-setting"></text>
         </navigator>
         <navigator class="user-head-action" url="/pages/search/user/user">
-          <van-icon custom-class="vex-nav-icon" name="plus" size="20px" color="#fff" />
+          <!-- <van-icon custom-class="vex-nav-icon" name="plus" size="20px" color="#fff" /> -->
+          <text class="iconfont i-sc-adduser"></text>
         </navigator>
       </block>
       <block wx:else>
-        <van-icon class="user-head-action" custom-class="vex-nav-icon" name="arrow-left" size="20px" color="#fff"
-          bind:click="handleTapReturn" />
-        <van-icon class="user-head-action" custom-class="vex-nav-icon"
-          name="/images/icon/black-list{{ blackState === 1 ? '-current' : '' }}.svg" size="20px"
-          bind:click="handleTapBlack" wx:if="{{ forkState !== -1 }}" />
+        <van-icon class="user-head-action" custom-class="vex-nav-icon" name="arrow-left" size="20px" color="#fff" bind:click="handleTapReturn" />
+        <van-icon class="user-head-action" custom-class="vex-nav-icon" name="/images/icon/black-list{{ blackState === 1 ? '-current' : '' }}.svg" size="20px" bind:click="handleTapBlack" wx:if="{{ forkState !== -1 }}" />
       </block>
     </view>
   </van-nav-bar>
   <!-- 用户顶图 -->
   <view class="user-head" bindtap="handleTapHeaderImg">
-    <image class="user-head-image" mode="aspectFill"
-      src="{{ headImageUrl || 'http://static.arinsinfinity.com/ffxiv/ffxivsc/H87b0eeeb4c3344d6a908bda4947f578cg.jpg' }}" />
+    <image class="user-head-image" mode="aspectFill" src="{{ headImageUrl || 'http://static.arinsinfinity.com/ffxiv/ffxivsc/H87b0eeeb4c3344d6a908bda4947f578cg.jpg' }}" />
   </view>
   <!-- 用户信息面板 -->
   <view class="user-content">
@@ -37,13 +35,11 @@
             <text class="user-plane-number-value">{{ worksNum }}</text>
             <text>作品</text>
           </view>
-          <navigator class="user-plane-number flex-col flex-align-center"
-            url="/pages/userList/userList?page=1&id={{ authorId }}">
+          <navigator class="user-plane-number flex-col flex-align-center" url="/pages/userList/userList?page=1&id={{ authorId }}">
             <text class="user-plane-number-value">{{ forkNum }}</text>
             <text>关注</text>
           </navigator>
-          <navigator class="user-plane-number flex-col flex-align-center"
-            url="/pages/userList/userList?page=2&id={{ authorId }}">
+          <navigator class="user-plane-number flex-col flex-align-center" url="/pages/userList/userList?page=2&id={{ authorId }}">
             <text class="user-plane-number-value">{{ fansNum }}</text>
             <text>粉丝</text>
           </navigator>
@@ -74,26 +70,17 @@
     </view>
     <!-- </van-sticky> -->
   </view>
-  <van-tabs class="vex-tabs" active="{{ active }}" line-width="187.5" swipeable animated title-active-color="#1890ff"
-    bind:change="onTabChange">
+  <van-tabs class="vex-tabs" active="{{ active }}" line-width="187.5" swipeable animated title-active-color="#1890ff" bind:change="onTabChange">
     <van-tab custom-class="vex-tab-item" title="作品" name="{{ 0 }}">
       <view class="flex-col">
-        <ContentWrapper list="{{ glamourData }}" title="幻化作品" user-type="{{ type }}" loading="{{ workLoading }}"
-          height="433.778rpx" navigator="/pages/workGlamour/workGlamour?authorId={{ authorId }}" fit="fill" />
-        <ContentWrapper list="{{ chakaData }}" title="摄影作品" user-type="{{ type }}" type="chaka" mkey="chakaId"
-          idStr="chakaId" height="250rpx" loading="{{ workLoading }}"
-          navigator="/pages/workChaka/workChaka?authorId={{ authorId }}" fit="cover" />
-        <ContentWrapper wx:if="{{ type === 'self' }}" list="{{ tagData }}" title="摄影标签" user-type="{{ type }}"
-          type="tag" mkey="tagId" idStr="tagId" height="250rpx" loading="{{ tagLoading }}"
-          navigator="/pages/workTag/workTag?authorId={{ authorId }}" fit="cover" />
+        <ContentWrapper list="{{ glamourData }}" title="幻化作品" user-type="{{ type }}" loading="{{ workLoading }}" height="433.778rpx" navigator="/pages/workGlamour/workGlamour?authorId={{ authorId }}" fit="fill" />
+        <ContentWrapper list="{{ chakaData }}" title="摄影作品" user-type="{{ type }}" type="chaka" mkey="chakaId" idStr="chakaId" height="250rpx" loading="{{ workLoading }}" navigator="/pages/workChaka/workChaka?authorId={{ authorId }}" fit="cover" />
+        <ContentWrapper wx:if="{{ type === 'self' }}" list="{{ tagData }}" title="摄影标签" user-type="{{ type }}" type="tag" mkey="tagId" idStr="tagId" height="250rpx" loading="{{ tagLoading }}" navigator="/pages/workTag/workTag?authorId={{ authorId }}" fit="cover" />
       </view>
     </van-tab>
-    <van-tab  custom-class="vex-tab-item"title="收藏" name="{{ 1 }}">
-      <ContentWrapper list="{{ cGlamourData }}" title="幻化作品" user-type="{{ type }}" loading="{{ collectionLoading }}"
-        height="433.778rpx" navigator="/pages/collection/collection?type=1&authorId={{ authorId }}" fit="fill" />
-      <ContentWrapper list="{{ cChakaData }}" title="摄影作品" user-type="{{ type }}" type="chaka" mkey="chakaId"
-        idStr="chakaId" height="250rpx" navigator="/pages/collection/collection?type=2&authorId={{ authorId }}"
-        fit="cover" loading="{{ collectionLoading }}" />
+    <van-tab custom-class="vex-tab-item" title="收藏" name="{{ 1 }}">
+      <ContentWrapper list="{{ cGlamourData }}" title="幻化作品" user-type="{{ type }}" loading="{{ collectionLoading }}" height="433.778rpx" navigator="/pages/collection/collection?type=1&authorId={{ authorId }}" fit="fill" />
+      <ContentWrapper list="{{ cChakaData }}" title="摄影作品" user-type="{{ type }}" type="chaka" mkey="chakaId" idStr="chakaId" height="250rpx" navigator="/pages/collection/collection?type=2&authorId={{ authorId }}" fit="cover" loading="{{ collectionLoading }}" />
     </van-tab>
   </van-tabs>
   <view class="apple-safe-bottom"></view>

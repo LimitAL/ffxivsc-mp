@@ -1,5 +1,5 @@
-const BASE_URL = 'https://test.app.ffxivsc.cn/';
-// const BASE_URL = 'https://app.ffxivsc.cn/';
+// const BASE_URL = 'https://test.app.ffxivsc.cn/';
+const BASE_URL = 'https://app.ffxivsc.cn/';
 let showErrorModal = false;
 
 // 全局标准API请求

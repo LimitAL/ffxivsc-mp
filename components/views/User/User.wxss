@@ -1,4 +1,5 @@
 /* components/views/User/User.wxss */
+@import '../../../assets/font_2840125_doxp6jjwnu6/iconfont.wxss';
 
 .flex-row {
   display: flex;
@@ -18,6 +19,7 @@
 }
 
 .vex-nav-bar {
+  position: absolute;
   --nav-bar-background-color: transparent;
 }
 
@@ -146,6 +148,12 @@
   --tabs-line-height: 40px;
 }
 
-.vex-tab-item{
+.vex-tab-item {
   width: 100vw;
+}
+
+.iconfont {
+  color: #fff;
+  font-size: 24px;
+  text-shadow: 2px 2px 2px #333;
 }
