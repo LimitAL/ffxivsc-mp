@@ -7,10 +7,7 @@
     }]
   },
   "watchOptions": {
-    "ignore": [{
-      "type": "folder",
-      "value": ".git"
-    }]
+    "ignore": [".git/**", "README.md", "CHANGELOG.md", "platformFile/**"]
   },
   "setting": {
     "urlCheck": true,
