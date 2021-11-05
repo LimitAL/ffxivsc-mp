@@ -1,19 +1,17 @@
 <!--pages/selectTag/selectTag.wxml-->
 <view class="flex-col">
-  <van-search value="{{ key }}" placeholder="请搜索标签关键字" use-action-slot bind:search="handleSearch"
-    bind:change="handleKeyChange">
+  <van-search value="{{ key }}" placeholder="请搜索标签关键字" use-action-slot bind:search="handleSearch" bind:change="handleKeyChange">
     <van-button slot="action" size="small" round type="info" bind:click="handleTapSearch">搜索</van-button>
   </van-search>
 
-  <van-cell custom-class="vex-cell" use-label-slot>
+  <van-cell custom-class="vex-cell" use-label-slot wx:if="{{ !myEmpty }}">
     <view slot="title" class="block-header">我创建的标签</view>
     <view class="tag-items flex-row" slot="label">
       <view class="tag-loading flex-col flex-align-center" wx:if="{{ myLoading || myEmpty }}">
         <van-loading vertical wx:if="{{ myLoading }}">加载中……</van-loading>
         <text wx:else>没有数据</text>
       </view>
-      <view class="tag-item" wx:for="{{ myTags }}" wx:key="tagId" data-id="{{ item.tagId }}" data-name="{{ item.tag }}"
-        bindtap="handleTapTag">
+      <view class="tag-item" wx:for="{{ myTags }}" wx:key="tagId" data-id="{{ item.tagId }}" data-name="{{ item.tag }}" bindtap="handleTapTag">
         <image class="tag-item-image" src="{{ item.cover.imageUrl }}" mode="aspectFill" />
         <view class="tag-text flex-col flex-align-center">
           <text>{{ item.tag }}</text>
@@ -28,8 +26,8 @@
 
   <van-cell custom-class="vex-cell" use-label-slot>
     <view slot="title" class="block-header flex-row flex-between">
-      <text>热门标签</text>
-      <view class="tag-refresh" bindtap="handleRefresh">
+      <text>{{ !isSearch ? '热门标签' : '搜索结果' }}</text>
+      <view class="tag-refresh" bindtap="handleRefresh" wx:if="{{ !isSearch }}">
         <van-icon name="replay" />换一批
       </view>
     </view>
@@ -37,8 +35,7 @@
       <view class="tag-loading flex-col flex-align-center" wx:if="{{ hotLoading }}">
         <van-loading vertical>加载中……</van-loading>
       </view>
-      <view class="tag-item" wx:for="{{ hotTags }}" wx:key="tagId" data-id="{{ item.tagId }}" data-name="{{ item.tag }}"
-        bindtap="handleTapTag">
+      <view class="tag-item" wx:for="{{ hotTags }}" wx:key="tagId" data-id="{{ item.tagId }}" data-name="{{ item.tag }}" bindtap="handleTapTag">
         <image class="tag-item-image" src="{{ item.cover.imageUrl }}" mode="aspectFill" />
         <view class="tag-text flex-col flex-align-center">
           <text>{{ item.tag }}</text>
@@ -51,9 +48,9 @@
     </view>
   </van-cell>
 
-  <!-- <view class="fixed-btn">
-    <van-button type="info" round block style="margin: 10px 0;">创建标签</van-button>
-    <van-button type="info" round block bind:click="handleClear">清空选择</van-button>
+  <view class="fixed-btn" wx:if="{{ showCreateBtn }}">
+    <van-button type="info" size="small" round block style="margin: 10px 0;" bind:click="handleCreateTag">创建标签</van-button>
+    <!-- <van-button type="info" round block bind:click="handleClear">清空选择</van-button> -->
     <view class="apple-safe-bottom"></view>
-  </view> -->
+  </view>
 </view>

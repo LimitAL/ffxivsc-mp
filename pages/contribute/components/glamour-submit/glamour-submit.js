@@ -223,7 +223,7 @@ Component({
     // 点击修改标签
     handleTapTag() {
       wx.navigateTo({
-        url: '/pages/selectTag/selectTag'
+        url: '/pages/selectTag/selectTag?showBtn=1'
       });
     },
     // 移除图片

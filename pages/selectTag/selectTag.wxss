@@ -11,10 +11,13 @@
 
 .tag-items {
   flex-wrap: wrap;
+  justify-content: space-around;
+  align-content: space-around;
 }
 
 .tag-item {
   position: relative;
+  margin-bottom: 5px;
   width: 220rpx;
   height: 220rpx;
   /* overflow: hidden; */
@@ -35,8 +38,9 @@
 }
 
 .tag-icon {
-  width: 20px;
-  height: 20px;
+  margin-right: 2px;
+  width: 14px;
+  height: 14px;
 }
 
 .fixed-btn {

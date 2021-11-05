@@ -8,6 +8,8 @@ Page({
    * 页面的初始数据
    */
   data: {
+    showCreateBtn: false,
+    isSearch: false,
     key: '',
     hotTags: [],
     hotLoading: true,
@@ -16,7 +18,11 @@ Page({
     myTags: [],
     myLoading: true,
     myEmpty: false,
-    myFinished: false
+    myFinished: false,
+    searchTags: [],
+    searchLoading: true,
+    searchEmpty: false,
+    searchFinished: false
   },
 
   hotPage: 1,
@@ -25,6 +31,9 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad: function (options) {
+    if (options.showBtn) {
+      this.setData({ showCreateBtn: true });
+    }
     this.getHotTags();
   },
 
@@ -41,7 +50,7 @@ Page({
         tagContent: this.data.key,
         uid: APP.globalData.userInfo.token,
         page: 1,
-        pageSize: 6
+        pageSize: 9
       }
     }).then(res => {
       this.setData({
@@ -65,7 +74,7 @@ Page({
         tagContent: this.data.key,
         uid: APP.globalData.userInfo.token,
         page: this.hotPage,
-        pageSize: 6
+        pageSize: 9
       }
     }).then(res => {
       this.setData({
@@ -101,6 +110,9 @@ Page({
     this.hotPage = 1;
     this.getHotTags();
     this.getMyTags();
+    this.setData({
+      isSearch: true
+    });
   },
 
   handleSearch(e) {
@@ -131,5 +143,11 @@ Page({
     const PrevPage = PAGES[PAGES.length - 2];
     PrevPage.setTag(0, '标签');
     wx.navigateBack();
+  },
+
+  handleCreateTag() {
+    wx.navigateTo({
+      url: '/pages/createChakaTag/createChakaTag'
+    });
   }
 })
