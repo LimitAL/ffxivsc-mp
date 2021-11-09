@@ -81,7 +81,7 @@ Page({
             this.initWidget();
           });
           // 获取用户头像
-          getImageStream({
+          res.data.avatar && getImageStream({
             url: res.data.avatar,
             uid: APP.globalData.userInfo.uid,
             token: APP.globalData.userInfo.token
