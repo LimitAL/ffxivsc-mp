@@ -48,6 +48,8 @@ Page({
     }
   },
   canvas: null,
+  subjects: null,
+  avatar: null,
 
   onLoad: async function (options) {
     wx.showLoading({
@@ -61,6 +63,7 @@ Page({
       key: field.SHARE_TEMPLATE,
       success: res => {
         if (res.errMsg.indexOf('ok') > -1) {
+          // 获取投稿图片
           getImageStream({
             url: res.data.glamourUrls[0],
             uid: APP.globalData.userInfo.uid,
@@ -74,7 +77,20 @@ Page({
               'share.content': res.data.description,
               'share.image_url': originImageUrl
             });
-            this.initWidget(res.data);
+            this.subjects = res.data;
+            this.initWidget();
+          });
+          // 获取用户头像
+          getImageStream({
+            url: res.data.avatar,
+            uid: APP.globalData.userInfo.uid,
+            token: APP.globalData.userInfo.token
+          }).then(e => {
+            // const originImageUrl = res.data.glamourUrls[0];
+            this.avatar = 'data:image/png;base64,' + wx.arrayBufferToBase64(e);
+            if (this.subject) {
+              this.initWidget();
+            }
           });
         } else {
           wx.showToast({ title: '分享模板生成失败', icon: 'none' });
@@ -89,18 +105,18 @@ Page({
   },
 
   // 变更canvas宽高
-  initWidget(subject) {
+  initWidget(subject = this.subjects, avatar = this.avatar) {
     this.setData({
       width: TEMPLATES[this.data.templateIndex].width,
       height: TEMPLATES[this.data.templateIndex].height
     }, () => {
       // 开始渲染canvas
-      this.render(subject);
+      this.render(subject, avatar);
     });
   },
 
   // 开始渲染canvas
-  render(subject) {
+  render(subject, avatar) {
     const query = wx.createSelectorQuery()
     query.select('#myCanvas')
       .fields({ node: true, size: true })
@@ -119,7 +135,7 @@ Page({
         console.log('render', APP.globalData.deviceInfo.theme, THEME_STYLE[APP.globalData.deviceInfo.theme]);
         ctx.fillStyle = THEME_STYLE[APP.globalData.deviceInfo.theme].bgc;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-        this['renderTemplate' + (this.data.templateIndex + 1)](subject, ctx, canvas);
+        this['renderTemplate' + (this.data.templateIndex + 1)](subject, ctx, canvas, avatar);
         wx.hideLoading();
       })
   },
@@ -142,7 +158,7 @@ Page({
     this.setData({
       templateIndex: INDEX
     });
-    this.initWidget(this.data.subject);
+    this.initWidget(this.data.subject, this.avatar);
   },
 
   // 点选分享
@@ -201,7 +217,7 @@ Page({
   },
 
   // 模板1
-  renderTemplate1(subject, ctx, canvas) {
+  renderTemplate1(subject, ctx, canvas, avatar) {
     // 绘制作品编号
     ctx.font = "10px custom";
     ctx.fillStyle = "#888";
@@ -241,26 +257,31 @@ Page({
   },
 
   // 模板2
-  renderTemplate2(subject, ctx, canvas) {
+  renderTemplate2(subject, ctx, canvas, avatar) {
     let width = pWidth * 0.5;
     let height = width / 405 * 720;
+    ctx.save();
     // 绘制作品编号
     ctx.font = pWidth * 0.02 + "px custom";
     ctx.fillStyle = "#888";
     ctx.fillText(subject.glamourId, width + 30, pWidth * 0.82 + 30, pWidth - 30);
 
     // 绘制用户名
-    ctx.font = pWidth * 0.02 + "px serif";
+    ctx.font = pWidth * 0.04 + "px serif";
     ctx.fillStyle = THEME_STYLE[APP.globalData.deviceInfo.theme].color2;
     ctx.fillText('' + subject.name, width + 30, pWidth * 0.18, pWidth - 30);
     // 绘制作品名
-    ctx.font = pWidth * 0.015 + "px serif";
+    ctx.font = pWidth * 0.02 + "px serif";
     ctx.fillStyle = THEME_STYLE[APP.globalData.deviceInfo.theme].color1;
-    ctx.fillText(subject.title, width + 30, pWidth * 0.22, pWidth - 30);
+    ctx.fillText(subject.title, width + 30, pWidth * 0.21, pWidth - 30);
+    // 绘制中段文本
+    ctx.font = pWidth * 0.015 + "px custom";
+    ctx.fillText('FINAL FANTASY XIV www.ffxivsc.cn', width + 30, pWidth * 0.24, pWidth - 30);
     // 绘制道具列表
     ctx.textAlign = "end";
+    ctx.font = pWidth * 0.02 + "px serif";
     subject.item.forEach((item, i) => {
-      ctx.fillText(item.name + (item.color ? ` / ${item.color}` : ''), pWidth - 30, pWidth * 0.35 + (i * pWidth * 0.03), pWidth - 30);
+      ctx.fillText(item.name + (item.color ? ` / ${item.color}` : ''), pWidth - 30, pWidth * 0.35 + (i * pWidth * 0.04), pWidth - 30);
     });
     // 绘制作品标签
     ctx.font = pWidth * 0.015 + "px custom";
@@ -302,7 +323,6 @@ Page({
     ctx.fillStyle = "#888";
     ctx.textAlign = "center";
     ctx.fillText('FINAL FANTASY XIV © 2010 - 2021 SQUARE ENIX CO., LTD. All Rights Reserved.该模板由光之收藏家生成', pWidth / 2, height + 30);
-
     // 绘制图片 1200 * 1200
     const IMG_DATA = subject.glamourUrls[0];
     const img = canvas.createImage();
@@ -312,6 +332,20 @@ Page({
       ctx.rect(20, 20, width, height);
       ctx.clip();
       ctx.drawImage(img, 20, 20, width, height);
+    }
+
+    // 绘制用户头像
+    const avatarImg = canvas.createImage();
+    avatarImg.src = avatar;
+    avatarImg.onload = function () {
+      // 创建图像矩形显示区
+      let avatarSize = pWidth * 0.1;
+      let startX = pWidth - 30 - avatarSize;
+      console.log("startX", startX);
+      ctx.restore();
+      ctx.rect(startX, pWidth * 0.11, avatarSize, avatarSize);
+      // ctx.clip();
+      ctx.drawImage(avatarImg, startX, pWidth * 0.11, avatarSize, avatarSize);
     }
   }
 
