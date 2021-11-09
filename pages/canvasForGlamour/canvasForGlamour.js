@@ -275,8 +275,8 @@ Page({
     ctx.fillStyle = THEME_STYLE[APP.globalData.deviceInfo.theme].color1;
     ctx.fillText(subject.title, width + 30, pWidth * 0.21, pWidth - 30);
     // 绘制中段文本
-    ctx.font = pWidth * 0.015 + "px custom";
-    ctx.fillText('FINAL FANTASY XIV www.ffxivsc.cn', width + 30, pWidth * 0.24, pWidth - 30);
+    // ctx.font = pWidth * 0.015 + "px custom";
+    // ctx.fillText('最终幻想 XIV 光之收藏家', width + 30, pWidth * 0.24, pWidth - 30);
     // 绘制道具列表
     ctx.textAlign = "end";
     ctx.font = pWidth * 0.02 + "px serif";
