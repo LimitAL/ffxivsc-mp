@@ -4,10 +4,14 @@
   width: 120px;
 }
 
-.swiper{
+.swiper {
   width: 100vw;
 }
 
 .van-dropdown-menu {
-  box-shadow: 2px 2px 2px rgba(100,101,102,.12) !important;
+  box-shadow: 2px 2px 2px rgba(100, 101, 102, 0.12) !important;
+}
+
+.navigator-icon {
+  padding: 0 5px;
 }

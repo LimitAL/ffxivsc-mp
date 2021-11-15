@@ -1,0 +1,13 @@
+<!--pages/canvasForUser/canvasForUser.wxml-->
+<view class="container flex-col flex-align-center">
+  <WB-shareButton ak="{{ appkey }}" shareData="{{ share }}" id="wb-share-button"></WB-shareButton>
+  <canvas type="2d" id="myCanvas" style="width: {{ width }}rpx; height: {{ height }}rpx"></canvas>
+  <van-share-sheet overlay="{{ false }}" show="{{ true }}" cancel-text="" options="{{ options }}" bind:select="onSelect" bind:close="onClose">
+    <view class="flex-row flex-between" slot="title">
+      <view>分享用户</view>
+      <view class="flex-row">
+      </view>
+    </view>
+  </van-share-sheet>
+  <view class="placeholder"></view>
+</view>

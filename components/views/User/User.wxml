@@ -5,17 +5,21 @@
     <view slot="left" class="flex-row flex-align-center">
       <block wx:if="{{ type === 'self' }}">
         <navigator class="user-head-action" url="/pages/settings/setting/setting">
-          <!-- <van-icon custom-class="vex-nav-icon" name="setting-o" size="20px" color="#fff" /> -->
           <text class="iconfont i-sc-setting"></text>
         </navigator>
         <navigator class="user-head-action" url="/pages/search/user/user">
-          <!-- <van-icon custom-class="vex-nav-icon" name="plus" size="20px" color="#fff" /> -->
           <text class="iconfont i-sc-adduser"></text>
         </navigator>
+        <view class="user-head-action" bind:tap="handleTapShareUser">
+          <text class="iconfont i-sc-share"></text>
+        </view>
       </block>
       <block wx:else>
         <van-icon class="user-head-action" custom-class="vex-nav-icon" name="arrow-left" size="20px" color="#fff" bind:click="handleTapReturn" />
         <van-icon class="user-head-action" custom-class="vex-nav-icon" name="/images/icon/black-list{{ blackState === 1 ? '-current' : '' }}.svg" size="20px" bind:click="handleTapBlack" wx:if="{{ forkState !== -1 }}" />
+        <view class="user-head-action" bind:tap="handleTapShareUser">
+          <text class="iconfont i-sc-share"></text>
+        </view>
       </block>
     </view>
   </van-nav-bar>
@@ -46,7 +50,10 @@
         </view>
       </view>
       <view class="user-plane-second flex-col">
-        <text class="user-plane-username">{{ name }}</text>
+        <view class="flex-row flex-between">
+          <text class="user-plane-username">{{ name }}</text>
+          <van-icon name="scan" size="24px" bind:tap="handleTapScan" wx:if="{{ type === 'self' }}" />
+        </view>
         <text class="user-plane-signature">{{ signature }}</text>
         <view class="flex-row user-plane-second-number">
           <text class="user-plane-second-value">{{ beGreatNum }}</text>

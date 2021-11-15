@@ -5,6 +5,7 @@ export class DeviceInfo {
   deviceOrientation = 'portrait'; // 屏幕方向
   windowWidth = 375; // 设备窗口宽度
   windowHeight = 750; // 设备窗口高度
+  pixelRatio = 2;
   span = 'xs'; // 栅格类型
   theme = 'light'; // 当前主题模式
 
@@ -23,6 +24,7 @@ export class DeviceInfo {
           this.deviceOrientation = e.data.deviceOrientation;
           this.windowWidth = e.data.windowWidth;
           this.windowHeight = e.data.windowHeight;
+          this.pixelRatio = e.data.pixelRatio;
           this.span = e.data.span;
           this.theme = e.data.theme;
         } else {
@@ -39,11 +41,12 @@ export class DeviceInfo {
   getSystemInfo() {
     wx.getSystemInfo({
       success: (result) => {
-        // log.info('[设备信息获取]LOG2', result);
+        log.info('[设备信息获取]LOG2', result);
         this.setDeviceInfo({
           deviceOrientation: result.deviceOrientation,
           windowWidth: result.windowWidth,
           windowHeight: result.windowHeight,
+          pixelRatio: result.pixelRatio,
           theme: result.theme
         });
       }
@@ -51,11 +54,12 @@ export class DeviceInfo {
   }
 
   // 变更设备信息，并保存到缓存内
-  setDeviceInfo({ deviceOrientation, windowWidth, windowHeight, theme }) {
+  setDeviceInfo({ deviceOrientation, windowWidth, windowHeight, pixelRatio, theme }) {
     // log.info('[设备信息获取]LOG3', deviceOrientation, this.deviceOrientation);
     this.deviceOrientation = deviceOrientation || this.deviceOrientation;
     this.windowWidth = windowWidth || this.windowWidth;
     this.windowHeight = windowHeight || this.windowHeight;
+    this.pixelRatio = pixelRatio || this.pixelRatio;
     this.span = this.getColSpan(windowWidth || this.windowWidth);
     this.theme = theme || this.theme || 'light';
     wx.setStorage({
@@ -64,6 +68,7 @@ export class DeviceInfo {
         deviceOrientation: this.deviceOrientation,
         windowWidth: this.windowWidth,
         windowHeight: this.windowHeight,
+        pixelRatio: this.pixelRatio,
         span: this.span,
         theme: this.theme,
       }
@@ -76,6 +81,7 @@ export class DeviceInfo {
       deviceOrientation: this.deviceOrientation,
       windowWidth: this.windowWidth,
       windowHeight: this.windowHeight,
+      pixelRatio: this.pixelRatio,
       theme: e.theme
     });
   }

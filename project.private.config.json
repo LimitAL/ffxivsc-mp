@@ -221,6 +221,12 @@
           "pathName": "pages/settings/version/version",
           "query": "",
           "scene": null
+        },
+        {
+          "name": "pages/canvasForUser/canvasForUser",
+          "pathName": "pages/canvasForUser/canvasForUser",
+          "query": "",
+          "scene": null
         }
       ]
     }

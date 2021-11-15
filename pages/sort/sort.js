@@ -154,5 +154,26 @@ Page({
       }
       component && component.triggerRefresh();
     }
-  }
+  },
+  
+  // 扫码
+  handleTapScan() {
+    wx.scanCode({
+      scanType: ['qrCode'],
+      onlyFromCamera: false,
+      success: res => {
+        try {
+          let user = JSON.parse(res.result);
+          wx.navigateTo({
+            url: '/pages/author/author?id=' + user.uid,
+          });
+        } catch (e) {
+          wx.showModal({
+            title: '无效的二维码',
+            showCancel: false
+          });
+        }
+      }
+    });
+  },
 })

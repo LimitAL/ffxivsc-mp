@@ -85,3 +85,30 @@ export function getImageStream(data) {
     });
   });
 }
+
+// 获取用户信息二维码（用户canvas生成）
+export function getUserQRCodeStream(uid) {
+  return new Promise((reslove, reject) => {
+    wx.request({
+      url: BASE_URL + 'user/buildUserShareQRCode',
+      data: { uid },
+      responseType: 'arraybuffer',
+      success: res => {
+        if (res.errMsg.indexOf('ok') > -1 && res.statusCode === 200) {
+          reslove(res.data);
+        } else {
+          wx.showModal({
+            content: res.data.message || res.data.error,
+            showCancel: false
+          });
+          console.log('err', res, url);
+          reject(res);
+        }
+      },
+      fail: e => {
+        console.log('err', e);
+        reject(e);
+      }
+    });
+  });
+}

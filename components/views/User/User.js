@@ -351,6 +351,49 @@ Component({
         key: field.MY_PAGE_TAB,
         data: this.data.active
       });
+    },
+    // 用户分享
+    handleTapShareUser() {
+      wx.setStorage({
+        key: field.QRCODE_TEMPLATE,
+        data: {
+          avatar: this.data.avatar,
+          beCollectionNum: this.data.beCollectionNum,
+          beGreatNum: this.data.beGreatNum,
+          collectionNum: this.data.collectionNum,
+          fansNum: this.data.fansNum,
+          forkNum: this.data.forkNum,
+          worksNum: this.data.worksNum,
+          headImageUrl: this.data.headImageUrl,
+          name: this.data.name,
+          signature: this.data.signature,
+        },
+        success: res => {
+          res.errMsg.indexOf('ok') > -1 && wx.navigateTo({
+            url: '/pages/canvasForUser/canvasForUser?uid=' + (this.properties.authorId || APP.globalData.userInfo.uid)
+          });
+        }
+      });
+    },
+    // 扫码
+    handleTapScan() {
+      wx.scanCode({
+        scanType: ['qrCode'],
+        onlyFromCamera: false,
+        success: res => {
+          try {
+            let user = JSON.parse(res.result);
+            wx.navigateTo({
+              url: '/pages/author/author?id=' + user.uid,
+            });
+          } catch (e) {
+            wx.showModal({
+              title: '无效的二维码',
+              showCancel: false
+            });
+          }
+        }
+      });
     }
   }
 })

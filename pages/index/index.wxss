@@ -20,3 +20,7 @@
 .swiper {
   width: 100vw;
 }
+
+.navigator-icon {
+  padding: 0 5px;
+}

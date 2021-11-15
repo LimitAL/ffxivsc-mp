@@ -1,0 +1,6 @@
+/* pages/canvasForUser/canvasForUser.wxss */
+.container {
+  padding-top: 10px;
+  min-height: 100%;
+  background-color: var(--backgrounc-color-secondary);
+}
