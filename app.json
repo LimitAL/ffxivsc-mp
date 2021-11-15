@@ -3,7 +3,6 @@
     "pages/index/index",
     "pages/sort/sort",
     "pages/login/login",
-    "pages/logs/logs",
     "pages/trend/trend",
     "pages/trend/list/appMsgList/appMsgList",
     "pages/trend/list/collectionsMsgList/collectionsMsgList",
