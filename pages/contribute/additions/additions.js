@@ -5,6 +5,7 @@ const APP = getApp();
 
 Page({
   data: {
+    theme: 'light',
     /* Picker */
     jobShow: false,
     jobOptions: [{
@@ -82,6 +83,12 @@ Page({
         items
       });
     }
+  },
+
+  onShow() {
+    this.setData({
+      theme: APP.globalData.deviceInfo.theme
+    });
   },
 
   // 存草稿

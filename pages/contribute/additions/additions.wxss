@@ -19,9 +19,9 @@
   top: 0;
   left: 0;
   right: 0;
-  background-color: rgba(0, 0, 0, .7);
+  background-color: rgba(0, 0, 0, 0.7);
   overflow: hidden;
-  transition: bottom .15s linear;
+  transition: bottom 0.15s linear;
 }
 
 .item-picker-layout-show {
