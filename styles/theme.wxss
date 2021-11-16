@@ -39,18 +39,16 @@ page {
   --count-down-text-color: var(--text-color);
 }
 
-
 @media (prefers-color-scheme: dark) {
-
   /* DarkMode 下的样式 start */
   page {
     --background-color: #212121;
     --background-color-secondary: #303030;
     --text-color: #fff;
     --text-color-secondary: #666;
-    --box-shadow1: 0px 0px 6px 2px rgba(150, 150, 150, .5);
-    --box-shadow2: 0px 0px 6px 2px rgba(150, 150, 150, .3);
-    --box-shadow3: 2px 2px 2px 2px rgba(150, 150, 150, .3);
+    --box-shadow1: 0px 0px 6px 2px rgba(150, 150, 150, 0.5);
+    --box-shadow2: 0px 0px 6px 2px rgba(150, 150, 150, 0.3);
+    --box-shadow3: 2px 2px 2px 2px rgba(150, 150, 150, 0.3);
     --disabled-color: rgba(185, 185, 125, 0.25);
     /* VantUI 覆盖样式 */
     --active-color: #000;
@@ -73,6 +71,11 @@ page {
     --action-sheet-item-background: var(--background-color-secondary);
     --action-sheet-cancel-padding-color: var(--background-color);
     --popup-background-color: var(--background-color);
+    --button-default-border-color: var(--background-color-secondary);
+    --button-default-color: var(--text-color);
+    --search-background-color: var(--background-color);
+    --search-action-text-color: var(--text-color-secondary);
+    --divider-border-color: var(--background-color-secondary);
   }
 
   .van-cell:after {

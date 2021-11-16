@@ -1,12 +1,10 @@
 // pages/register/password/password.js
 import { api } from "../../../utils/http";
+const APP = getApp();
 
 Page({
-
-  /**
-   * 页面的初始数据
-   */
   data: {
+    theme: 'light',
     pwd: '',
     pwdConfirm: '',
     loading: false
@@ -14,12 +12,15 @@ Page({
   email: '',
   code: '',
 
-  /**
-   * 生命周期函数--监听页面加载
-   */
   onLoad: function (options) {
     this.email = options.email;
     this.code = options.code;
+  },
+
+  onShow() {
+    this.setData({
+      theme: APP.globalData.deviceInfo.theme
+    });
   },
 
   handleSubmit() {

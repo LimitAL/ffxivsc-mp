@@ -1,5 +1,6 @@
 // pages/register/validate/validate.js
 import { api } from "../../../utils/http";
+const APP = getApp();
 
 Page({
 
@@ -7,6 +8,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    theme: 'light',
     email: '',
     loading: true
   },
@@ -20,6 +22,12 @@ Page({
       email: options.email
     });
     this.sendSms();
+  },
+
+  onShow() {
+    this.setData({
+      theme: APP.globalData.deviceInfo.theme
+    });
   },
 
   sendSms() {

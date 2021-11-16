@@ -5,6 +5,7 @@ const APP = getApp();
 
 Page({
   data: {
+    theme: 'light',
     authorId: '',
     list: [],
     type: 1,
@@ -13,9 +14,6 @@ Page({
   },
   current: 0,
 
-  /**
-   * 生命周期函数--监听页面加载
-   */
   onLoad: function (options) {
     const TYPE = parseInt(options.type);
     this.setData({
@@ -26,12 +24,14 @@ Page({
   },
 
   onShow() {
-    console.log(this.data.authorId);
     if (this.data.authorId) {
       this.getAuthorData(this.data.authorId);
     } else {
       this.getData();
     }
+    this.setData({
+      theme: APP.globalData.deviceInfo.theme
+    });
   },
 
   getData() {

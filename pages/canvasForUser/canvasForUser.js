@@ -130,15 +130,15 @@ Page({
     // 绘制数据
     ctx.font = 'normal bold ' + pWidth * 0.04 + "px serif";
     let tWidth = ctx.measureText(data.worksNum).width;
-    ctx.fillText(data.worksNum, pWidth * 0.53 - tWidth / 2, pWidth / 3.5);
+    ctx.fillText(data.worksNum, pWidth * 0.53 - tWidth / 2, pWidth / 3.2);
     tWidth = ctx.measureText(data.forkNum).width;
-    ctx.fillText(data.forkNum, pWidth * 0.53 + pWidth * 0.15 - tWidth / 2, pWidth / 3.5);
+    ctx.fillText(data.forkNum, pWidth * 0.53 + pWidth * 0.15 - tWidth / 2, pWidth / 3.2);
     tWidth = ctx.measureText(data.fansNum).width;
-    ctx.fillText(data.fansNum, pWidth * 0.53 + pWidth * 0.15 * 2 - tWidth / 2, pWidth / 3.5);
+    ctx.fillText(data.fansNum, pWidth * 0.53 + pWidth * 0.15 * 2 - tWidth / 2, pWidth / 3.2);
     ctx.font = pWidth * 0.03 + "px serif";
-    ctx.fillText('作品', pWidth * 0.5, pWidth / 3);
-    ctx.fillText('关注', pWidth * 0.5 + pWidth * 0.15, pWidth / 3);
-    ctx.fillText('粉丝', pWidth * 0.5 + pWidth * 0.15 * 2, pWidth / 3);
+    ctx.fillText('作品', pWidth * 0.5, pWidth / 2.8);
+    ctx.fillText('关注', pWidth * 0.5 + pWidth * 0.15, pWidth / 2.8);
+    ctx.fillText('粉丝', pWidth * 0.5 + pWidth * 0.15 * 2, pWidth / 2.8);
     // 绘制辅助描述文本
     ctx.font = pWidth * 0.02 + "px serif";
     ctx.fillStyle = THEME_STYLE[APP.globalData.deviceInfo.theme || 'light'].color2;
@@ -205,7 +205,7 @@ Page({
   getHeaderImage(ctx, canvas, data, cWidth) {
     let self = this;
     getImageStream({
-      url: data.headImageUrl || 'http://static.arinsinfinity.com/ffxiv/ffxivsc/H87b0eeeb4c3344d6a908bda4947f578cg.jpg',
+      url: data.headImageUrl || 'https://pic.imgdb.cn/item/614b0e032ab3f51d91bdeffc.png',
       uid: APP.globalData.userInfo.uid,
       token: APP.globalData.userInfo.token
     }).then(e => {
@@ -220,19 +220,18 @@ Page({
         ctx.beginPath();
         ctx.fillStyle = 'red';
         ctx.moveTo(0, 0);
-        ctx.lineTo(0, pWidth * 0.3)
-        ctx.arcTo(0, pWidth * 0.2, pWidth * 0.2, pWidth * 0.2, RADIU);
-        ctx.lineTo(CANVAS_WIDTH - pWidth * 0.2, pWidth * 0.2);
-        ctx.arcTo(CANVAS_WIDTH, pWidth * 0.2, CANVAS_WIDTH, pWidth * 0.3, RADIU);
+        ctx.lineTo(0, pWidth * 0.35)
+        ctx.arcTo(0, pWidth * 0.25, pWidth * 0.25, pWidth * 0.25, RADIU);
+        ctx.lineTo(CANVAS_WIDTH - pWidth * 0.25, pWidth * 0.25);
+        ctx.arcTo(CANVAS_WIDTH, pWidth * 0.25, CANVAS_WIDTH, pWidth * 0.35, RADIU);
         ctx.lineTo(CANVAS_WIDTH, 0);
         ctx.closePath();
         ctx.fillStyle = '#ccc';
         ctx.fill();
         ctx.save();
         ctx.clip();
-        ctx.drawImage(headImage, 0, 0, CANVAS_WIDTH, CANVAS_WIDTH / 16 * 5);
+        ctx.drawImage(headImage, 0, -(pWidth * 0.05), CANVAS_WIDTH, CANVAS_WIDTH / 16 * 7);
         ctx.restore();
-        // ctx.globalCompositeOperation = 'destination-over';
         ctx.beginPath();
         self.getAvatarImage(ctx, canvas, data);
       }

@@ -4,13 +4,16 @@ const APP = getApp();
 
 Page({
   data: {
+    theme: 'light',
     key: '',
     list: [],
     finished: false,
     empty: false,
   },
-  onLoad: function (options) {
-
+  onShow() {
+    this.setData({
+      theme: APP.globalData.deviceInfo.theme
+    });
   },
   onSearch(e) {
     this.setData({

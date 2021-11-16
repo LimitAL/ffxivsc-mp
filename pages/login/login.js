@@ -1,5 +1,4 @@
 import { api } from "../../utils/http";
-
 const APP = getApp();
 
 // pages/login/login.js
@@ -9,6 +8,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    theme: 'light',
     account: '',
     password: '',
     checked: false
@@ -22,6 +22,12 @@ Page({
         checked: true
       });
     }
+  },
+
+  onShow() {
+    this.setData({
+      theme: APP.globalData.deviceInfo.theme
+    });
   },
 
   handleSubmit() {

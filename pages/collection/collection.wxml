@@ -17,7 +17,7 @@
   </view>
 
   <view class="btn" wx:if="{{ !authorId }}">
-    <van-button type="info" block round bind:click="handleTapCreate">新建收藏夹</van-button>
+    <van-button type="info" block round plain="{{ theme === 'dark' }}" bind:click="handleTapCreate">新建收藏夹</van-button>
     <view class="apple-safe-bottom"></view>
   </view>
 </view>

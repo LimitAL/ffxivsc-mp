@@ -3,7 +3,7 @@
   <view class="control flex-col">
     <view class="action">
       <ffxivsc-input label="邮箱" placeholder="请输入邮箱" value="{{ email }}" max-length="{{ 100 }}" bind:input="handleEmailInput" />
-      <van-button block round class="login-btn" type="info" loading="{{ loading }}" bind:click="handleClickBtn">获取验证码
+      <van-button block round plain="{{ theme === 'dark' }}" class="login-btn" type="info" loading="{{ loading }}" bind:click="handleClickBtn">获取验证码
       </van-button>
     </view>
     <ffxivsc-protocol checked="{{ checked }}" bind:change="onProtocolChange" />

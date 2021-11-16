@@ -1,13 +1,14 @@
+// pages/selectTag/selectTag.js
 import { api } from "../../utils/http"
 const APP = getApp();
 
-// pages/selectTag/selectTag.js
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    theme: 'light',
     showCreateBtn: false,
     isSearch: false,
     key: '',
@@ -27,9 +28,6 @@ Page({
 
   hotPage: 1,
 
-  /**
-   * 生命周期函数--监听页面加载
-   */
   onLoad: function (options) {
     if (options.showBtn) {
       this.setData({ showCreateBtn: true });
@@ -39,6 +37,9 @@ Page({
 
   onShow() {
     this.getMyTags();
+    this.setData({
+      theme: APP.globalData.deviceInfo.theme
+    });
   },
 
   // 获取我创建的标签

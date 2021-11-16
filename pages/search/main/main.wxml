@@ -1,7 +1,6 @@
 <view class="wrapper">
-  <van-search placeholder="请输入搜索关键字" value="{{ key }}" bind:change="handleSearchChange" bind:search="handleSearch"
-    use-action-slot>
-    <van-button slot="action" size="small" round type="info" bind:click="handleSearch">搜索</van-button>
+  <van-search placeholder="请输入搜索关键字" background="{{ theme === 'dark' ? '#303030' : '#f2f2f2' }}" value="{{ key }}" bind:change="handleSearchChange" bind:search="handleSearch" use-action-slot>
+    <van-button slot="action" size="small" round plain="{{ theme === 'dark' }}" type="info" bind:click="handleSearch">搜索</van-button>
   </van-search>
 
   <van-empty description="在上方搜索框输入关键字搜索" image="search" wx:if="{{ globalEmpty }}"></van-empty>
@@ -15,8 +14,7 @@
         </navigator>
       </view>
       <view class="block-content flex-col">
-        <van-cell wx:for="{{ itemList }}" wx:key="itemId" title="{{ item.itemName }}" is-link center
-          url="/pages/search/glamourByItem/glamourByItem?key={{ item.itemName }}">
+        <van-cell wx:for="{{ itemList }}" wx:key="itemId" title="{{ item.itemName }}" is-link center url="/pages/search/glamourByItem/glamourByItem?key={{ item.itemName }}">
           <image slot="icon" class="item-icon" src="https://img.ffxivsc.cn/FFxivSCImage/zh/{{ item.itemName }}.png" />
         </van-cell>
         <view wx:if="{{ list.length === 0 }}" class="empty">
@@ -26,8 +24,7 @@
     </view>
 
     <ContentWrapper list="{{ glamourList }}" title="幻化" navigator="/pages/search/glamour/glamour?key={{ key }}" />
-    <ContentWrapper list="{{ chakaList }}" title="摄影" type="chaka" mkey="chakaId" idStr="chakaId" height="250rpx"
-      navigator="/pages/search/scene/scene?key={{ key }}" fit="cover" />
+    <ContentWrapper list="{{ chakaList }}" title="摄影" type="chaka" mkey="chakaId" idStr="chakaId" height="250rpx" navigator="/pages/search/scene/scene?key={{ key }}" fit="cover" />
   </view>
 </view>
 
@@ -37,10 +34,8 @@
 
     <view class="actions flex-col">
       <view class="action-search flex-row flex-between">
-        <van-button block round size="small" class="action-btn" type="primary" data-type="glamour"
-          bind:click="handleNavigator">幻化投稿</van-button>
-        <van-button block round size="small" class="action-btn" type="info" data-type="chaka"
-          bind:click="handleNavigator">摄影投稿</van-button>
+        <van-button block round size="small" class="action-btn" type="primary" data-type="glamour" bind:click="handleNavigator">幻化投稿</van-button>
+        <van-button block round size="small" class="action-btn" type="info" data-type="chaka" bind:click="handleNavigator">摄影投稿</van-button>
       </view>
       <van-button block round size="small" custom-class="action" bind:click="actionSearch">继续搜索</van-button>
     </view>

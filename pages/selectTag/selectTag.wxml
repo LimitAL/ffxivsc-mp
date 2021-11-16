@@ -1,7 +1,7 @@
 <!--pages/selectTag/selectTag.wxml-->
 <view class="flex-col">
-  <van-search value="{{ key }}" placeholder="请搜索标签关键字" use-action-slot bind:search="handleSearch" bind:change="handleKeyChange">
-    <van-button slot="action" size="small" round type="info" bind:click="handleTapSearch">搜索</van-button>
+  <van-search value="{{ key }}" background="{{ theme === 'dark' ? '#303030' : '#f2f2f2' }}" placeholder="请搜索标签关键字" use-action-slot bind:search="handleSearch" bind:change="handleKeyChange">
+    <van-button slot="action" size="small" round plain="{{ theme === 'dark' }}" type="info" bind:click="handleTapSearch">搜索</van-button>
   </van-search>
 
   <van-cell custom-class="vex-cell" use-label-slot wx:if="{{ !myEmpty }}">

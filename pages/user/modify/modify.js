@@ -21,6 +21,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    theme: 'light',
     value: '',
     loading: false,
     base: {
@@ -40,6 +41,12 @@ Page({
       base: CONTROLS[options.key],
       placeholder: APP.globalData.userInfo[options.key],
       value: APP.globalData.userInfo[options.key],
+    });
+  },
+
+  onShow() {
+    this.setData({
+      theme: APP.globalData.deviceInfo.theme
     });
   },
 

@@ -8,6 +8,7 @@ Page({
    * 页面的初始数据
    */
   data: {
+    theme: 'light',
     name: '',
     loading: false,
     isPrivate: 0,
@@ -23,6 +24,12 @@ Page({
       });
       wx.setNavigationBarTitle({ title: '编辑摄影标签' });
     }
+  },
+
+  onShow() {
+    this.setData({
+      theme: APP.globalData.deviceInfo.theme
+    });
   },
 
   handleClickBtn() {

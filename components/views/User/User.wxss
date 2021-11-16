@@ -101,7 +101,7 @@
 }
 
 .user-plane-number:not(:last-child) {
-  border-right: 1px solid #f9f9f9;
+  border-right: 1px solid var(--background-color-secondary);
 }
 
 .user-plane-number-value {

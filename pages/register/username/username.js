@@ -1,15 +1,23 @@
-import { api } from "../../../utils/http";
-
 // pages/register/email/email.js
+import { api } from "../../../utils/http";
+const APP = getApp();
+
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
+    theme: 'light',
     checked: false,
     loading: false,
     email: ''
+  },
+
+  onShow() {
+    this.setData({
+      theme: APP.globalData.deviceInfo.theme
+    });
   },
 
   // 切换协议许可状态

@@ -7,10 +7,8 @@
   <view class="control flex-col">
     <!-- <ffxivsc-input label="收藏夹名称" placeholder="请输入收藏夹名称" bind:input="handleInput" labelWidth="{{ 60 }}"
       max-length="{{ 16 }}" value="{{ value }}" /> -->
-    <van-field type="{{ base.type }}" class="field" placeholder="{{ placeholder }}" maxlength="{{ base.maxLength }}"
-      bind:change="handleInput" value="{{ value }}" autosize="{{ { maxHeight: 100, minHeight: 50 }  }}"
-      show-word-limit />
-    <van-button block round class="action-btn" type="info" bind:click="handleSubmit" loading="{{ loading }}">保存
+    <van-field type="{{ base.type }}" class="field" placeholder="{{ placeholder }}" maxlength="{{ base.maxLength }}" bind:change="handleInput" value="{{ value }}" autosize="{{ { maxHeight: 100, minHeight: 50 }  }}" show-word-limit />
+    <van-button block round class="action-btn" type="info" plain="{{ theme === 'dark' }}" bind:click="handleSubmit" loading="{{ loading }}">保存
     </van-button>
   </view>
 </ffxivsc-label-layout>

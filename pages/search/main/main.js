@@ -1,21 +1,22 @@
 // pages/search/main/main.js
-
 import { api } from "../../../utils/http";
-
 const APP = getApp();
 
 Page({
-
-  /**
-   * 页面的初始数据
-   */
   data: {
+    theme: 'light',
     numberSearchDialog: false,
     key: '',
     chakaList: [],
     glamourList: [],
     itemList: [],
     globalEmpty: true
+  },
+
+  onShow() {
+    this.setData({
+      theme: APP.globalData.deviceInfo.theme
+    });
   },
 
   handleSearch() {
