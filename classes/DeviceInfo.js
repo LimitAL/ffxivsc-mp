@@ -32,7 +32,8 @@ export class DeviceInfo {
         }
       },
       fail: err => {
-        log.warn('[设备信息获取]设备信息获取失败', err)
+        console.log(err);
+        // log.warn('[设备信息获取]设备信息获取失败', err)
       }
     });
   }
@@ -41,7 +42,7 @@ export class DeviceInfo {
   getSystemInfo() {
     wx.getSystemInfo({
       success: (result) => {
-        log.info('[设备信息获取]LOG2', result);
+        // log.info('[设备信息获取]LOG2', result);
         this.setDeviceInfo({
           deviceOrientation: result.deviceOrientation,
           windowWidth: result.windowWidth,

@@ -115,7 +115,7 @@ App({
               this.getSystemMessage();
             }).catch(e => {
               // 远程用户信息获取失败，转本地业务
-              log.info('[全局登陆]小程序标准登陆未成功1:', e.data.message);
+              // log.info('[全局登陆]小程序标准登陆未成功1:', e.data.message);
               this.resetUserInfo();
               this.isLogin = false;
               reject(e);

@@ -3,7 +3,7 @@
   <view class="dynamic-item flex-col">
     <view class="flex-row">
       <navigator url="/pages/author/author?id={{ userId }}" class="dynamic-item-avatar">
-        <image class="dynamic-item-avatar-image" src="{{ wxs.userAvatar(avatar) }}" />
+        <image class="dynamic-item-avatar-image" src="{{ wxs.userAvatar(avatar) }}" lazy-load />
       </navigator>
       <view class="dynamic-item-user flex-col">
         <text class="dynamic-item-user-name">{{ name }}</text>
@@ -14,7 +14,7 @@
     <navigator class="dynamic-item-extra flex-row"
       url="/pages/detail/detail?id={{ worksId }}&type={{ type === 0 ? 'glamour' : 'chaka' }}">
       <view class="dynamic-item-extra-image">
-        <image class="dynamic-item-extra-image-asset" src="{{ cover }}?w=375" mode="aspectFill" />
+        <image class="dynamic-item-extra-image-asset" src="{{ cover }}?w=375" mode="aspectFill" lazy-load />
       </view>
       <view class="dynamic-item-extra-wrapper flex-col">
         <text class="dynamic-item-extra-title">{{ title }}</text>

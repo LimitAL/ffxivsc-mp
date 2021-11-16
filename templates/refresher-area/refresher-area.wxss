@@ -106,4 +106,5 @@
   display: block;
   margin-bottom: 150px;
   text-align: center;
+  color: var(--text-color);
 }

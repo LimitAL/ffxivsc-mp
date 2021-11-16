@@ -5,7 +5,7 @@
     finished="{{ finished }}" empty="{{ empty }}">
     <van-cell wx:for="{{ list }}" wx:key="index" title="{{ item.name }}" label="关注了你" center
       url="/pages/author/author?id={{ item.userId }}" is-link>
-      <image slot="icon" class="image" src="{{ wxs.userAvatar(item.avatar) }}" />
+      <image slot="icon" class="image" src="{{ wxs.userAvatar(item.avatar) }}" lazy-load />
     </van-cell>
   </ffxivsc-scroll-view>
 </view>

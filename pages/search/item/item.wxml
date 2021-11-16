@@ -4,7 +4,7 @@
     empty="{{ empty }}">
     <view class="block-content flex-col">
       <van-cell wx:for="{{ list }}" wx:key="itemId" title="{{ item.itemName }}" is-link center url="/pages/search/glamourByItem/glamourByItem?key={{ item.itemName }}">
-        <image slot="icon" class="item-icon" src="https://img.ffxivsc.cn/FFxivSCImage/zh/{{ item.itemName }}.png" />
+        <image slot="icon" class="item-icon" src="https://img.ffxivsc.cn/FFxivSCImage/zh/{{ item.itemName }}.png" lazy-load />
       </van-cell>
     </view>
   </ffxivsc-scroll-view>

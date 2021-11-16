@@ -45,6 +45,10 @@ Page({
     tabs.resize();
   },
 
+  onUnload() {
+    clearTimeout();
+  },
+
   handleGetDataFork(e) {
     api({
       url: 'user/forkList',

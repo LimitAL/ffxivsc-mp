@@ -5,7 +5,7 @@
     finished="{{ finished }}" empty="{{ empty }}">
     <view class="block-content flex-row">
       <view class="content-item" wx:for="{{ list }}" wx:key="glamourId" data-id="{{ item.glamourId }}" catchtap="handleTapItem">
-        <van-image custom-class="vex-image" image-class="vex-image-class" src="{{ item.coverUrl }}?w=250" width="244rpx"
+        <van-image custom-class="vex-image" lazy-load image-class="vex-image-class" src="{{ item.coverUrl }}?w=250" width="244rpx"
           height="433.778rpx" />
         <view class="content-info-prev flex-row">
           <view hidden="{{ authorId }}">

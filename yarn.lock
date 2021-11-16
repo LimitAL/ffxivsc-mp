@@ -2,17 +2,31 @@
 # yarn lockfile v1
 
 
-"@miniprogram-component-plus/col@^1.0.0":
-  version "1.0.0"
-  resolved "https://registry.yarnpkg.com/@miniprogram-component-plus/col/-/col-1.0.0.tgz#bde72ae012a39953b5f05801b5235b259eda4e5b"
-  integrity sha512-XezIowr/9YYqp8/cGSAzJUZCXsjSXFMGkpFZfg4pmD//m+9vwln5l7B0zQHQwhWlrpk0L4w+9DRIZ6/tFBQADA==
+"@vant/weapp@^1.9.2":
+  version "1.9.2"
+  resolved "https://registry.yarnpkg.com/@vant/weapp/-/weapp-1.9.2.tgz#406174c11d3f421dbbeff995a556ce1d30629908"
+  integrity sha512-brz1JLiXZev4u6cQFyDrGX5xddOHKwKUDgfbUrpqMcpW+dliV4oXMtkDt0rRNfYcEHyfewbvW9O+aas6KJUJYw==
 
-"@miniprogram-component-plus/row@^1.0.0":
-  version "1.0.0"
-  resolved "https://registry.yarnpkg.com/@miniprogram-component-plus/row/-/row-1.0.0.tgz#236a10f3364eb0a1d631c735c95d9cd4eab52b16"
-  integrity sha512-ibXgq4nxtybQk2vhIps/0PCbkvuAah4f4DZT5srD6kzixyx8PpBWR+Xyr8sjjqbK3V3Nc24tkqMp27rbd9/d5w==
+eventemitter3@^4.0.0:
+  version "4.0.7"
+  resolved "https://registry.yarnpkg.com/eventemitter3/-/eventemitter3-4.0.7.tgz#2de9b68f6528d5644ef5c59526a1b4a07306169f"
+  integrity sha512-8guHBZCwKnFhYdHr2ysuRWErTwhoN2X8XELRlrRwpmfeY2jjuUN4taQMsULKUVo1K4DvZl+0pgfyoysHxvmvEw==
 
-"@vant/weapp@^1.7.2":
-  version "1.7.2"
-  resolved "https://registry.yarnpkg.com/@vant/weapp/-/weapp-1.7.2.tgz#fb4048f335fd946585d1f12d5a5beb52fbc91a9c"
-  integrity sha512-hI5tCJuzi1xDVpX8oP1GCBwpGHiu1+jA+9rMVggFwpF/6W6itk3Oggt3tT1nhN1WumcCwafnluBnqooOExFdDA==
+umtrack-wx@^2.7.1:
+  version "2.7.1"
+  resolved "https://registry.yarnpkg.com/umtrack-wx/-/umtrack-wx-2.7.1.tgz#e4b1460f75a65c481e4e58ee953b038a86743862"
+  integrity sha512-ZQ7N/NOWhuk521C4kPfbQTiWFryjlJiBb17OuLQz3ZgXGnYv81Zif7dzgTX0ia6u1+YCOnDQj/1jMnihW2YJxA==
+
+widget-ui@^1.0.2:
+  version "1.0.2"
+  resolved "https://registry.yarnpkg.com/widget-ui/-/widget-ui-1.0.2.tgz#d65a560b91739fbd0ea7c2f5f2d28fe4c0132470"
+  integrity sha512-gDXosr5mflJdMA1weU1A47aTsTFfMJhfA4EKgO5XFebY3eVklf80KD4GODfrjo8J2WQ+9YjL1Rd9UUmKIzhShw==
+  dependencies:
+    eventemitter3 "^4.0.0"
+
+wxml-to-canvas@^1.1.1:
+  version "1.1.1"
+  resolved "https://registry.yarnpkg.com/wxml-to-canvas/-/wxml-to-canvas-1.1.1.tgz#64771473fb1e251bdad94f8c6ffa7dd64290e7ca"
+  integrity sha512-3mDjHzujY/UgdCOXij/MnmwJYerVjwkyQHMBFBE8zh89DK7h7UTzoydWFqEBjIC0rfZM+AXl5kDh9hUcsNpSmg==
+  dependencies:
+    widget-ui "^1.0.2"
