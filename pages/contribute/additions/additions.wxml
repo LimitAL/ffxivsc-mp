@@ -1,13 +1,13 @@
 <!--pages/contribute/additions/additions.wxml-->
 <wxs module="wxs">
   module.exports = {
-    value: function (item) {
-      return item ? (
-        item.name + (
-          item.color ? (' / ' + item.color) : ''
-        )
-      ) : ''
-    }
+  value: function (item) {
+  return item ? (
+  item.name + (
+  item.color ? (' / ' + item.color) : ''
+  )
+  ) : ''
+  }
   }
 </wxs>
 <view class="wrapper flex-col">
@@ -19,8 +19,7 @@
   </view>
   <view class="block">
     <van-cell title="主手" is-link value="{{ wxs.value(items[1]) }}" data-category="1" bind:click="handleTapChangeItem" />
-    <van-cell title="副手" is-link value="{{ wxs.value(items[2]) }}" data-category="2" bind:click="handleTapChangeItem"
-      border="{{ false }}" />
+    <van-cell title="副手" is-link value="{{ wxs.value(items[2]) }}" data-category="2" bind:click="handleTapChangeItem" border="{{ false }}" />
   </view>
   <view class="block">
     <view class="block-header">搭配信息</view>
@@ -28,73 +27,55 @@
     <van-cell title="身体" is-link value="{{ wxs.value(items[4]) }}" data-category="4" bind:click="handleTapChangeItem" />
     <van-cell title="手臂" is-link value="{{ wxs.value(items[5]) }}" data-category="5" bind:click="handleTapChangeItem" />
     <van-cell title="腿部" is-link value="{{ wxs.value(items[7]) }}" data-category="7" bind:click="handleTapChangeItem" />
-    <van-cell title="脚部" is-link value="{{ wxs.value(items[8]) }}" data-category="8" bind:click="handleTapChangeItem"
-      border="{{ false }}" />
+    <van-cell title="脚部" is-link value="{{ wxs.value(items[8]) }}" data-category="8" bind:click="handleTapChangeItem" border="{{ false }}" />
   </view>
   <view class="block">
     <van-cell title="耳坠" is-link value="{{ wxs.value(items[9]) }}" data-category="9" bind:click="handleTapChangeItem" />
-    <van-cell title="项环" is-link value="{{ wxs.value(items[10]) }}" data-category="10"
-      bind:click="handleTapChangeItem" />
-    <van-cell title="手镯" is-link value="{{ wxs.value(items[11]) }}" data-category="11"
-      bind:click="handleTapChangeItem" />
-    <van-cell title="戒指" is-link value="{{ wxs.value(items[12]) }}" data-category="12"
-      bind:click="handleTapChangeItem" />
-    <van-cell title="戒指" is-link value="{{ wxs.value(items[13]) }}" data-category="13" bind:click="handleTapChangeItem"
-      border="{{ false }}" />
+    <van-cell title="项环" is-link value="{{ wxs.value(items[10]) }}" data-category="10" bind:click="handleTapChangeItem" />
+    <van-cell title="手镯" is-link value="{{ wxs.value(items[11]) }}" data-category="11" bind:click="handleTapChangeItem" />
+    <van-cell title="戒指" is-link value="{{ wxs.value(items[12]) }}" data-category="12" bind:click="handleTapChangeItem" />
+    <van-cell title="戒指" is-link value="{{ wxs.value(items[13]) }}" data-category="13" bind:click="handleTapChangeItem" border="{{ false }}" />
   </view>
   <van-goods-action>
     <block wx:if="{{ !workId }}">
-      <van-goods-action-button text="{{ draftId === 0 ? '保存到草稿' : '保存草稿修改' }}" type="primary"
-        bind:click="onClickDraftButton" plain disabled="{{ btnDisabled }}" loading="{{ draftLoading }}" />
-      <van-goods-action-button wx:if="{{ draftId === 0 }}" text="投稿" type="info" bind:click="onClickButton"
-        disabled="{{ btnDisabled }}" loading="{{ submitLoading }}" />
+      <van-goods-action-button text="{{ draftId === 0 ? '保存到草稿' : '保存草稿修改' }}" type="primary" bind:click="onClickDraftButton" plain disabled="{{ btnDisabled }}" loading="{{ draftLoading }}" />
+      <van-goods-action-button wx:if="{{ draftId === 0 }}" text="投稿" type="info" bind:click="onClickButton" disabled="{{ btnDisabled }}" loading="{{ submitLoading }}" />
     </block>
-    <van-goods-action-button wx:else text="保存编辑" type="primary" bind:click="onClickEditButton"
-      disabled="{{ btnDisabled }}" loading="{{ submitLoading }}" />
+    <van-goods-action-button wx:else text="保存编辑" type="primary" bind:click="onClickEditButton" disabled="{{ btnDisabled }}" loading="{{ submitLoading }}" />
   </van-goods-action>
   <view class="apple-safe-bottom"></view>
 </view>
 
 <!-- 角色信息选择器 - 开始 -->
 <van-popup show="{{ jobShow }}" position="bottom" bind:close="onJobPickerCancel">
-  <van-picker columns="{{ jobOptions }}" value-key="text" show-toolbar title="请选择角色职业" bind:change="onJobPickerChange"
-    bind:confirm="onJobPickerConfirm" bind:cancel="onJobPickerCancel" />
+  <van-picker columns="{{ jobOptions }}" value-key="text" show-toolbar title="请选择角色职业" bind:change="onJobPickerChange" bind:confirm="onJobPickerConfirm" bind:cancel="onJobPickerCancel" />
 </van-popup>
 
 <van-popup show="{{ raceShow }}" position="bottom" bind:close="onRacePickerCancel">
-  <van-picker columns="{{ raceOptions }}" value-key="text" show-toolbar title="请选择角色种族"
-    bind:confirm="onRacePickerConfirm" bind:cancel="onRacePickerCancel" />
+  <van-picker columns="{{ raceOptions }}" value-key="text" show-toolbar title="请选择角色种族" bind:confirm="onRacePickerConfirm" bind:cancel="onRacePickerCancel" />
 </van-popup>
 
 <van-popup show="{{ sexShow }}" position="bottom" bind:close="onSexPickerCancel">
-  <van-picker columns="{{ sexOptions }}" value-key="text" show-toolbar title="请选择角色性别" bind:confirm="onSexPickerConfirm"
-    bind:cancel="onSexPickerCancel" />
+  <van-picker columns="{{ sexOptions }}" value-key="text" show-toolbar title="请选择角色性别" bind:confirm="onSexPickerConfirm" bind:cancel="onSexPickerCancel" />
 </van-popup>
 <!-- 角色信息选择器 - 结束 -->
 
 <!-- 道具染剂选择器 - 开始 -->
-<view class="item-picker-layout {{ currentOpretion ? 'item-picker-layout-show' : 'item-picker-layout-hide' }}"
-  bindtap="handleItemPickerLayout">
+<view class="item-picker-layout {{ currentOpretion ? 'item-picker-layout-show' : 'item-picker-layout-hide' }}" bindtap="handleItemPickerLayout">
   <view class="item-picker-search flex-row" catchtap="handleItemPickerLayoutCatch">
     <view class="item-picker-search-control">
-      <van-search custom-class="vex-item-picker-search" value="{{ search.item }}" placeholder="请输入道具名称关键字"
-        bind:search="handleSearchItem" data-id="1" />
-      <van-search custom-class="vex-item-picker-search" value="{{ search.color }}" placeholder="请输入染剂名称关键字"
-        bind:search="handleSearchItem" data-id="0" />
+      <van-search custom-class="vex-item-picker-search" value="{{ search.item }}" placeholder="请输入道具名称关键字" bind:search="handleSearchItem" data-id="1" />
+      <van-search custom-class="vex-item-picker-search" value="{{ search.color }}" placeholder="请输入染剂名称关键字" bind:search="handleSearchItem" data-id="0" />
     </view>
     <view class="item-picker-search-btn">
-      <van-button class="vex-item-picker-search-btn" custom-class="vex-item-picker-search-btn" type="info"
-        bind:click="handleTapConfirm">完成
+      <van-button class="vex-item-picker-search-btn" custom-class="vex-item-picker-search-btn" type="info" bind:click="handleTapConfirm">完成
       </van-button>
     </view>
   </view>
   <scroll-view class="item-picker-scroll-view" scroll-y>
-    <van-cell wx:for="{{ list }}" wx:key="itemId" title="{{ item.itemName }}" data-name="{{ item.itemName }}"
-      data-key="{{ item.category === 0 ? 'color' : 'item' }}" bind:click="handleTapItem"
-      catchtap="handleItemPickerLayoutCatch" use-label-slot center>
+    <van-cell wx:for="{{ list }}" wx:key="itemId" title="{{ item.itemName }}" data-name="{{ item.itemName }}" data-key="{{ item.category === 0 ? 'color' : 'item' }}" bind:click="handleTapItem" catchtap="handleItemPickerLayoutCatch" use-label-slot center>
       <image slot="icon" class="item-icon" src="https://img.ffxivsc.cn/FFxivSCImage/zh/{{ item.itemName }}.png" />
-      <view slot="label" class="item-color" style="background-color: {{ item.colorCode }};"
-        wx:if="{{ item.colorCode }}"></view>
+      <view slot="label" class="item-color" style="background-color: {{ item.colorCode }};" wx:if="{{ item.colorCode }}"></view>
     </van-cell>
   </scroll-view>
 </view>

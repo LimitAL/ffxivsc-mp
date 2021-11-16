@@ -76,6 +76,7 @@ page {
     --search-background-color: var(--background-color);
     --search-action-text-color: var(--text-color-secondary);
     --divider-border-color: var(--background-color-secondary);
+    --goods-action-background-color: var(--background-color-secondary);
   }
 
   .van-cell:after {

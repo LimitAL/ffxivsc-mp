@@ -308,6 +308,13 @@ Page({
       });
       return false;
     }
+    if (this.data.raceId === 0 || this.data.sexId === 0) {
+      wx.showModal({
+        content: '需要选择有效的种族/性别',
+        showCancel: false,
+      });
+      return false;
+    }
     return true;
   },
 
@@ -373,6 +380,13 @@ Page({
 
   // 种族选择器确认
   onRacePickerConfirm(e) {
+    if (e.detail.index === 0) {
+      return wx.showModal({
+        title: '不可选择',
+        content: '请选择有效的种族',
+        showCancel: false
+      });
+    }
     this.setData({
       raceId: e.detail.index,
       raceLabel: e.detail.value
@@ -396,6 +410,13 @@ Page({
 
   // 性别选择器确认
   onSexPickerConfirm(e) {
+    if (e.detail.index === 0) {
+      return wx.showModal({
+        title: '不可使用',
+        content: '请选择有效的种族',
+        showCancel: false
+      });
+    }
     this.setData({
       sexId: e.detail.index,
       sexLabel: e.detail.value
