@@ -12,7 +12,7 @@
         empty="{{ fork.empty }}">
         <van-cell wx:for="{{ fork.list }}" wx:key="index" title="{{ item.name }}" use-label-slot center is-link
           url="/pages/author/author?id={{ item.userId }}">
-          <image slot="icon" class="image" src="{{ wxs.userAvatar(item.avatar) }}" />
+          <image slot="icon" class="image" src="{{ wxs.userAvatar(item.avatar) }}?w=200" />
           <view slot="label" class="vex-cell-value van-ellipsis">{{ item.signature }}</view>
         </van-cell>
       </ffxivsc-scroll-view>
@@ -22,7 +22,7 @@
         empty="{{ fans.empty }}">
         <van-cell wx:for="{{ fans.list }}" wx:key="index" title="{{ item.name }}" use-label-slot center is-link
           url="/pages/author/author?id={{ item.userId }}">
-          <image slot="icon" class="image" src="{{ wxs.userAvatar(item.avatar) }}" />
+          <image slot="icon" class="image" src="{{ wxs.userAvatar(item.avatar) }}?w=200" />
           <view slot="label" class="vex-cell-value van-ellipsis">{{ item.signature }}</view>
         </van-cell>
       </ffxivsc-scroll-view>
@@ -31,7 +31,7 @@
       <ffxivsc-scroll-view class="scroll-view-black" bind:onload="handleGetDataBlack" finished="{{ black.finished }}"
         empty="{{ black.empty }}">
         <van-cell wx:for="{{ black.list }}" wx:key="index" title="{{ item.name }}" center>
-          <image slot="icon" class="image" src="{{ wxs.userAvatar(item.avatar) }}" />
+          <image slot="icon" class="image" src="{{ wxs.userAvatar(item.avatar) }}?w=200" />
         </van-cell>
       </ffxivsc-scroll-view>
     </swiper-item>

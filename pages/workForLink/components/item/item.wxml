@@ -1,4 +1,4 @@
 <!--pages/workForLink/components/item/item.wxml-->
 <view class="item">
-  <image class="image" mode="aspectFill" src="{{ itemData.images.imageUrl || itemData.coverUrl }}" />
+  <image class="image" mode="aspectFill" src="{{ itemData.images.imageUrl || itemData.coverUrl }}?w=250" />
 </view>

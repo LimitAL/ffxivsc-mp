@@ -12,7 +12,7 @@
         <text wx:else>没有数据</text>
       </view>
       <view class="tag-item" wx:for="{{ myTags }}" wx:key="tagId" data-id="{{ item.tagId }}" data-name="{{ item.tag }}" bindtap="handleTapTag">
-        <image class="tag-item-image" src="{{ item.cover.imageUrl }}" mode="aspectFill" />
+        <image class="tag-item-image" src="{{ item.cover.imageUrl }}?w=250" mode="aspectFill" />
         <view class="tag-text flex-col flex-align-center">
           <text>{{ item.tag }}</text>
           <view class="flex-row">
@@ -36,7 +36,7 @@
         <van-loading vertical>加载中……</van-loading>
       </view>
       <view class="tag-item" wx:for="{{ hotTags }}" wx:key="tagId" data-id="{{ item.tagId }}" data-name="{{ item.tag }}" bindtap="handleTapTag">
-        <image class="tag-item-image" src="{{ item.cover.imageUrl }}" mode="aspectFill" />
+        <image class="tag-item-image" src="{{ item.cover.imageUrl }}?w=250" mode="aspectFill" />
         <view class="tag-text flex-col flex-align-center">
           <text>{{ item.tag }}</text>
           <view class="flex-row">
