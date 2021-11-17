@@ -145,11 +145,11 @@ App({
   getGlobalData() {
     let self = this;
     return new Promise((reslove, reject) => {
-      clearTimeout(timeout);
       if (this.globalData.userInfo.uid && !this.isLogin) {
         console.log('用户数据已存在，数据同步');
         reslove(this.globalData.userInfo);
       } else {
+        clearTimeout(timeout);
         timeout = setTimeout(() => {
           console.log('等待登陆状态更新');
           return self.getGlobalData().then(reslove).catch(reject);

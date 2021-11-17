@@ -71,8 +71,8 @@ Component({
         }, () => {
           this.scrollElement.loadingFinished();
         });
-      }).catch(() => {
-        this.scrollElement.loadErrorTrigger();
+      }).catch(e => {
+        this.scrollElement.loadErrorTrigger(e);
       });
     },
     triggerRefresh() {

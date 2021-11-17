@@ -92,8 +92,8 @@ Component({
           this.columnsPadding();
         }
         this.reloadView(e, res.data.list, res.data.isLastPage);
-      }).catch(() => {
-        this.scrollElement.loadErrorTrigger();
+      }).catch(e => {
+        this.scrollElement.loadErrorTrigger(e);
       });
     },
     // 构建视图

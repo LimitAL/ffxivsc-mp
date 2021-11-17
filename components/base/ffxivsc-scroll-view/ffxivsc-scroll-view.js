@@ -1,4 +1,5 @@
 // components/base/ffxivsc-scroll-view/ffxivsc-scroll-view.js
+import { apiError } from "../../../utils/monitor";
 const APP = getApp();
 
 Component({
@@ -111,13 +112,14 @@ Component({
         }
       });
     },
-    loadErrorTrigger() { // 加载出现错误 ! 需由上级组件主动触发
+    loadErrorTrigger(e) { // 加载出现错误 ! 需由上级组件主动触发
       this.setData({
         error: true,
         refresherTriggered: false,
         loading: false,
         _page: --this.data._page
       });
+      apiError(e);
     }
   }
 })
