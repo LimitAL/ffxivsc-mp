@@ -48,7 +48,13 @@ Component({
     },
     list: [],
     finished: false,
-    empty: false
+    empty: false,
+  },
+  scrollElement: null,
+  lifetimes: {
+    attached() {
+      this.scrollElement = this.selectComponent('.scroll-view');
+    }
   },
   methods: {
     handleGetData(e) {
@@ -63,14 +69,14 @@ Component({
           finished: this.properties.hasLastPage ? res.data.isLastPage : false,
           empty: e.detail.page === 1 && res.data.list.length === 0
         }, () => {
-          const scroll = this.selectComponent('.scroll-view');
-          scroll.loadingFinished();
+          this.scrollElement.loadingFinished();
         });
+      }).catch(() => {
+        this.scrollElement.loadErrorTrigger();
       });
     },
     triggerRefresh() {
-      const scroll = this.selectComponent('.scroll-view');
-      scroll.customRefresh();
+      this.scrollElement.customRefresh();
     },
     imageLoadError
   }

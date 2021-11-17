@@ -72,9 +72,11 @@ Component({
     finished: false,
     empty: false
   },
+  scrollElement: null,
   lifetimes: {
     attached() {
       this.columnsPadding();
+      this.scrollElement = this.selectComponent('.scroll-view');
     }
   },
   methods: {
@@ -90,6 +92,8 @@ Component({
           this.columnsPadding();
         }
         this.reloadView(e, res.data.list, res.data.isLastPage);
+      }).catch(() => {
+        this.scrollElement.loadErrorTrigger();
       });
     },
     // 构建视图
@@ -107,8 +111,7 @@ Component({
         finished: this.properties.hasLastPage ? isLastPage : false,
         empty: e.detail.page === 1 && list.length === 0
       }, () => {
-        const scroll = this.selectComponent('.scroll-view');
-        scroll.loadingFinished();
+        this.scrollElement.loadingFinished();
         callback && callback();
       });
     },
@@ -129,8 +132,7 @@ Component({
       return arr.indexOf(Math.min(...arr));
     },
     triggerRefresh() {
-      const scroll = this.selectComponent('.scroll-view');
-      scroll.customRefresh();
+      this.scrollElement.customRefresh();
     },
     imageLoadError
   }

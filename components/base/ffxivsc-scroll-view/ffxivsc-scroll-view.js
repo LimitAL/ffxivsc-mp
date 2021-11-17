@@ -26,6 +26,7 @@ Component({
     status: 0, // 控件状态 [0:等待][1:到达刷新阈值][2:刷新中]
     loading: true, // 加载状态
     refresherTriggered: false, // 下拉刷新状态 [0:等待] [1:正在下拉] [2:刷新中]
+    error: false,
     _page: 1, // 页码
     _pageSize: 20, // 每页数据量
     _total: 0, // 总数据量
@@ -99,6 +100,7 @@ Component({
       this.setData({
         status: 0,
         loading: false,
+        error: false,
         refresherTriggered: false,
         _customLoadingToast: false
       }, () => {
@@ -107,6 +109,14 @@ Component({
             scrollToElement: this.data.scrollToElementName
           });
         }
+      });
+    },
+    loadErrorTrigger() { // 加载出现错误 ! 需由上级组件主动触发
+      this.setData({
+        error: true,
+        refresherTriggered: false,
+        loading: false,
+        _page: --this.data._page
       });
     }
   }
