@@ -1,7 +1,8 @@
 import field from "../../../../configs/field";
 import { api } from "../../../../utils/http";
 import { getElemHeight } from "../../../../utils/util";
-import { imageLoadError } from '../../../../utils/monitor';
+import { apiError, imageLoadError } from '../../../../utils/monitor';
+import log from "../../../../utils/log";
 
 // pages/detail/components/DetailComponent.js
 const APP = getApp();
@@ -175,10 +176,12 @@ Component({
       }).catch(e => {
         wx.hideLoading();
         wx.showModal({
-          content: e.data.message || '接口请求失败',
+          content: e.errMsg || e.message || e.data.message || '接口请求失败',
           showCancel: false,
           success: wx.navigateBack.bind(this)
         });
+        log.error('[作品详情]接口错误', this.renderParams(id), e);
+        apiError(e);
       });
     },
     // 点赞
