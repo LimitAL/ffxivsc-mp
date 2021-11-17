@@ -77,7 +77,10 @@ page {
     --search-action-text-color: var(--text-color-secondary);
     --divider-border-color: var(--background-color-secondary);
     --goods-action-background-color: var(--background-color-secondary);
-    /* --picker-background-color: var(--background-color-secondary); */
+    --picker-background-color: var(--background-color-secondary);
+    --picker-option-selected-text-color: var(--text-color);
+    --picker-option-text-color: var(--text-color);
+    --button-plain-background-color: transparent !important;
   }
 
   .van-cell:after {
@@ -86,6 +89,19 @@ page {
 
   .van-hairline--top-bottom:after {
     border-width: 0 !important;
+  }
+
+  .van-picker__mask {
+    background-image: linear-gradient(
+        180deg,
+        hsla(0, 0%, 0%, 0.9),
+        hsla(0, 0%, 18%, 0.4)
+      ),
+      linear-gradient(0deg, hsla(0, 0%, 0%, 0.9), hsla(0, 0%, 18%, 0.4)) !important;
+  }
+
+  .action-button-index--van-goods-action-button__inner.van-button--plain {
+    background: transparent;
   }
 
   /* DarkMode 下的样式 end */

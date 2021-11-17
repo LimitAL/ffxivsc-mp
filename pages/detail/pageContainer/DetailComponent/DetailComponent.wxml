@@ -114,7 +114,7 @@
     <van-cell title="{{ item.favoriteName }}" value="{{ item.collectionNumber }}" is-link wx:for="{{ favorite }}" wx:key="favoriteId" bind:click="handleTapCollectionAction" id="{{ item.favoriteId }}"></van-cell>
   </scroll-view>
   <view class="van-popup-button">
-    <van-button round block type="info" size="small" bind:click="handleTapCreateCollection">新建收藏夹</van-button>
+    <van-button round block plain="{{ theme === 'dark' }}" type="info" size="small" bind:click="handleTapCreateCollection">新建收藏夹</van-button>
   </view>
 </van-popup>
 

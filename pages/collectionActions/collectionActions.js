@@ -1,10 +1,10 @@
 // pages/collectionActions/collectionActions.js
-
 import { api } from "../../utils/http";
 const APP = getApp();
 
 Page({
   data: {
+    theme: 'light',
     type: 1,
     value: '',
     loading: false,
@@ -21,6 +21,12 @@ Page({
       data.name = options.name;
     }
     this.setData(data);
+  },
+
+  onShow() {
+    this.setData({
+      theme: APP.globalData.deviceInfo.theme
+    });
   },
 
   handleInput(e) {

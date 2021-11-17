@@ -61,6 +61,7 @@ Component({
     }
   },
   data: {
+    theme: 'light',
     appPlatform: APP.globalData.appPlatform,
     oprationShow: false, // 投稿操作弹层
     actions: [
@@ -102,6 +103,7 @@ Component({
       const MenuBtnInfo = wx.getMenuButtonBoundingClientRect();
       this.setData({
         menuBtnBottom: MenuBtnInfo.bottom,
+        theme: APP.globalData.deviceInfo.theme
       });
     },
     detached() {
