@@ -2,7 +2,7 @@
 <view class="empty-container">
   <van-empty custom-class="vex-empty">
     <navigator url="/pages/lead/lead">
-      <van-button type="info" round custom-class="vex-empty-btn">登录 / 注册</van-button>
+      <van-button type="info" round plain="{{ theme === 'dark' }}" custom-class="vex-empty-btn">登录 / 注册</van-button>
     </navigator>
   </van-empty>
 </view>

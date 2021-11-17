@@ -1,11 +1,19 @@
 // components/views/Empty/Empty.js
+const APP = getApp();
+
 Component({
   properties: {
 
   },
   data: {
-
+    theme: 'light',
   },
-  methods: {
-  }
+  lifetimes: {
+    attached() {
+      this.setData({
+        theme: APP.globalData.deviceInfo.theme
+      });
+    }
+  },
+  methods: {}
 })

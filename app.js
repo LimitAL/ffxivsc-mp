@@ -10,6 +10,8 @@ const ENV = wx.getAccountInfoSync();
 const SYSTEM = wx.getSystemInfoSync();
 const appPlatform = SYSTEM.AppPlatform || 'wechat';
 
+let timeout = null;
+
 App({
   umengConfig: {
     appKey: '613821f43776cb0e717b458d', // 由友盟分配的APP_KEY
@@ -143,11 +145,12 @@ App({
   getGlobalData() {
     let self = this;
     return new Promise((reslove, reject) => {
+      clearTimeout(timeout);
       if (this.globalData.userInfo.uid && !this.isLogin) {
         console.log('用户数据已存在，数据同步');
         reslove(this.globalData.userInfo);
       } else {
-        setTimeout(() => {
+        timeout = setTimeout(() => {
           console.log('等待登陆状态更新');
           return self.getGlobalData().then(reslove).catch(reject);
         }, 1000);
