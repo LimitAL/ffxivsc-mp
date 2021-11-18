@@ -1,4 +1,5 @@
 // pages/user/user.js
+import log from "../../utils/log";
 const APP = getApp();
 
 Page({
@@ -42,6 +43,14 @@ Page({
       collection: true,
       tag: true,
     };
-    this.userElement.init();
+    if (this.userElement) {
+      this.userElement.init();
+    } else {
+      wx.showToast({
+        title: '关键组件未生成，请稍候再试',
+        icon: 'none'
+      });
+      log.warn('[组件加载]个人中心', '关键组件未生成：userElement');
+    }
   }
 })

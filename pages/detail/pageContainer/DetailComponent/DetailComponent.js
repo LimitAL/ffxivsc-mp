@@ -174,12 +174,16 @@ Component({
         this.checkBackContent(res.data);
       }).catch(e => {
         wx.hideLoading();
-        wx.showModal({
-          content: e.errMsg || e.message || e.data.message || '接口请求失败',
-          showCancel: false,
-          success: wx.navigateBack.bind(this)
-        });
-        log.error('[作品详情]接口错误', this.renderParams(id), e);
+        try {
+          wx.showModal({
+            content: e.errMsg || e.message || e.data.message || '接口请求失败',
+            showCancel: false,
+            success: wx.navigateBack.bind(this)
+          });
+          log.error('[作品详情]接口错误', this.renderParams(id), e);
+        } catch (err) {
+          log.error('[作品详情]接口异常捕获', e, err);
+        }
         apiError(e);
       });
     },
