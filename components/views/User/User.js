@@ -24,6 +24,7 @@ Component({
     }
   },
   data: {
+    pWidth: APP.globalData.deviceInfo.windowWidth,
     menuBtnHeight: 24,
     isFixed: false,
     active: 0,
