@@ -226,7 +226,19 @@ Page({
     // 绘制作品名
     ctx.font = "14px serif";
     ctx.fillStyle = THEME_STYLE[APP.globalData.deviceInfo.theme || 'light'].color1;
-    ctx.fillText(subject.title, pWidth - 30, 100, pWidth - 30);
+    let titleArr = [''];
+    let titleStr = subject.title.split('');
+    let r = 0; // 当前操作的行
+    do {
+      if (ctx.measureText(titleArr[r]).width > pWidth * 0.3) {
+        r++;
+        titleArr[r] = '';
+      }
+      titleArr[r] = titleArr[r] + titleStr.shift();
+    } while (titleStr.length > 0)
+    titleArr.forEach((text, index) => {
+      ctx.fillText(text, pWidth - 30, pWidth * 0.18 + pWidth * 0.05 * (index + 1), pWidth - 30);
+    });
     // 绘制用户名
     ctx.font = "8px serif";
     ctx.fillStyle = THEME_STYLE[APP.globalData.deviceInfo.theme || 'light'].color2;
@@ -237,7 +249,7 @@ Page({
     });
     let width = pWidth * 0.5;
     let height = width / 405 * 720;
-    console.log(width, height);
+    // console.log(width, height);
     // 绘制版权信息
     ctx.font = "6.8px custom";
     ctx.fillStyle = "#888";
@@ -273,7 +285,7 @@ Page({
     // 绘制作品名
     ctx.font = pWidth * 0.02 + "px serif";
     ctx.fillStyle = THEME_STYLE[APP.globalData.deviceInfo.theme].color1;
-    ctx.fillText(subject.title, width + 30, pWidth * 0.21, pWidth - 30);
+    ctx.fillText(subject.title, width + 30, pWidth * 0.23, pWidth - 30);
     // 绘制中段文本
     // ctx.font = pWidth * 0.015 + "px custom";
     // ctx.fillText('最终幻想 XIV 光之收藏家', width + 30, pWidth * 0.24, pWidth - 30);
@@ -288,6 +300,7 @@ Page({
     ctx.fillStyle = THEME_STYLE[APP.globalData.deviceInfo.theme].color2;
     ctx.fillText(subject.raceName + '-' + subject.sexName + '/' + subject.jobName, pWidth - 30, pWidth * 0.82 + 30, pWidth - 30);
     // 绘制信息区上下线条
+    ctx.strokeStyle = THEME_STYLE[APP.globalData.deviceInfo.theme].color2;
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(width + 30, 20);
