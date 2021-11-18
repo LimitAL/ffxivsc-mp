@@ -1,10 +1,9 @@
+// pages/detail/components/DetailComponent.js
 import field from "../../../../configs/field";
 import { api } from "../../../../utils/http";
 import { getElemHeight } from "../../../../utils/util";
 import { apiError, imageLoadError } from '../../../../utils/monitor';
 import log from "../../../../utils/log";
-
-// pages/detail/components/DetailComponent.js
 const APP = getApp();
 
 const URL = {
