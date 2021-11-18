@@ -1,11 +1,9 @@
 <!--pages/contribute/create/image-item/image-item.wxml-->
 <view class="shoot-image-item flex-col">
-  <view class="{{ itemData.url ? 'has-url' : 'empty-image' }}" bindtap="handleTapImage"
-    data-dragId="{{ itemData.dragId }}">
+  <view class="{{ itemData.url ? 'has-url' : 'empty-image' }}" bindtap="handleTapImage" data-dragId="{{ itemData.dragId }}">
     <van-icon name="plus" color="#dfdfdf" size="80px" />
   </view>
-  <image src="{{ itemData.url }}" class="shoot-item-img" wx:if="{{ itemData.url }}" catchtap="handlePrevImage"
-    mode="aspectFill" />
+  <image src="{{ itemData.url }}" class="shoot-item-img" wx:if="{{ itemData.url }}" catchtap="handlePrevImage" mode="aspectFill" binderror="imageUploadAfterError" />
   <!-- 封面角标 -->
   <view wx:if="{{ itemData.cover }}" class="badge">封面</view>
   <!-- 移除图片 -->

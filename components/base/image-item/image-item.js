@@ -1,4 +1,8 @@
 // pages/contribute/create/image-item/image-item.js
+
+import { imageUploadAfterError } from "../../../utils/monitor";
+
+
 Component({
   /**
    * 组件的属性列表
@@ -25,6 +29,7 @@ Component({
 
   },
   methods: {
+    imageUploadAfterError,
     handleTapImage(e) { // 点击上传/编辑资源
       const dragId = e.currentTarget.dataset.dragid;
       this.triggerEvent('click', dragId);
