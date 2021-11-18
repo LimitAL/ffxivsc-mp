@@ -242,6 +242,6 @@ App({
   },
 
   onError(e) {
-    log.warn('[全局异常捕获]', e);
+    log.error('[全局异常捕获]', e);
   },
 })
