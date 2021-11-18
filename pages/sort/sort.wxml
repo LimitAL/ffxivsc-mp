@@ -3,10 +3,10 @@
 <view class="container">
   <ffxivsc-custom-header id="ffxivsc-custom-header">
     <view slot="before" class="flex-row flex-align-center">
-      <navigator url="/pages/search/main/main">
+      <navigator url="/pages/search/main/main" class="navigator-elem">
         <van-icon custom-class="navigator-icon" name="search" size="20px"></van-icon>
       </navigator>
-      <view bind:tap="handleTapScan">
+      <view bind:tap="handleTapScan" class="navigator-elem">
         <van-icon custom-class="navigator-icon" name="scan" size="20px" />
       </view>
     </view>

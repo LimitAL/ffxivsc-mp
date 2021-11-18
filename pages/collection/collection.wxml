@@ -5,13 +5,13 @@
 
 <view class="container flex-col">
   <view class="content">
-    <van-cell icon="arrow" wx:for="{{ list }}" wx:key="favoriteId"
+    <van-cell icon="arrow" wx:for="{{ list }}" wx:key="favoriteId" center
       url="/pages/collectionContent/collectionContent?type={{ type }}&id={{ item.favoriteId }}&authorId={{ authorId }}">
       <view class="title" slot="title">
         <text>{{ item.favoriteName }}</text>
         <text class="collection-number">{{ item.collectionNumber }}</text>
       </view>
-      <van-icon slot="right-icon" name="ellipsis" catchtap="handleTapExtra"
+      <van-icon slot="right-icon" name="ellipsis" size="20px" catchtap="handleTapExtra" custom-class="vex-icon-class"
         wx:if="{{ !authorId && item.favoriteId !== 0 }}" data-index="{{ index }}" />
     </van-cell>
   </view>

@@ -15,3 +15,7 @@
 .navigator-icon {
   padding: 0 5px;
 }
+
+.navigator-elem {
+  padding: 10px 0;
+}

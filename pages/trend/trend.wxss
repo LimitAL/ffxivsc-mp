@@ -9,3 +9,7 @@
   font-size: 16px;
   text-align: center;
 }
+
+.vex-icon-class {
+  padding: 10px;
+}

@@ -1,6 +1,6 @@
 /* components/views/User/components/ContentWrapper/ContentWrapper.wxss */
 
-@import '../../../../../templates/tag-item/tag-item.wxss';
+@import "../../../../../templates/tag-item/tag-item.wxss";
 
 .main-wrapper {
   width: 100vw;
@@ -15,7 +15,7 @@
 }
 
 .block-header::before {
-  content: '';
+  content: "";
   position: absolute;
   left: 0;
   top: 0;
@@ -26,6 +26,7 @@
 }
 
 .view-more {
+  padding: 8px 0;
   color: var(--text-color-secondary);
 }
 
