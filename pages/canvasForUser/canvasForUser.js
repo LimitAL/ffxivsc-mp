@@ -32,9 +32,9 @@ Page({
     // 微博分享参数
     appkey: "489282547",
     share: {
-      title: "",
-      content: "",
-      image_url: "",
+      title: '',
+      content: '',
+      image_url: '',
       h5_url: ''
     }
   },
@@ -90,6 +90,15 @@ Page({
           this.getHeaderImage(ctx, canvas, res.data, cWidth);
           // 加载用户二维码
           this.getQRCodeString(ctx, canvas, res.data);
+          // 写入微博分享参数
+          this.setData({
+            share: {
+              title: '光之收藏家用户分享',
+              content: '分享用户 - ' + res.data.name,
+              image_url: res.data.avatar || 'https://pic.imgdb.cn/item/5d46a63a451253d178528c79.jpg',
+              h5_url: ''
+            }
+          });
         } else {
           wx.hideLoading();
           wx.showModal({
