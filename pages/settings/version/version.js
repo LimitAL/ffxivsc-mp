@@ -1,11 +1,8 @@
 // pages/settings/version/version.js
+import { onShareAppMessage, onShareTimeline } from '../../../utils/commonPageFunc';
 const APP = getApp();
 
 Page({
-
-  /**
-   * 页面的初始数据
-   */
   data: {
     version: APP.globalData.version || APP.globalData.envVersion,
     loading: false
@@ -67,6 +64,8 @@ Page({
         loading: false
       });
     });
+  },
 
-  }
+  onShareAppMessage,
+  onShareTimeline,
 })

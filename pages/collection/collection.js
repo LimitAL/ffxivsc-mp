@@ -1,4 +1,5 @@
 // pages/collection/collection.js
+import { onShareAppMessage, onShareTimeline } from "../../utils/commonPageFunc";
 import { api } from "../../utils/http";
 import Dialog from '../../miniprogram_npm/@vant/weapp/dialog/dialog';
 const APP = getApp();
@@ -121,5 +122,8 @@ Page({
     this.setData({
       show: false
     });
-  }
+  },
+
+  onShareAppMessage,
+  onShareTimeline,
 })

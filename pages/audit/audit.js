@@ -1,13 +1,10 @@
 // pages/audit/audit.js
+import { onShareAppMessage, onShareTimeline } from "../../utils/commonPageFunc";
 import { api } from "../../utils/http";
 const APP = getApp();
 const KEY_MAP = ['', 'glamour', 'chaka']
 
 Page({
-
-  /**
-   * 页面的初始数据
-   */
   data: {
     type: '',
     key: '',
@@ -45,4 +42,7 @@ Page({
       });
     });
   },
+
+  onShareAppMessage,
+  onShareTimeline,
 })

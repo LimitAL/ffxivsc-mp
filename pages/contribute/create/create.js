@@ -1,8 +1,9 @@
 // pages/contribute/create/create.js
+import { onShareAppMessage, onShareTimeline } from "../../../utils/commonPageFunc";
 import { getElemHeight } from '../../../utils/util';
 const APP = getApp();
 
-// 获取图片组件空数据结构 https://pic.imgdb.cn/item/610b8b085132923bf8058cba.png https://pic.imgdb.cn/item/611234265132923bf8427248.png https://pic.imgdb.cn/item/612c398744eaada7392a4121.png
+// 获取图片组件空数据结构 
 function getBaseImages(dragId = 0) {
   return [{
     id: 0,
@@ -128,5 +129,8 @@ Page({
       tagLabel: '', // 摄影标签文本
       images: getBaseImages(),
     });
-  }
+  },
+
+  onShareAppMessage,
+  onShareTimeline,
 })

@@ -1,4 +1,5 @@
 // pages/search/main/main.js
+import { onShareAppMessage, onShareTimeline } from '../../../utils/commonPageFunc';
 import { api } from "../../../utils/http";
 const APP = getApp();
 
@@ -73,5 +74,8 @@ Page({
     this.setData({
       key: e.detail
     })
-  }
+  },
+
+  onShareAppMessage,
+  onShareTimeline,
 })

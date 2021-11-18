@@ -1,4 +1,5 @@
 // pages/author/author.js
+import { onShareAppMessage, onShareTimeline } from "../../utils/commonPageFunc";
 Page({
   data: {
     uid: ''
@@ -18,5 +19,8 @@ Page({
     if (this.userElement) {
       this.userElement.init();
     }
-  }
+  },
+
+  onShareAppMessage,
+  onShareTimeline,
 })

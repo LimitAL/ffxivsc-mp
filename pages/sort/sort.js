@@ -1,14 +1,9 @@
 // pages/sort/sort.js
-import {
-  getElemHeight
-} from '../../utils/util';
+import { onShareAppMessage, onShareTimeline } from "../../utils/commonPageFunc";
+import { getElemHeight } from '../../utils/util';
 const APP = getApp();
 
 Page({
-
-  /**
-   * 页面的初始数据
-   */
   data: {
     uid: '',
     active: 0, // 当前激活标签
@@ -155,7 +150,7 @@ Page({
       component && component.triggerRefresh();
     }
   },
-  
+
   // 扫码
   handleTapScan() {
     wx.scanCode({
@@ -176,4 +171,7 @@ Page({
       }
     });
   },
+
+  onShareAppMessage,
+  onShareTimeline,
 })

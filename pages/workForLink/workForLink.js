@@ -1,6 +1,6 @@
 // pages/workForLink/workForLink.js
+import { onShareAppMessage, onShareTimeline } from "../../utils/commonPageFunc";
 import { api } from "../../utils/http";
-
 const APP = getApp();
 
 Page({
@@ -21,28 +21,11 @@ Page({
     loading: false
   },
 
-  /**
-   * 生命周期函数--监听页面加载
-   */
   onLoad: function (options) {
     this.setData({
       type: options.type,
       windowWidth: APP.globalData.deviceInfo.windowWidth
     })
-  },
-
-  /**
-   * 生命周期函数--监听页面初次渲染完成
-   */
-  onReady: function () {
-
-  },
-
-  /**
-   * 生命周期函数--监听页面显示
-   */
-  onShow: function () {
-
   },
 
   handleGetData(e) {
@@ -147,5 +130,8 @@ Page({
     this.setData({
       ids: e.detail.listData.map(item => item.chakaId || item.glamourId)
     });
-  }
+  },
+
+  onShareAppMessage,
+  onShareTimeline,
 })

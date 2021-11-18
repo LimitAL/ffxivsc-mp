@@ -1,4 +1,5 @@
 // pages/collectionContent/collectionContent.js
+import { onShareAppMessage, onShareTimeline } from "../../utils/commonPageFunc";
 import { api } from "../../utils/http";
 const APP = getApp();
 const KEY_MAP = ['', 'glamour', 'chaka']
@@ -66,5 +67,8 @@ Page({
   triggerRefresh() {
     const scroll = this.selectComponent('.scroll-view');
     scroll.customRefresh();
-  }
+  },
+
+  onShareAppMessage,
+  onShareTimeline,
 })

@@ -1,8 +1,7 @@
-import {
-  api
-} from "../../utils/http";
-
 // pages/activityDetail/activityDetail.js
+import { onShareAppMessage, onShareTimeline } from "../../utils/commonPageFunc";
+import { api } from "../../utils/http";
+
 const APP = getApp();
 const API_URL = [
   '',
@@ -87,5 +86,8 @@ Page({
 
   onClickLeft() {
     wx.navigateBack();
-  }
+  },
+
+  onShareAppMessage,
+  onShareTimeline,
 });

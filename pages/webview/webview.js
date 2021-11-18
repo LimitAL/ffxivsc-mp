@@ -1,4 +1,5 @@
 // pages/webview/webview.js
+import { onShareAppMessage, onShareTimeline } from "../../utils/commonPageFunc";
 const URL_MAP = {
   privacy: {
     title: '隐私协议',
@@ -17,13 +18,13 @@ Page({
     src: '',
   },
 
-  /**
-   * 生命周期函数--监听页面加载
-   */
   onLoad: function (options) {
     this.setData({
       src: URL_MAP[options.type].url,
       title: URL_MAP[options.type].title,
     });
-  }
+  },
+
+  onShareAppMessage,
+  onShareTimeline,
 });

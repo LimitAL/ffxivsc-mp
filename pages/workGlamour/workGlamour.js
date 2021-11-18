@@ -1,4 +1,5 @@
 // pages/workGlamour/workGlamour.js
+import { onShareAppMessage, onShareTimeline } from "../../utils/commonPageFunc";
 import { api } from "../../utils/http";
 const APP = getApp();
 
@@ -92,5 +93,7 @@ Page({
         url: '/pages/detail/detail?id=' + ID,
       });
     }
-  }
+  },
+  onShareAppMessage,
+  onShareTimeline,
 })

@@ -1,4 +1,5 @@
 // pages/link/chaka/index.js
+import { onShareAppMessage, onShareTimeline } from '../../../utils/commonPageFunc';
 const APP = getApp();
 
 Page({
@@ -32,4 +33,6 @@ Page({
     });
   },
 
+  onShareAppMessage,
+  onShareTimeline,
 })

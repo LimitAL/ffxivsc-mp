@@ -1,12 +1,9 @@
 // pages/register/validate/validate.js
+import { onShareAppMessage, onShareTimeline } from '../../../utils/commonPageFunc';
 import { api } from "../../../utils/http";
 const APP = getApp();
 
 Page({
-
-  /**
-   * 页面的初始数据
-   */
   data: {
     theme: 'light',
     email: '',
@@ -14,9 +11,6 @@ Page({
   },
   interval: null,
 
-  /**
-   * 生命周期函数--监听页面加载
-   */
   onLoad: function (options) {
     this.setData({
       email: options.email
@@ -59,5 +53,8 @@ Page({
     wx.navigateTo({
       url: '../password/password?email=' + this.data.email + '&code=' + e.detail,
     });
-  }
+  },
+
+  onShareAppMessage,
+  onShareTimeline,
 })

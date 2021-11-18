@@ -1,6 +1,6 @@
 // pages/settings/account/account.js
+import { onShareAppMessage, onShareTimeline } from '../../../utils/commonPageFunc';
 import { api } from "../../../utils/http";
-
 const APP = getApp();
 
 Page({
@@ -120,5 +120,8 @@ Page({
       confirmText: '知道了',
       showCancel: false
     });
-  }
+  },
+
+  onShareAppMessage,
+  onShareTimeline,
 })

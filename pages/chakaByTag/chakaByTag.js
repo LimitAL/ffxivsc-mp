@@ -1,4 +1,5 @@
 // pages/chakaByTag/chakaByTag.js
+import { onShareAppMessage, onShareTimeline } from "../../utils/commonPageFunc";
 import { api } from "../../utils/http";
 const APP = getApp();
 
@@ -144,5 +145,8 @@ Page({
     this.setData({
       show: false
     });
-  }
+  },
+
+  onShareAppMessage,
+  onShareTimeline,
 })

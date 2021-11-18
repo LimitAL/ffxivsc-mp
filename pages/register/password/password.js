@@ -1,4 +1,5 @@
 // pages/register/password/password.js
+import { onShareAppMessage, onShareTimeline } from '../../../utils/commonPageFunc';
 import { api } from "../../../utils/http";
 const APP = getApp();
 
@@ -83,4 +84,7 @@ Page({
       pwdConfirm: e.detail.value
     });
   },
+
+  onShareAppMessage,
+  onShareTimeline,
 })

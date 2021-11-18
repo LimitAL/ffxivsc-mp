@@ -1,5 +1,3 @@
-
-
 // 获取元素高度
 function getElemHeight(selector, self) {
   const query = wx.createSelectorQuery().in(self);

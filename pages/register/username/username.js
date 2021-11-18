@@ -1,12 +1,9 @@
 // pages/register/email/email.js
+import { onShareAppMessage, onShareTimeline } from '../../../utils/commonPageFunc';
 import { api } from "../../../utils/http";
 const APP = getApp();
 
 Page({
-
-  /**
-   * 页面的初始数据
-   */
   data: {
     theme: 'light',
     checked: false,
@@ -78,5 +75,8 @@ Page({
       });
       wx.hideLoading();
     });
-  }
+  },
+
+  onShareAppMessage,
+  onShareTimeline,
 })

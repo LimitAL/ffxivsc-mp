@@ -1,4 +1,5 @@
 // pages/userList/userList.js
+import { onShareAppMessage, onShareTimeline } from "../../utils/commonPageFunc";
 import { api } from "../../utils/http";
 const APP = getApp();
 
@@ -29,9 +30,6 @@ Page({
     }
   },
 
-  /**
-   * 生命周期函数--监听页面加载
-   */
   onLoad: function (options) {
     this.setData({
       page: parseInt(options.page),
@@ -118,5 +116,8 @@ Page({
   handleSwiperChange(e) {
     this.onTabChange({ detail: { name: e.detail.current + 1 } });
   },
+
+  onShareAppMessage,
+  onShareTimeline,
 
 })

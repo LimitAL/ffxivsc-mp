@@ -1,4 +1,5 @@
 // index.js
+import { onShareAppMessage, onShareTimeline } from "../../utils/commonPageFunc";
 import { getElemHeight } from '../../utils/util';
 const APP = getApp();
 
@@ -101,5 +102,8 @@ Page({
       resizable: res.deviceOrientation === 'portrait' ? 0 : 1,
       span: APP.globalData.deviceInfo.span
     });
-  }
+  },
+
+  onShareAppMessage,
+  onShareTimeline,
 })

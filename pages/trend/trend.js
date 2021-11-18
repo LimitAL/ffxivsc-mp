@@ -1,7 +1,6 @@
 // pages/trend/trend.js
-import {
-  getElemHeight
-} from '../../utils/util';
+import { onShareAppMessage, onShareTimeline } from "../../utils/commonPageFunc";
+import { getElemHeight } from '../../utils/util';
 const APP = getApp();
 
 Page({
@@ -51,5 +50,8 @@ Page({
       title: '暂时不存在的功能……',
       icon: 'none'
     });
-  }
+  },
+
+  onShareAppMessage,
+  onShareTimeline,
 })

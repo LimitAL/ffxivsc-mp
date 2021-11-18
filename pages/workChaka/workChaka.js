@@ -1,4 +1,5 @@
 // pages/workChaka/workChaka.js
+import { onShareAppMessage, onShareTimeline } from "../../utils/commonPageFunc";
 import { api } from "../../utils/http";
 const APP = getApp();
 
@@ -89,5 +90,8 @@ Page({
         url: '/pages/detail/detail?id=' + ID + '&type=chaka',
       })
     }
-  }
+  },
+
+  onShareAppMessage,
+  onShareTimeline,
 })

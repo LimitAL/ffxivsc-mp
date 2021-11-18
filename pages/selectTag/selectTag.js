@@ -1,5 +1,6 @@
 // pages/selectTag/selectTag.js
-import { api } from "../../utils/http"
+import { onShareAppMessage, onShareTimeline } from "../../utils/commonPageFunc";
+import { api } from "../../utils/http";
 const APP = getApp();
 
 Page({
@@ -150,5 +151,8 @@ Page({
     wx.navigateTo({
       url: '/pages/createChakaTag/createChakaTag'
     });
-  }
+  },
+
+  onShareAppMessage,
+  onShareTimeline,
 })

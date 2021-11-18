@@ -1,6 +1,7 @@
+// pages/settings/mobile/mobile.js
+import { onShareAppMessage, onShareTimeline } from '../../../utils/commonPageFunc';
 import { api } from "../../../utils/http";
 
-// pages/settings/mobile/mobile.js
 const APP = getApp();
 
 Page({
@@ -14,7 +15,6 @@ Page({
   },
   interval: null,
   onLoad: function (options) {
-    // console.log(APP.globalData.userInfo);
     this.setData({
       type: options.type,
       value: APP.globalData.userInfo[options.type]
@@ -139,5 +139,8 @@ Page({
     wx.navigateBack({
       delta: 2,
     });
-  }
+  },
+
+  onShareAppMessage,
+  onShareTimeline,
 })

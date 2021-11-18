@@ -1,4 +1,5 @@
 // pages/user/user.js
+import { onShareAppMessage, onShareTimeline } from "../../utils/commonPageFunc";
 import log from "../../utils/log";
 const APP = getApp();
 
@@ -52,5 +53,8 @@ Page({
       });
       log.warn('[组件加载]个人中心', '关键组件未生成：userElement');
     }
-  }
+  },
+
+  onShareAppMessage,
+  onShareTimeline,
 })

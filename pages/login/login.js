@@ -1,12 +1,9 @@
+// pages/login/login.js
+import { onShareAppMessage, onShareTimeline } from "../../utils/commonPageFunc";
 import { api } from "../../utils/http";
 const APP = getApp();
 
-// pages/login/login.js
 Page({
-
-  /**
-   * 页面的初始数据
-   */
   data: {
     theme: 'light',
     account: '',
@@ -74,5 +71,8 @@ Page({
     this.setData({
       password: e.detail.value
     });
-  }
+  },
+
+  onShareAppMessage,
+  onShareTimeline,
 })
