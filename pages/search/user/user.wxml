@@ -1,7 +1,7 @@
 <!--pages/search/user/user.wxml-->
 <wxs src="../../../utils/utils.wxs" module="utils" />
 <view class="wrapper">
-  <van-search value="{{ key }}" background="{{ theme === 'dark' ? '#303030' : '#f2f2f2' }}" placeholder="请输入搜索关键词" show-action bind:search="onSearch" bind:cancel="onCancel" />
+  <van-search value="{{ key }}" background="{{ theme === 'dark' ? '#333' : '#fff' }}" placeholder="请输入搜索关键词" show-action bind:search="onSearch" bind:cancel="onCancel" />
   <ffxivsc-scroll-view class="scroll-view" headHeight="{{ 54 }}" bind:onload="handleGetData" finished="{{ finished }}" empty="{{ empty }}" immediateLoad="{{ false }}">
     <view class="block-content flex-col">
       <van-cell wx:for="{{ list }}" wx:key="uid" title="{{ item.name }}" label="{{ item.signature }}" is-link center url="/pages/author/author?id={{ item.uid }}">

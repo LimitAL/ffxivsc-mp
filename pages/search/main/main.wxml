@@ -1,5 +1,5 @@
 <view class="wrapper">
-  <van-search placeholder="请输入搜索关键字" background="{{ theme === 'dark' ? '#303030' : '#f2f2f2' }}" value="{{ key }}" bind:change="handleSearchChange" bind:search="handleSearch" use-action-slot>
+  <van-search placeholder="请输入搜索关键字" background="{{ theme === 'dark' ? '#333' : '#fff' }}" value="{{ key }}" bind:change="handleSearchChange" bind:search="handleSearch" use-action-slot>
     <van-button slot="action" size="small" round plain="{{ theme === 'dark' }}" type="info" bind:click="handleSearch">搜索</van-button>
   </van-search>
 
