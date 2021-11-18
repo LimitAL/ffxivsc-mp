@@ -17,7 +17,7 @@
       <view class="popup-left flex-col" id="popup-area">
         <!-- 特殊标签 -->
         <!-- 置顶标记 -->
-        <view class="popup-left-flag flex-row flex-align-center" wx:if="{{ data.isTop === 1 }}">
+        <view class="popup-left-flag flex-row flex-align-center" wx:if="{{ data.isTop === 1 && data.forkStatus === -1 }}">
           <van-icon class="popup-left-flag-icon" name="flag-o" size="16px" />
           <text>已置顶</text>
         </view>
@@ -61,7 +61,7 @@
     <!-- 悬浮框 - 道具  -->
     <view class="popup-items flex-col flex-align-center" hidden="{{ popupHeight === 0 }}" style="top:  {{ position === 0 ? (windowHeight + popupHeight + bottom) : (windowHeight - positonHeight) }}px">
       <scroll-view class="popup-scroll-view" style="height: {{ windowHeight - (popupHeight + menuBtnBottom + 50)}}px;" scroll-y>
-        <van-cell class="item-cell" custom-class="vex-cell-class" wx:for="{{ data.item }}" wx:key="category" title="{{ item.name }}" value="{{ item.label }}" data-index="{{ index }}" is-link center use-label-slot bind:click="handleClickItem">
+        <van-cell class="item-cell" custom-class="vex-cell-class" wx:for="{{ data.item }}" wx:key="category" title="{{ item.name }}" value="{{ item.label }}" data-index="{{ index }}" is-link center use-label-slot title-class="vex-cell-title-class" value-class="vex-cell-value-class" bind:click="handleClickItem">
           <image slot="icon" class="item-icon" src="https://img.ffxivsc.cn/FFxivSCImage/zh/{{ item.name }}.png" lazy-load />
           <view slot="label" class="flex-row flex-align-center" wx:if="{{ item.color }}">
             <view class="color" style="background-color: {{ item.colorCode }};"></view>

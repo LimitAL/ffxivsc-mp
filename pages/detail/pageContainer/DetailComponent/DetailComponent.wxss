@@ -263,3 +263,13 @@
   width: 80px;
   height: 80px;
 }
+
+.vex-cell-title-class {
+  flex: auto;
+  flex-grow: 1;
+}
+
+.vex-cell-value-class {
+  flex: auto;
+  flex-shrink: 1;
+}
