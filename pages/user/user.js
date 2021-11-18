@@ -23,6 +23,7 @@ Page({
       this.isLoad = false;
     }).catch(e => {
       console.log('fail', e);
+      this.isLoad = false;
     });
   },
   onShow: function () {

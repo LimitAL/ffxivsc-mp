@@ -61,6 +61,7 @@ Component({
     }
   },
   data: {
+    isSelf: false,
     theme: 'light',
     appPlatform: APP.globalData.appPlatform,
     oprationShow: false, // 投稿操作弹层
@@ -537,7 +538,6 @@ Component({
     },
     // 新建收藏夹
     handleTapCreateCollection() {
-      console.log('handleTapCreateCollection');
       wx.navigateTo({
         url: '/pages/collectionActions/collectionActions?type=' + (this.properties.type === 'glamour' ? 1 : 2)
       });

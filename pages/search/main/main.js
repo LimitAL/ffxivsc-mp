@@ -76,6 +76,12 @@ Page({
     })
   },
 
+  handleCloseDirectDialog() {
+    this.setData({
+      numberSearchDialog: false
+    });
+  },
+
   onShareAppMessage,
   onShareTimeline,
 })

@@ -24,6 +24,7 @@ page {
   --tabs-nav-background-color: #fff;
   --tab-active-text-color: #333;
   --button-plain-background-color: transparent;
+  --button-default-border-color: var(--background-color-secondary);
   --dropdown-menu-height: 40px;
   --dropdown-menu-title-font-size: 12px;
   --dropdown-menu-title-active-text-color: var(--primary-color);

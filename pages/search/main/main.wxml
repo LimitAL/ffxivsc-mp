@@ -28,16 +28,16 @@
   </view>
 </view>
 
-<van-dialog id="van-dialog" show="{{ numberSearchDialog }}" use-slot show-confirm-button="{{ false }}">
+<van-dialog id="van-dialog" show="{{ numberSearchDialog }}" use-slot close-on-click-overlay show-confirm-button="{{ false }}" bind:close="handleCloseDirectDialog">
   <view class="dialog-content flex-col">
     <text>是否要前往ID为{{ key }}的投稿？</text>
 
     <view class="actions flex-col">
       <view class="action-search flex-row flex-between">
-        <van-button block round size="small" class="action-btn" type="primary" data-type="glamour" bind:click="handleNavigator">幻化投稿</van-button>
-        <van-button block round size="small" class="action-btn" type="info" data-type="chaka" bind:click="handleNavigator">摄影投稿</van-button>
+        <van-button block round plain="{{ theme === 'dark' }}" size="small" class="action-btn" type="primary" data-type="glamour" bind:click="handleNavigator">幻化投稿</van-button>
+        <van-button block round plain="{{ theme === 'dark' }}" size="small" class="action-btn" type="info" data-type="chaka" bind:click="handleNavigator">摄影投稿</van-button>
       </view>
-      <van-button block round size="small" custom-class="action" bind:click="actionSearch">继续搜索</van-button>
+      <van-button block round plain="{{ theme === 'dark' }}" size="small" custom-class="action" bind:click="actionSearch">继续搜索</van-button>
     </view>
   </view>
 </van-dialog>
