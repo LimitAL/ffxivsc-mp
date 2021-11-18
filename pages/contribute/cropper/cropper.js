@@ -1,5 +1,4 @@
 import { upload } from '../../../utils/http';
-import { imageUploadError } from '../../../utils/monitor';
 const APP = getApp();
 const RATIO_MAP = []
 
@@ -126,7 +125,6 @@ Page({
             }
           }
         });
-        imageUploadError(err);
       } else {
         wx.showModal({
           content: err.message || err.errMsg || err.data.message,

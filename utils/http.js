@@ -1,5 +1,4 @@
-import log from "./log";
-import { imageUploadError } from "./monitor";
+import { imageUploadError, imageStreamError } from "./monitor";
 
 // const BASE_URL = 'https://test.app.ffxivsc.cn/';
 const BASE_URL = 'https://app.ffxivsc.cn/';
@@ -56,13 +55,17 @@ export function upload({ uid, file, type, zone, token }) {
             reslove(DATA);
           } else {
             reject(DATA);
+            imageUploadError(res);
           }
         } else {
           reject(res);
           imageUploadError(res, 10);
         }
       },
-      fail: reject
+      fail: e => {
+        imageUploadError(e);
+        reject(e);
+      }
     });
   });
 }
@@ -82,13 +85,13 @@ export function getImageStream(data) {
             content: res.data.message || res.data.error,
             showCancel: false
           });
-          console.log('err', res, url);
           reject(res);
+          imageStreamError(res);
         }
       },
       fail: e => {
-        console.log('err', e);
         reject(e);
+        imageStreamError(e);
       }
     });
   });

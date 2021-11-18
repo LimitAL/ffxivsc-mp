@@ -23,3 +23,9 @@ export function imageUploadAfterError(e) {
   wx.reportMonitor('3', 1);
   log.error('[监控]作品投稿图片上传加载异常', e)
 }
+
+// 获取图片二进制流数据
+export function imageStreamError(e) {
+  wx.reportMonitor('4', 1);
+  log.error('[监控]获取图片二进制流数据', e)
+}
