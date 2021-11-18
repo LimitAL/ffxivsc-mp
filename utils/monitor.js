@@ -13,8 +13,8 @@ export function apiError(e) {
 }
 
 // 作品投稿图片上传异常
-export function imageUploadError(e) {
-  wx.reportMonitor('2', 1);
+export function imageUploadError(e, p = 1) {
+  wx.reportMonitor('2', p);
   log.warn('[监控]作品投稿图片上传异常', e)
 }
 

@@ -128,9 +128,8 @@ Page({
         });
         imageUploadError(err);
       } else {
-        // console.log(e);
         wx.showModal({
-          content: e.message || e.data.message || e.errMsg,
+          content: err.message || err.errMsg || err.data.message,
           showCancel: false,
           success: () => {
             wx.navigateBack();

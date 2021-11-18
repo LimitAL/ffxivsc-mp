@@ -73,6 +73,7 @@ page {
     --popup-background-color: var(--background-color);
     --button-default-border-color: var(--background-color-secondary);
     --button-default-color: var(--text-color);
+    --button-default-background-color: var(--background-color-secondary);
     --search-background-color: var(--background-color);
     --search-action-text-color: var(--text-color-secondary);
     --divider-border-color: var(--background-color-secondary);

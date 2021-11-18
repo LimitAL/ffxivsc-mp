@@ -164,7 +164,7 @@ Page({
                 });
                 wx.navigateBack();
               }).catch(e => {
-                console.error(e);
+                console.log(e);
                 wx.hideLoading();
                 wx.showModal({
                   title: '上传失败',

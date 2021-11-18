@@ -8,7 +8,7 @@
 .clip-box {
   box-sizing: border-box;
   position: absolute;
-  border: 2px solid rgba(0, 0, 0, 0.35);
+  border: 2px solid var(--text-color);
   pointer-events: none;
 }
 

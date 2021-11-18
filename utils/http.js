@@ -1,3 +1,6 @@
+import log from "./log";
+import { imageUploadError } from "./monitor";
+
 // const BASE_URL = 'https://test.app.ffxivsc.cn/';
 const BASE_URL = 'https://app.ffxivsc.cn/';
 let showErrorModal = false;
@@ -47,11 +50,16 @@ export function upload({ uid, file, type, zone, token }) {
       name: 'file',
       formData: { uid, type, zone, token },
       success: res => {
-        const DATA = typeof res.data === 'string' ? JSON.parse(res.data) : res.data;
-        if (DATA.status === 1) {
-          reslove(DATA);
+        if (res.statusCode === 200) {
+          const DATA = typeof res.data === 'string' ? JSON.parse(res.data) : res.data;
+          if (DATA.status === 1) {
+            reslove(DATA);
+          } else {
+            reject(DATA);
+          }
         } else {
-          reject(DATA);
+          reject(res);
+          imageUploadError(res, 10);
         }
       },
       fail: reject
