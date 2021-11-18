@@ -1,5 +1,6 @@
 // pages/trend/trend.js
 import { onShareAppMessage, onShareTimeline } from "../../utils/commonPageFunc";
+import { api } from "../../utils/http";
 import { getElemHeight } from '../../utils/util';
 const APP = getApp();
 
@@ -13,6 +14,7 @@ Page({
     resizableRPX: true, // RPX兼容模式
     span: 'xs', // 栅格类型
   },
+  messageElement: null,
   onShow: function () {
     this.setData({
       uid: APP.globalData.userInfo.uid
@@ -32,7 +34,8 @@ Page({
           span: APP.globalData.deviceInfo.span
         });
       });
-      this.selectComponent('#message').getData();
+      this.messageElement = this.selectComponent('#message');
+      this.messageElement.getData();
     }
   },
   // Tabs切换
@@ -46,9 +49,23 @@ Page({
   },
   // 清空已读消息
   handleClickClear() {
-    wx.showToast({
-      title: '暂时不存在的功能……',
-      icon: 'none'
+    wx.showLoading({
+      title: '正在处理',
+    });
+    api({
+      url: 'message/clearMessage',
+      data: {
+        uid: APP.globalData.userInfo.uid,
+        token: APP.globalData.userInfo.token,
+      }
+    }).then(res => {
+      wx.showToast({
+        title: res.message,
+        icon: 'none'
+      });
+      this.messageElement.getData();
+    }).catch(() => {
+      wx.hideLoading();
     });
   },
 
