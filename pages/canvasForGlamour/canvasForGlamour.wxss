@@ -17,11 +17,12 @@
   padding-top: 20px;
   padding-bottom: 200px;
   background-color: var(--background-color-secondary);
-  font-family: 'custom';
+  font-family: "custom";
 }
 
 .template-item {
   padding: 2px 8px;
+  color: var(--text-color-secondary);
 }
 
 .template-item-selected {

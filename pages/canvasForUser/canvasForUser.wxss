@@ -22,6 +22,7 @@
 
 .template-item {
   padding: 2px 8px;
+  color: var(--text-color-secondary);
 }
 
 .template-item-selected {
