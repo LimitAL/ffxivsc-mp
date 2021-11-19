@@ -1,5 +1,6 @@
 // pages/index/components/Glamour/Glamour.js
 import { api } from '../../../utils/http.js';
+import { spanValue } from '../../../configs/settings';
 import { imageLoadError } from '../../../utils/monitor';
 const APP = getApp();
 
@@ -39,13 +40,8 @@ Component({
     }
   },
   data: {
-    spanValue: {
-      xs: 12,
-      sm: 8,
-      md: 6,
-      lg: 4,
-      xl: 4,
-    },
+    envVersion: APP.globalData.envVersion,
+    spanValue,
     list: [],
     finished: false,
     empty: false,
@@ -64,8 +60,10 @@ Component({
           uid: APP.globalData.userInfo.uid
         }, e.detail, this.properties.extraData)
       }).then(res => {
+        const LIST = res.data.list;
+        this.data.envVersion === 'release' && LIST.push(null);
         this.setData({
-          list: e.detail.page === 1 ? res.data.list : this.data.list.concat(res.data.list),
+          list: e.detail.page === 1 ? LIST : this.data.list.concat(LIST),
           finished: this.properties.hasLastPage ? res.data.isLastPage : false,
           empty: e.detail.page === 1 && res.data.list.length === 0
         }, () => {

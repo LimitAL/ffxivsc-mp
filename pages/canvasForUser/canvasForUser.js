@@ -28,6 +28,7 @@ Page({
       { name: '朋友圈', icon: 'wechat-moments', openType: 'share' },
       { name: '微博', icon: 'weibo' },
       { name: '保存到本地', icon: 'poster' },
+      { name: '图片分享', icon: 'link' },
     ],
     // 微博分享参数
     appkey: "489282547",
@@ -257,17 +258,29 @@ Page({
       this.selectComponent('#wb-share-button').click();
       break;
     case 3:
-      wx.canvasToTempFilePath({
-        canvas: this.canvas,
-        success: res => {
-          wx.saveImageToPhotosAlbum({
-            filePath: res.tempFilePath
-          });
-        }
+      this.canvasToTempFilePath(res => {
+        wx.saveImageToPhotosAlbum({
+          filePath: res.tempFilePath
+        });
+      });
+      break;
+    case 4:
+      this.canvasToTempFilePath(res => {
+        wx.showShareImageMenu({
+          path: res.tempFilePath,
+        });
       });
       break;
     default:
+      console.error('意外的分享OPTIOINS');
     }
+  },
+
+  canvasToTempFilePath(cb) {
+    wx.canvasToTempFilePath({
+      canvas: this.canvas,
+      success: cb
+    });
   },
 
   // 转发

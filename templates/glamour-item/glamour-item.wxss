@@ -51,3 +51,11 @@
 .template-glamour-item-info-collection {
   color: #df333e;
 }
+
+.ad-container {
+  overflow: hidden;
+}
+
+.template-glamour-item-ad {
+  background-color: var(--background-color);
+}

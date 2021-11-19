@@ -5,18 +5,23 @@
 <view class="wrapper">
   <ffxivsc-scroll-view wx:if="{{ ready && type > 0 }}" class="scroll-view" headHeight="{{ headHeight }}" bind:onload="handleGetData" finished="{{ finished }}" empty="{{ empty }}">
     <view class="block-content flex-row">
-      <navigator class="content-item" wx:for="{{ list }}" wx:key="chakaId" url="/pages/detail/detail?id={{ item.chakaId || item.glamourId }}&type={{ type === 1 ? 'glamour' : 'chaka' }}">
-        <van-image custom-class="vex-image" image-class="vex-image-class" src="{{ item.coverUrl || item.images.imageUrl }}?w=250" fit="{{ type === 1 ? 'fill' : 'cover' }}" width="244rpx" height="{{ type === 1 ? '433.778rpx' : '244rpx' }}" lazy-load />
-        <view class="content-info flex-row">
-          <view class="flex-row flex-align-center">
-            <van-icon size="18px" name="like-o" />
-            <text>{{ item.collectionNum || item.collectionNumber || 0 }}</text>
+      <block wx:for="{{ list }}" wx:key="chakaId">
+        <navigator class="content-item" url="/pages/detail/detail?id={{ item.chakaId || item.glamourId }}&type={{ type === 1 ? 'glamour' : 'chaka' }}" wx:if="{{ item }}">
+          <van-image custom-class="vex-image" image-class="vex-image-class" src="{{ item.coverUrl || item.images.imageUrl }}?w=250" fit="{{ type === 1 ? 'fill' : 'cover' }}" width="244rpx" height="{{ type === 1 ? '433.778rpx' : '244rpx' }}" lazy-load />
+          <view class="content-info flex-row">
+            <view class="flex-row flex-align-center">
+              <van-icon size="18px" name="like-o" />
+              <text>{{ item.collectionNum || item.collectionNumber || 0 }}</text>
+            </view>
+            <view wx:if="{{ item.isVisible !== 1 }}">
+              <!-- <van-icon size="18px" name="clock-o" /> -->
+            </view>
           </view>
-          <view wx:if="{{ item.isVisible !== 1 }}">
-            <!-- <van-icon size="18px" name="clock-o" /> -->
-          </view>
+        </navigator>
+        <view class="content-item-ad" wx:else>
+          <ad-custom unit-id="adunit-d87226e9467ebf1b"></ad-custom>
         </view>
-      </navigator>
+      </block>
     </view>
   </ffxivsc-scroll-view>
 </view>

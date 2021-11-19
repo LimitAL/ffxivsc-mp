@@ -31,3 +31,7 @@
 .content-info {
   bottom: 4px;
 }
+
+.content-item-ad {
+  width: 244rpx;
+}

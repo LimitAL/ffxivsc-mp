@@ -1,12 +1,12 @@
 <!--pages/index/components/Scene/Scene.wxml-->
 <import src="/templates/scene-item/scene-item.wxml" />
 <view class="contianer">
-  <ffxivsc-scroll-view class="scroll-view" headHeight="{{ headHeight }}" bind:onload="handleGetData"
-    finished="{{ finished }}" empty="{{ empty }}">
+  <ffxivsc-scroll-view class="scroll-view" headHeight="{{ headHeight }}" bind:onload="handleGetData" finished="{{ finished }}" empty="{{ empty }}" page-size="{{ envVersion === 'release' ? 15 : 16 }}">
     <van-row>
       <van-col class="scroll-item" wx:for="{{ list }}" wx:key="index" span="{{ spanValue[span] }}">
         <van-col span="24" wx:for="{{ item }}" wx:key="index">
-          <template is="scene-item" data="{{ resizableRPX, ...item }}" />
+          <template is="scene-item" data="{{ resizableRPX, ...item }}" wx:if="{{ item !== null }}" />
+          <template is="scene-item-ad" wx:else />
         </van-col>
       </van-col>
     </van-row>

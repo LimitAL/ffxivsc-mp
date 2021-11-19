@@ -19,3 +19,11 @@
     </view>
   </navigator>
 </template>
+
+<template name="scene-item-ad">
+  <view class="template-glamour-wrapper ad-container">
+    <view class="template-glamour-item">
+      <ad-custom unit-id="adunit-f3934416b6ab46dd"></ad-custom>
+    </view>
+  </view>
+</template>

@@ -19,6 +19,10 @@ Component({
     immediateLoad: { // 是否在插入页面时立即出发一次load事件
       type: Boolean,
       value: true
+    },
+    pageSize: { // 每页数据量
+      type: Number,
+      value: 20
     }
   },
   data: {
@@ -29,7 +33,6 @@ Component({
     refresherTriggered: false, // 下拉刷新状态 [0:等待] [1:正在下拉] [2:刷新中]
     error: false,
     _page: 1, // 页码
-    _pageSize: 20, // 每页数据量
     _total: 0, // 总数据量
     _customLoadingToast: false,
     scrollToElementName: '',
@@ -43,7 +46,7 @@ Component({
       if (this.properties.immediateLoad) {
         this.triggerEvent('onload', {
           page: this.data._page,
-          pageSize: this.data._pageSize
+          pageSize: this.properties.pageSize
         });
       } else {
         this.setData({ loading: false });
@@ -59,7 +62,7 @@ Component({
         });
         this.triggerEvent('onload', {
           page: this.data._page,
-          pageSize: this.data._pageSize
+          pageSize: this.properties.pageSize
         });
       }
     },
@@ -76,7 +79,7 @@ Component({
       });
       this.triggerEvent('onload', {
         page: this.data._page,
-        pageSize: this.data._pageSize
+        pageSize: this.properties.pageSize
       });
     },
     customRefresh() { // 自定义刷新触发 ！需由上级组件触发
@@ -90,7 +93,7 @@ Component({
       });
       this.triggerEvent('onload', {
         page: this.data._page,
-        pageSize: this.data._pageSize
+        pageSize: this.properties.pageSize
       });
     },
     loadingFinished() { // 加载结束 ! 需由上级组件主动触发

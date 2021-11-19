@@ -1,5 +1,6 @@
 // pages/index/components/Scene/Scene.js
 import { api } from '../../../utils/http.js';
+import { spanValue } from '../../../configs/settings';
 import { imageLoadError } from '../../../utils/monitor';
 const APP = getApp();
 
@@ -57,13 +58,8 @@ Component({
     }
   },
   data: {
-    spanValue: {
-      xs: 12,
-      sm: 8,
-      md: 6,
-      lg: 4,
-      xl: 4,
-    },
+    envVersion: APP.globalData.envVersion,
+    spanValue,
     list: [
       [], // 第一列
       [], //第二列
@@ -105,6 +101,11 @@ Component({
         LIST[CURRENT].push(item);
         HEIGHTS[CURRENT] += item[this.properties.imageKey] ? item[this.properties.imageKey].imageHeight : 720;
       });
+      if (this.data.envVersion === 'release') {
+        const CURRENT = this.getMinPosition(HEIGHTS);
+        LIST[CURRENT].push(null);
+        HEIGHTS[CURRENT] += 720;
+      }
       this.setData({
         list: LIST,
         heights: HEIGHTS,
