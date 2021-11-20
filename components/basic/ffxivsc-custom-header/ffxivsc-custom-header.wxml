@@ -1,7 +1,7 @@
 <!--components/basic/ffxivsc-custom-header/ffxivsc-custom-header.wxml  height: {{ menuBtnHeight + 10 }}px-->
 <view class="container flex-col {{ fixed ? 'fixed' : '' }} {{ hideBottomBorder ? '' : borderBottom ? 'container-line' : 'container-shadow' }}" style="padding-top: {{ paddingTop - 5 }}px;">
   <view class="content flex-row flex-align-center" style="height: {{ menuBtnHeight + 10 }}px">
-    <view class="before flex-row flex-align-center">
+    <view class="before flex-row flex-align-center" style="width: {{ beforeWidth }};">
       <slot name="before"></slot>
     </view>
     <view class="title flex-row flex-align-center">
