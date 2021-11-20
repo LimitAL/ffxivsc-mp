@@ -6,8 +6,8 @@
   <view class="block">
     <view class="block-header">角色信息</view>
     <van-cell title="职业" is-link value="{{ jobLabel }}" value-class="vex-cell-value-extra" bind:click="handleTapJobCell" />
-    <van-cell title="种族" is-link value="{{ raceLabel }}" bind:click="handleTapRaceCell" />
-    <van-cell title="性别" is-link value="{{ sexLabel }}" bind:click="handleTapSexCell" border="{{ false }}" />
+    <van-cell title="种族" is-link value="{{ raceLabel || '请设定种族' }}" bind:click="handleTapRaceCell" />
+    <van-cell title="性别" is-link value="{{ sexLabel || '请设定性别' }}" bind:click="handleTapSexCell" border="{{ false }}" />
   </view>
   <view class="block">
     <van-cell title="主手" is-link value="{{ wxs.value(items[1]) }}" data-category="1" bind:click="handleTapChangeItem" />

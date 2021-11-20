@@ -27,8 +27,8 @@ Page({
     draftId: 0, // 草稿ID
     workId: 0, // 作品ID
     items: {},
-    jobId: 0, // 职业ID
-    jobLabel: '', // 职业名称
+    jobId: 1, // 职业ID
+    jobLabel: '全职业通用', // 职业名称
     jobClassJob: '所有职业',
     raceId: 0, // 种族ID
     raceLabel: '', // 种族名称
