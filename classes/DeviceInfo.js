@@ -42,11 +42,11 @@ export class DeviceInfo {
   getSystemInfo() {
     wx.getSystemInfo({
       success: (result) => {
-        // log.info('[设备信息获取]LOG2', result);
+        log.info('[设备信息获取]LOG2', result);
         this.setDeviceInfo({
           deviceOrientation: result.deviceOrientation,
           windowWidth: result.windowWidth,
-          windowHeight: result.windowHeight,
+          windowHeight: result.screenHeight,
           pixelRatio: result.pixelRatio,
           theme: result.theme
         });

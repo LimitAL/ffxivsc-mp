@@ -13,18 +13,6 @@
     "miniprogram": {
       "list": [
         {
-          "name": "pages/login/login",
-          "pathName": "pages/login/login",
-          "query": "",
-          "scene": null
-        },
-        {
-          "name": "pages/register/username/username",
-          "pathName": "pages/register/username/username",
-          "query": "",
-          "scene": null
-        },
-        {
           "name": "pages/register/validate/validate",
           "pathName": "pages/register/validate/validate",
           "query": "",

@@ -73,6 +73,7 @@ Component({
       { name: '删除投稿', color: '#f00', function: 'delete' }
     ],
     data: null, // 幻化数据
+    moveY: 0,
     current: 0,
     bottom: 0, // 浮窗底部偏移量
     position: 0, // 当前滑动位置[0:信息位][1:道具位]
@@ -85,7 +86,8 @@ Component({
     greatAnimate: false, // 点赞动画效果
     collectionPosition: 'bottom', // 收藏夹弹出位置
     linkShow: false, // 道具关联弹窗
-    linkItem: null // 道具关联信息
+    linkItem: null, // 道具关联信息
+    itemsContentHeight: 0, // 道具区高度
   },
   startX: 0, // 手指初始坐标
   startY: 0,
@@ -101,6 +103,7 @@ Component({
         windowHeight: APP.globalData.deviceInfo.windowHeight
       });
       // 获取胶囊信息
+      console.log(this.data.windowHeight);
       const MenuBtnInfo = wx.getMenuButtonBoundingClientRect();
       this.setData({
         menuBtnBottom: MenuBtnInfo.bottom,
@@ -166,6 +169,7 @@ Component({
           getElemHeight('#popup-area', this).then(height => {
             this.setData({
               popupHeight: height,
+              itemsContentHeight: APP.globalData.deviceInfo.windowHeight - height - this.data.menuBtnBottom,
               positonHeight: APP.globalData.deviceInfo.windowHeight - height - this.data.menuBtnBottom,
             });
           });
@@ -461,11 +465,13 @@ Component({
         const moveY = e.changedTouches[0].pageY - this.startY;
         if (this.data.position === 0 && moveY < 0 && moveY >= -300) {
           this.setData({
+            moveY,
             bottom: -moveY + (this.data.position * this.data.positonHeight)
           });
         }
         if (this.data.position === 1 && moveY > 0 && moveY <= 300) {
           this.setData({
+            moveY,
             bottom: -moveY + (this.data.position * this.data.positonHeight)
           });
         }
@@ -478,10 +484,10 @@ Component({
           (this.data.position === 1 && (this.data.positonHeight - this.data.bottom) < 100)
         ) {
           this.setData({
-            bottom: this.data.positonHeight,
+            bottom: this.data.windowHeight - (this.data.popupHeight + this.data.menuBtnBottom),
             showAction: false,
             position: 1
-          })
+          });
         } else {
           this.setData({
             bottom: 0,
