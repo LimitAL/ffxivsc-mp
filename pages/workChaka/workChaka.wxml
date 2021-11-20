@@ -1,25 +1,23 @@
 <!--pages/workChaka/workChaka.wxml-->
 <view class="wrapper">
   <chaka-dropdown scene-query="{{ sceneQuery }}" bind:change="handleChakaDropdownChange" />
-  <ffxivsc-scroll-view wx:if="{{ ready }}" class="scroll-view" headHeight="{{ headHeight }}" bind:onload="handleGetData"
-    finished="{{ finished }}" empty="{{ empty }}">
+  <ffxivsc-scroll-view wx:if="{{ ready }}" class="scroll-view" headHeight="{{ headHeight }}" bind:onload="handleGetData" finished="{{ finished }}" empty="{{ empty }}">
     <view class="block-content flex-row">
-      <view class="content-item" wx:for="{{ list }}" wx:key="chakaId" data-id="{{ item.chakaId }}"
-        catchtap="handleTapItem">
-        <van-image lazy-load custom-class="vex-image" image-class="vex-image-class" src="{{ item.images.imageUrl }}?w=250" fit="cover"
-          width="244rpx" height="244rpx" />
+      <view class="content-item" wx:for="{{ list }}" wx:key="chakaId" data-id="{{ item.chakaId }}" catchtap="handleTapItem">
+        <van-image lazy-load custom-class="vex-image" image-class="vex-image-class" src="{{ item.images.imageUrl }}?w=250" fit="cover" width="244rpx" height="244rpx" />
         <view class="content-info-prev flex-row">
           <view hidden="{{ authorId }}">
             <van-icon size="18px" name="/images/icon/eye-closed.svg" color="#e48c57" wx:if="{{ item.isShow === 0 }}" />
           </view>
           <view>
-            <van-icon size="18px" name="back-top" color="#b0f566" wx:if="{{ item.isTop === 1 }}" />
+            <!-- <van-icon size="18px" name="back-top" color="#b0f566" wx:if="{{ item.isTop === 1 }}" /> -->
+            <text class="iconfont i-sc-pushpin" wx:if="{{ item.isTop === 1 }}"></text>
           </view>
         </view>
         <view class="content-info flex-row">
           <view class="flex-row flex-align-center">
-            <van-icon size="18px" name="like-o" />
-            <text>{{ item.collectionNum || item.collectionNumber || 0 }}</text>
+            <van-icon size="18px" name="{{ item.collectionStatus === 1 ? 'like' : 'like-o' }}" color="{{ item.collectionStatus === 1 ? '#f00' : '#fff' }}" />
+            <text style="margin-left: 5px;color: {{ item.collectionStatus === 1 ? '#f00' : '#fff' }}">{{ item.collectionNum || item.collectionNumber || 0 }}</text>
           </view>
           <view wx:if="{{ item.isVisible !== 1 && !author }}">
             <van-icon size="18px" name="clock-o" color="{{ item.isVisible === 0 ? '#1991ff' : '#f00' }}" />

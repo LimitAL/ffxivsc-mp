@@ -67,7 +67,7 @@
           <van-button block plain size="small">修改主页</van-button>
         </navigator>
         <view wx:else>
-          <van-button block plain size="small" bind:click="handleTapFork">
+          <van-button block plain size="small" icon="{{ forkState === 1 ? 'success' : '' }}" color="{{ forkState === 1 ? '#2f94ca' : '' }}" bind:click="handleTapFork">
             <text wx:if="{{ forkState === 0 }}">关注</text>
             <text wx:if="{{ forkState === 1 }}">已关注</text>
             <text wx:if="{{ forkState === 2 }}">互相关注</text>
