@@ -28,6 +28,11 @@
     <van-cell title="主手" title-class="vex-cell-title" value-class="vex-cell-value" is-link value="{{ wxs.value(items[1]) }}" data-category="1" bind:click="handleTapChangeItem" />
     <van-cell title="副手" title-class="vex-cell-title" value-class="vex-cell-value" is-link value="{{ wxs.value(items[2]) }}" data-category="2" bind:click="handleTapChangeItem" border="{{ false }}" />
   </view>
+  <!-- <view class="fixed-bottom-actions flex-row">
+    <block wx:if="{{ !workId }}">
+      <view class="fixed-bottom-action">{{ draftId === 0 ? '保存到草稿' : '保存草稿修改' }}</view>
+    </block>
+  </view> -->
   <van-goods-action>
     <block wx:if="{{ !workId }}">
       <van-goods-action-button text="{{ draftId === 0 ? '保存到草稿' : '保存草稿修改' }}" type="primary" plain bind:click="onClickDraftButton" disabled="{{ btnDisabled }}" loading="{{ draftLoading }}" />

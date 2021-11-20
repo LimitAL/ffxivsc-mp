@@ -6,8 +6,8 @@ const APP = getApp();
 Page({
   data: {
     canIUsePageContianer: wx.canIUse('page-container'),
-    active: 1, // 当前激活标签
-    actived: [1], // 已被激活的标签
+    active: 3, // 当前激活标签
+    actived: [3], // 已被激活的标签
     headHeight: 91,
     resizable: 0, // 屏幕方向 [0:纵向] [1:横向]
     resizableRPX: true, // RPX兼容模式

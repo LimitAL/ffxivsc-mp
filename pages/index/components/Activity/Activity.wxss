@@ -1,5 +1,5 @@
 /* pages/index/components/Activity/Activity.wxss */
-@import '../../../../templates/activity-item/activity-item.wxss';
+@import "../../../../templates/activity-item/activity-item.wxss";
 
 .flex-row {
   display: flex;
@@ -28,19 +28,19 @@
 }
 
 .activity-swiper {
-  height: 210px;
+  height: 180px;
   border-radius: 6px;
   overflow: hidden;
-}
-
-.swiper-asset {
-  width: 100%;
-  height: 210px;
 }
 
 .activity-swiper-item {
   border-radius: 7px;
   overflow: hidden;
+}
+
+.swiper-asset {
+  width: 100%;
+  height: 180px;
 }
 
 /* 演示用滑块 开始 */
@@ -64,7 +64,7 @@
 }
 
 .block-header::before {
-  content: '';
+  content: "";
   position: absolute;
   left: 0;
   top: 0;
@@ -99,4 +99,10 @@
   padding: 20px 0;
   text-align: center;
   color: var(--disabled-color);
+}
+
+.vex-tabs-title {
+  top: 3px;
+  padding: 0 10px !important;
+  font-size: 14px !important;
 }
