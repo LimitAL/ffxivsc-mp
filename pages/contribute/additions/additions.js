@@ -93,6 +93,9 @@ Page({
 
   // 存草稿
   onClickDraftButton() {
+    if (!this.validateInSubmit()) {
+      return false;
+    }
     this.setData({
       draftLoading: true,
       btnDisabled: true
@@ -308,7 +311,7 @@ Page({
         color: this.data.items[i].color
       });
     }
-    if (items.filter(item => item.name).length > 1) {
+    if (items.filter(item => item.name).length < 2) {
       wx.showModal({
         content: '至少需要设定两个以上部位的道具',
         showCancel: false,
