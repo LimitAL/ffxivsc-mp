@@ -1,33 +1,17 @@
-import {
-  api
-} from "../../../../utils/http"
+// pages/trend/views/Message/Message.js
+import { api } from "../../../../utils/http"
 const APP = getApp();
 
-// pages/trend/views/Message/Message.js
 Component({
-  /**
-   * 组件的属性列表
-   */
   properties: {
 
   },
-
-  /**
-   * 组件的初始数据
-   */
   data: {
     appMessage: null,
     collectionMessageCount: 0,
     fansMessageCount: 0,
     greatMessageCount: 0,
   },
-  // lifetimes: {
-  //   ready() {
-  //     if (APP.globalData.userInfo.uid) {
-  //       this.getData();
-  //     }
-  //   }
-  // },
   methods: {
     getData() {
       api({
