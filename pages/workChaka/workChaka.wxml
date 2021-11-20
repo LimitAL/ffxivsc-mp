@@ -1,4 +1,5 @@
 <!--pages/workChaka/workChaka.wxml-->
+<wxs src="../../utils/utils.wxs" module="wxs" />
 <view class="wrapper">
   <chaka-dropdown scene-query="{{ sceneQuery }}" bind:change="handleChakaDropdownChange" />
   <ffxivsc-scroll-view wx:if="{{ ready }}" class="scroll-view" headHeight="{{ headHeight }}" bind:onload="handleGetData" finished="{{ finished }}" empty="{{ empty }}">
@@ -24,12 +25,12 @@
             </view>
           </view>
         </view>
-        <view class="content-item content-item-ad" wx:else>
-          <ad-custom unit-id="adunit-dd9482a4ac687f30"></ad-custom>
+        <view class="content-item content-item-ad" wx:else hidden="{{ wxs.show(index, loadFailADID) }}">
+          <ad-custom unit-id="adunit-dd9482a4ac687f30" data-adid="{{ index }}" bind:error="adLoadError"></ad-custom>
         </view>
       </block>
-      <view class="content-item content-item-ad" wx:if="{{ list.length <= AD_SPACE }}">
-        <ad-custom unit-id="adunit-dd9482a4ac687f30"></ad-custom>
+      <view class="content-item content-item-ad" wx:if="{{ list.length <= AD_SPACE }}" hidden="{{ wxs.show(-1, loadFailADID) }}">
+        <ad-custom unit-id="adunit-dd9482a4ac687f30" data-adid="{{ -1 }}" bind:error="adLoadError"></ad-custom>
       </view>
     </view>
   </ffxivsc-scroll-view>

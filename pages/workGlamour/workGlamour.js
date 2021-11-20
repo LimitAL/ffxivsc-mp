@@ -21,7 +21,8 @@ Page({
       sortType: 0, // 排序方式 0时间 1收藏 2点赞 默认0
     },
     isVisibleOnly: 0,
-    AD_SPACE: 0
+    AD_SPACE: 0,
+    loadFailADID: []
   },
   ad: 0,
 
@@ -105,6 +106,12 @@ Page({
         url: '/pages/detail/detail?id=' + ID,
       });
     }
+  },
+  adLoadError(e) {
+    const adid = e.currentTarget.dataset.adid;
+    let loadFailADID = this.data.loadFailADID;
+    loadFailADID.push(adid);
+    this.setData({ loadFailADID });
   },
   onShareAppMessage,
   onShareTimeline,

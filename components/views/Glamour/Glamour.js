@@ -40,11 +40,11 @@ Component({
     }
   },
   data: {
-    envVersion: APP.globalData.envVersion,
     spanValue,
     list: [],
     finished: false,
     empty: false,
+    loadFailADID: []
   },
   scrollElement: null,
   lifetimes: {
@@ -61,7 +61,7 @@ Component({
         }, e.detail, this.properties.extraData)
       }).then(res => {
         const LIST = res.data.list;
-        this.data.envVersion === 'release' && LIST.push(null);
+        LIST.push(null);
         this.setData({
           list: e.detail.page === 1 ? LIST : this.data.list.concat(LIST),
           finished: this.properties.hasLastPage ? res.data.isLastPage : false,
@@ -75,6 +75,12 @@ Component({
     },
     triggerRefresh() {
       this.scrollElement.customRefresh();
+    },
+    adLoadError(e) {
+      const adid = e.currentTarget.dataset.adid;
+      let loadFailADID = this.data.loadFailADID;
+      loadFailADID.push(adid);
+      this.setData({ loadFailADID });
     },
     imageLoadError
   }

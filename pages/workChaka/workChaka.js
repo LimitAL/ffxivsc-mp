@@ -18,7 +18,8 @@ Page({
       sortType: 0,
     },
     isVisibleOnly: 0,
-    AD_SPACE: 0
+    AD_SPACE: 0,
+    loadFailADID: []
   },
   ad: 0,
 
@@ -102,6 +103,13 @@ Page({
         url: '/pages/detail/detail?id=' + ID + '&type=chaka',
       })
     }
+  },
+
+  adLoadError(e) {
+    const adid = e.currentTarget.dataset.adid;
+    let loadFailADID = this.data.loadFailADID;
+    loadFailADID.push(adid);
+    this.setData({ loadFailADID });
   },
 
   onShareAppMessage,

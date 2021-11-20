@@ -14,7 +14,8 @@ Page({
     finished: false,
     empty: false,
     type: 0,
-    AD_SPACE: 0
+    AD_SPACE: 0,
+    loadFailADID: []
   },
 
   type: 1,
@@ -80,6 +81,13 @@ Page({
   triggerRefresh() {
     const scroll = this.selectComponent('.scroll-view');
     scroll.customRefresh();
+  },
+
+  adLoadError(e) {
+    const adid = e.currentTarget.dataset.adid;
+    let loadFailADID = this.data.loadFailADID;
+    loadFailADID.push(adid);
+    this.setData({ loadFailADID });
   },
 
   onShareAppMessage,

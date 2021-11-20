@@ -58,7 +58,6 @@ Component({
     }
   },
   data: {
-    envVersion: APP.globalData.envVersion,
     spanValue,
     list: [
       [], // 第一列
@@ -66,7 +65,8 @@ Component({
     ], // 数据池
     heights: [0, 0], // 数据列长度
     finished: false,
-    empty: false
+    empty: false,
+    loadFailADID: []
   },
   scrollElement: null,
   lifetimes: {
@@ -101,11 +101,9 @@ Component({
         LIST[CURRENT].push(item);
         HEIGHTS[CURRENT] += item[this.properties.imageKey] ? item[this.properties.imageKey].imageHeight : 720;
       });
-      if (this.data.envVersion === 'release') {
-        const CURRENT = this.getMinPosition(HEIGHTS);
-        LIST[CURRENT].push(null);
-        HEIGHTS[CURRENT] += 720;
-      }
+      const CURRENT = this.getMinPosition(HEIGHTS);
+      LIST[CURRENT].push(null);
+      HEIGHTS[CURRENT] += 720;
       this.setData({
         list: LIST,
         heights: HEIGHTS,
@@ -134,6 +132,12 @@ Component({
     },
     triggerRefresh() {
       this.scrollElement.customRefresh();
+    },
+    adLoadError(e) {
+      const adid = e.currentTarget.dataset.adid;
+      let loadFailADID = this.data.loadFailADID;
+      loadFailADID.push(adid);
+      this.setData({ loadFailADID });
     },
     imageLoadError
   }

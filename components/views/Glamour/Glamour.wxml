@@ -1,11 +1,11 @@
 <!--pages/index/components/Glamour/Glamour.wxml-->
 <import src="/templates/glamour-item/glamour-item.wxml" />
 <view class="contianer">
-  <ffxivsc-scroll-view class="scroll-view" headHeight="{{ headHeight }}" bind:onload="handleGetData" finished="{{ finished }}" empty="{{ empty }}" page-size="{{ envVersion === 'release' ? 15 : 16 }}">
+  <ffxivsc-scroll-view class="scroll-view" headHeight="{{ headHeight }}" bind:onload="handleGetData" finished="{{ finished }}" empty="{{ empty }}" page-size="{{ 15 }}">
     <van-row>
       <van-col class="scroll-item" wx:for="{{ list }}" wx:key="glamourId" span="{{ spanValue[span] }}">
         <template is="glamour-item" data="{{ resizableRPX, ...item }}" wx:if="{{ item !== null }}" />
-        <template is="glamour-item-ad" wx:else />
+        <template is="glamour-item-ad" data="{{ loadFailADID, index }}" wx:else />
       </van-col>
     </van-row>
   </ffxivsc-scroll-view>
