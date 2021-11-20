@@ -17,14 +17,17 @@ Page({
       timeType: 0,
       sortType: 0,
     },
-    isVisibleOnly: 0
+    isVisibleOnly: 0,
+    AD_SPACE: 0
   },
+  ad: 0,
 
   onLoad: function (options) {
     this.setData({
       authorId: options.authorId,
       isVisibleOnly: options.isVisibleOnly ? parseInt(options.isVisibleOnly) : 0,
-      ready: true
+      ready: true,
+      AD_SPACE: options.authorId ? 12 : 18
     });
   },
 
@@ -44,8 +47,17 @@ Page({
       url,
       data
     }).then(res => {
+      const LIST = [];
+      res.data.list.forEach(item => {
+        this.ad++;
+        if (this.ad > this.data.AD_SPACE) {
+          LIST.push(null);
+          this.ad = 0;
+        }
+        LIST.push(item);
+      });
       this.setData({
-        list: e.detail.page === 1 ? res.data.list : this.data.list.concat(res.data.list),
+        list: e.detail.page === 1 ? LIST : this.data.list.concat(LIST),
         finished: res.data.isLastPage,
         empty: e.detail.page === 1 && res.data.list.length === 0
       }, () => {

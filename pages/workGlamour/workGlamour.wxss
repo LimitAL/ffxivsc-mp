@@ -20,7 +20,7 @@
   left: 4px;
   right: 4px;
   color: #fff;
-  text-shadow: 1px 1px 2px #000;
+  text-shadow: 1px 1px 1px #999;
 }
 
 .content-info-prev {
@@ -47,4 +47,8 @@
 .audit-icon {
   width: 20px;
   height: 20px;
+}
+
+.content-item-ad {
+  width: 244rpx;
 }

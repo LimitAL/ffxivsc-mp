@@ -3,26 +3,33 @@
   <glamour-dropdown glamour-query="{{ glamourQuery }}" bind:change="handleGlamourDropdownChange" />
   <ffxivsc-scroll-view wx:if="{{ ready }}" class="scroll-view" headHeight="{{ headHeight }}" bind:onload="handleGetData" finished="{{ finished }}" empty="{{ empty }}">
     <view class="block-content flex-row">
-      <view class="content-item" wx:for="{{ list }}" wx:key="glamourId" data-id="{{ item.glamourId }}" catchtap="handleTapItem">
-        <van-image custom-class="vex-image" lazy-load image-class="vex-image-class" src="{{ item.coverUrl }}?w=250" width="244rpx" height="433.778rpx" />
-        <view class="content-info-prev flex-row">
-          <view hidden="{{ authorId }}">
-            <van-icon size="18px" name="/images/icon/eye-closed.svg" color="#e48c57" wx:if="{{ item.isShow === 0 }}" />
+      <block wx:for="{{ list }}" wx:key="glamourId">
+        <view class="content-item" data-id="{{ item.glamourId }}" catchtap="handleTapItem" wx:if="{{ item }}">
+          <van-image custom-class="vex-image" lazy-load image-class="vex-image-class" src="{{ item.coverUrl }}?w=250" width="244rpx" height="433.778rpx" />
+          <view class="content-info-prev flex-row">
+            <view hidden="{{ authorId }}">
+              <van-icon size="18px" name="/images/icon/eye-closed.svg" color="#e48c57" wx:if="{{ item.isShow === 0 }}" />
+            </view>
+            <view>
+              <text class="iconfont i-sc-pushpin" wx:if="{{ item.isTop === 1 }}"></text>
+            </view>
           </view>
-          <view>
-            <!-- <van-icon size="18px" name="back-top" color="#b0f566" wx:if="{{ item.isTop === 1 }}" /> -->
-            <text class="iconfont i-sc-pushpin" wx:if="{{ item.isTop === 1 }}"></text>
+          <view class="content-info flex-row">
+            <view class="flex-row flex-align-center">
+              <van-icon size="18px" name="{{ item.collectionStatus === 1 ? 'like' : 'like-o' }}" color="{{ item.collectionStatus === 1 ? '#f00' : '#fff' }}" />
+              <text style="margin-left: 5px;color: {{ item.collectionStatus === 1 ? '#f00' : '#fff' }}">{{ item.collectionNum || item.collectionNumber || 0 }}</text>
+            </view>
+            <view wx:if="{{ item.isVisible !== 1 && !authorId }}">
+              <van-icon size="18px" name="clock-o" color="{{ item.isVisible === 0 ? '#1991ff' : '#f00' }}" />
+            </view>
           </view>
         </view>
-        <view class="content-info flex-row">
-          <view class="flex-row flex-align-center">
-            <van-icon size="18px" name="{{ item.collectionStatus === 1 ? 'like' : 'like-o' }}" color="{{ item.collectionStatus === 1 ? '#f00' : '#fff' }}" />
-            <text style="margin-left: 5px;color: {{ item.collectionStatus === 1 ? '#f00' : '#fff' }}">{{ item.collectionNum || item.collectionNumber || 0 }}</text>
-          </view>
-          <view wx:if="{{ item.isVisible !== 1 && !authorId }}">
-            <van-icon size="18px" name="clock-o" color="{{ item.isVisible === 0 ? '#1991ff' : '#f00' }}" />
-          </view>
+        <view class="content-item-ad" wx:else>
+          <ad-custom unit-id="adunit-d87226e9467ebf1b"></ad-custom>
         </view>
+      </block>
+      <view class="content-item-ad" wx:if="{{ list.length <= AD_SPACE }}">
+        <ad-custom unit-id="adunit-d87226e9467ebf1b"></ad-custom>
       </view>
     </view>
   </ffxivsc-scroll-view>
