@@ -70,7 +70,7 @@ Component({
       if (!APP.globalData.userInfo.uid) {
         tip = '还没登录呢';
       }
-      if (this.properties.title.length < 2) {
+      if (this.properties.title.length < 1) {
         tip = '标题字数过少';
       }
       if (this.properties.images.filter(item => item.url).length === 0) {
