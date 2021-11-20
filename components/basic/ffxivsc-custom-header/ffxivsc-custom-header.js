@@ -15,6 +15,10 @@ Component({
     borderBottom: {
       type: Boolean,
       value: false
+    },
+    hideBottomBorder: {
+      type: Boolean,
+      value: false
     }
   },
   data: {

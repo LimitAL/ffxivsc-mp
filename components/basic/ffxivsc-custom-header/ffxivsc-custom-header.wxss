@@ -10,7 +10,7 @@
   box-shadow: var(--box-shadow2);
 }
 
-.container-line{
+.container-line {
   border-bottom: 1px solid var(--background-color-secondary);
 }
 
@@ -36,19 +36,21 @@
 }
 
 .content {
-  justify-content: space-between;
-  padding-left: 10px;
+  position: relative;
+  justify-content: center;
   padding-bottom: 4rpx;
   width: 100%;
-  /* background-color: #dfdfdf; */
 }
 
 .before,
-.after {
+.after,
+.title {
   height: 100%;
 }
 
 .before {
+  position: absolute;
+  left: 10px;
   width: 20%;
 }
 

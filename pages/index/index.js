@@ -26,7 +26,7 @@ Page({
     // 获取导航高度
     getElemHeight('#ffxivsc-custom-header', this).then(height => {
       this.setData({
-        headHeight: height,
+        headHeight: height + 30,
         resizableRPX,
         span: APP.globalData.deviceInfo.span
       });
