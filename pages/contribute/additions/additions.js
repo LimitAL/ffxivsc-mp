@@ -1,6 +1,7 @@
 // pages/contribute/additions/additions.js
 import { JOB_BY_SUBMIT, RACE, SEX } from '../../../configs/options';
 import { api } from '../../../utils/http';
+import { workSubmit } from '../../../utils/monitor';
 const APP = getApp();
 
 Page({
@@ -158,6 +159,7 @@ Page({
       const PAGES = getCurrentPages();
       const PrevPage = PAGES[PAGES.length - 2];
       PrevPage.resetFileds();
+      workSubmit(res.data.id);
       wx.navigateBack({
         success: () => {
           wx.redirectTo({

@@ -29,3 +29,9 @@ export function imageStreamError(e) {
   wx.reportMonitor('4', 1);
   log.error('[监控]获取图片二进制流数据', e)
 }
+
+// 作品投稿
+export function workSubmit(e) {
+  wx.reportMonitor('5', 1);
+  log.info('[监控]作品投稿', e);
+}

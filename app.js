@@ -236,8 +236,8 @@ App({
         title: ITEM.title,
         content: ITEM.content
       });
-    }).catch(e => {
-      console.log('message', e);
+    }).catch(() => {
+      console.log('未能获取到通知');
     });
   },
 

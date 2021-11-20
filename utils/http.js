@@ -25,8 +25,9 @@ export function api({ url, method, data }, showModal = true) {
               showCancel: false,
               complete: () => { showErrorModal = false }
             });
+          } else {
+            console.log('err', res, url);
           }
-          console.log('err', res, url);
           reject(res);
         }
       },

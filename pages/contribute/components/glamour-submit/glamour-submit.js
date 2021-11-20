@@ -1,6 +1,7 @@
 // pages/contribute/components/glamour-submit/glamour-submit.js
 import { CHAKA_STYLE } from '../../../../configs/options';
 import { api } from '../../../../utils/http';
+import { workSubmit } from '../../../../utils/monitor';
 const APP = getApp();
 
 const UPLOAD_ZONE = ['glamour', 'chaka', 'user'];
@@ -210,11 +211,13 @@ Component({
           wx.redirectTo({
             url: '/pages/detail/detail?id=' + this.properties.editId + '&type=chaka',
           });
+          workSubmit(this.properties.editId);
         } else {
           this.triggerEvent('resetFields');
           wx.navigateTo({
             url: '/pages/detail/detail?id=' + res.data.id + '&type=chaka',
           });
+          workSubmit(res.data.id);
         }
       }).catch(() => {
         wx.hideLoading();
