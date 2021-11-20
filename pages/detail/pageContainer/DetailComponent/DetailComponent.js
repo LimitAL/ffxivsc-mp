@@ -66,11 +66,11 @@ Component({
     appPlatform: APP.globalData.appPlatform,
     oprationShow: false, // 投稿操作弹层
     actions: [
-      { name: '置顶', color: '#b0f566', function: 'top' },
+      { name: '置顶投稿', color: '#eac745', function: 'top' },
       { name: '关联其他作品', function: 'link', color: '#1991ff' },
-      { name: '编辑', function: 'edit' },
-      { name: '隐藏', function: 'hidden' },
-      { name: '删除', color: '#f00', function: 'delete' }
+      { name: '编辑投稿', function: 'edit' },
+      { name: '隐藏投稿', function: 'hidden' },
+      { name: '删除投稿', color: '#f00', function: 'delete' }
     ],
     data: null, // 幻化数据
     current: 0,
@@ -160,8 +160,8 @@ Component({
         }
         this.setData({
           data: this.renderReturn(res.data),
-          'actions[0].name': res.data.isTop === 1 ? '取消置顶' : '置顶',
-          'actions[3].name': res.data.isVisible === 1 ? '隐藏' : '显示'
+          'actions[0].name': res.data.isTop === 1 ? '取消置顶投稿' : '置顶投稿',
+          'actions[3].name': res.data.isVisible === 1 ? '隐藏投稿' : '显示投稿'
         }, () => {
           getElemHeight('#popup-area', this).then(height => {
             this.setData({
@@ -333,7 +333,7 @@ Component({
               isTop: res.data.topStatus
             }),
             oprationShow: false,
-            'actions[0].name': res.data.topStatus === 1 ? '取消置顶' : '置顶'
+            'actions[0].name': res.data.topStatus === 1 ? '取消置顶投稿' : '置顶投稿'
           });
         });
         break;
@@ -368,7 +368,7 @@ Component({
               isVisible: res.data.showStatus
             }),
             oprationShow: false,
-            'actions[3].name': res.data.showStatus === 1 ? '隐藏' : '显示'
+            'actions[3].name': res.data.showStatus === 1 ? '隐藏投稿' : '显示投稿'
           });
         });
         break;
