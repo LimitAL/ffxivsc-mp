@@ -5,28 +5,28 @@
 <view class="wrapper flex-col">
   <view class="block">
     <view class="block-header">角色信息</view>
-    <van-cell title="职业" is-link value="{{ jobLabel }}" value-class="vex-cell-value-extra" bind:click="handleTapJobCell" />
-    <van-cell title="种族" is-link value="{{ raceLabel || '请设定种族' }}" bind:click="handleTapRaceCell" />
-    <van-cell title="性别" is-link value="{{ sexLabel || '请设定性别' }}" bind:click="handleTapSexCell" border="{{ false }}" />
+    <van-cell title="职业" is-link value-class="vex-cell-value-extra" value="{{ jobLabel }}" bind:click="handleTapJobCell" />
+    <van-cell title="种族" is-link value-class="{{ raceId === 0 ? 'warn' : '' }}" value="{{ raceLabel || '请设定种族' }}" bind:click="handleTapRaceCell" />
+    <van-cell title="性别" is-link value-class="{{ sexId === 0 ? 'warn' : '' }}" value="{{ sexLabel || '请设定性别' }}" bind:click="handleTapSexCell" border="{{ false }}" />
   </view>
   <view class="block">
-    <van-cell title="主手" is-link value="{{ wxs.value(items[1]) }}" data-category="1" bind:click="handleTapChangeItem" />
-    <van-cell title="副手" is-link value="{{ wxs.value(items[2]) }}" data-category="2" bind:click="handleTapChangeItem" border="{{ false }}" />
+    <van-cell title="主手" title-class="vex-cell-title" value-class="vex-cell-value" is-link value="{{ wxs.value(items[1]) }}" data-category="1" bind:click="handleTapChangeItem" />
+    <van-cell title="副手" title-class="vex-cell-title" value-class="vex-cell-value" is-link value="{{ wxs.value(items[2]) }}" data-category="2" bind:click="handleTapChangeItem" border="{{ false }}" />
   </view>
   <view class="block">
     <view class="block-header">搭配信息</view>
-    <van-cell title="头部" is-link value="{{ wxs.value(items[3]) }}" data-category="3" bind:click="handleTapChangeItem" />
-    <van-cell title="身体" is-link value="{{ wxs.value(items[4]) }}" data-category="4" bind:click="handleTapChangeItem" />
-    <van-cell title="手臂" is-link value="{{ wxs.value(items[5]) }}" data-category="5" bind:click="handleTapChangeItem" />
-    <van-cell title="腿部" is-link value="{{ wxs.value(items[7]) }}" data-category="7" bind:click="handleTapChangeItem" />
-    <van-cell title="脚部" is-link value="{{ wxs.value(items[8]) }}" data-category="8" bind:click="handleTapChangeItem" border="{{ false }}" />
+    <van-cell title="头部" title-class="vex-cell-title" value-class="vex-cell-value" is-link value="{{ wxs.value(items[3]) }}" data-category="3" bind:click="handleTapChangeItem" />
+    <van-cell title="身体" title-class="vex-cell-title" value-class="vex-cell-value" is-link value="{{ wxs.value(items[4]) }}" data-category="4" bind:click="handleTapChangeItem" />
+    <van-cell title="手臂" title-class="vex-cell-title" value-class="vex-cell-value" is-link value="{{ wxs.value(items[5]) }}" data-category="5" bind:click="handleTapChangeItem" />
+    <van-cell title="腿部" title-class="vex-cell-title" value-class="vex-cell-value" is-link value="{{ wxs.value(items[7]) }}" data-category="7" bind:click="handleTapChangeItem" />
+    <van-cell title="脚部" title-class="vex-cell-title" value-class="vex-cell-value" is-link value="{{ wxs.value(items[8]) }}" data-category="8" bind:click="handleTapChangeItem" border="{{ false }}" />
   </view>
   <view class="block">
-    <van-cell title="耳坠" is-link value="{{ wxs.value(items[9]) }}" data-category="9" bind:click="handleTapChangeItem" />
-    <van-cell title="项环" is-link value="{{ wxs.value(items[10]) }}" data-category="10" bind:click="handleTapChangeItem" />
-    <van-cell title="手镯" is-link value="{{ wxs.value(items[11]) }}" data-category="11" bind:click="handleTapChangeItem" />
-    <van-cell title="戒指" is-link value="{{ wxs.value(items[12]) }}" data-category="12" bind:click="handleTapChangeItem" />
-    <van-cell title="戒指" is-link value="{{ wxs.value(items[13]) }}" data-category="13" bind:click="handleTapChangeItem" border="{{ false }}" />
+    <van-cell title="耳坠" title-class="vex-cell-title" value-class="vex-cell-value" is-link value="{{ wxs.value(items[9]) }}" data-category="9" bind:click="handleTapChangeItem" />
+    <van-cell title="项环" title-class="vex-cell-title" value-class="vex-cell-value" is-link value="{{ wxs.value(items[10]) }}" data-category="10" bind:click="handleTapChangeItem" />
+    <van-cell title="手镯" title-class="vex-cell-title" value-class="vex-cell-value" is-link value="{{ wxs.value(items[11]) }}" data-category="11" bind:click="handleTapChangeItem" />
+    <van-cell title="戒指" title-class="vex-cell-title" value-class="vex-cell-value" is-link value="{{ wxs.value(items[12]) }}" data-category="12" bind:click="handleTapChangeItem" />
+    <van-cell title="戒指" title-class="vex-cell-title" value-class="vex-cell-value" is-link value="{{ wxs.value(items[13]) }}" data-category="13" bind:click="handleTapChangeItem" border="{{ false }}" />
   </view>
   <van-goods-action>
     <block wx:if="{{ !workId }}">

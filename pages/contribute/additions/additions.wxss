@@ -77,3 +77,22 @@
 .vex-cell-value-extra {
   flex: 2 !important;
 }
+
+.warn {
+  color: lightcoral !important;
+}
+
+.vex-cell-title,
+.vex-cell-value {
+  flex: auto !important;
+}
+
+.vex-cell-title {
+  margin-right: 10px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.vex-cell-value {
+  flex-grow: 1;
+}
