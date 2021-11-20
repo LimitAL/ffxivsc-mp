@@ -18,11 +18,11 @@
             </view>
           </view>
         </navigator>
-        <view class="content-item-ad" wx:else>
+        <view class="content-item content-item-ad" wx:else>
           <ad-custom unit-id="{{ type === 1 ? 'adunit-d87226e9467ebf1b' : 'adunit-dd9482a4ac687f30' }}"></ad-custom>
         </view>
       </block>
-      <view class="content-item-ad" wx:if="{{ list.length <= AD_SPACE }}">
+      <view class="content-item content-item-ad" wx:if="{{ list.length <= AD_SPACE }}">
         <ad-custom unit-id="{{ type === 1 ? 'adunit-d87226e9467ebf1b' : 'adunit-dd9482a4ac687f30' }}"></ad-custom>
       </view>
     </view>

@@ -24,11 +24,11 @@
             </view>
           </view>
         </view>
-        <view class="content-item-ad" wx:else>
+        <view class="content-item content-item-ad" wx:else>
           <ad-custom unit-id="adunit-d87226e9467ebf1b"></ad-custom>
         </view>
       </block>
-      <view class="content-item-ad" wx:if="{{ list.length <= AD_SPACE }}">
+      <view class="content-item content-item-ad" wx:if="{{ list.length <= AD_SPACE }}">
         <ad-custom unit-id="adunit-d87226e9467ebf1b"></ad-custom>
       </view>
     </view>
