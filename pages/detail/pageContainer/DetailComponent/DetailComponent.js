@@ -236,7 +236,7 @@ Component({
           showCancel: false
         });
       }
-      if (this.data.data.collectionStatus === 1) {
+      if (this.data.data.collectionStatus === 1 || this.properties.favorite.length < 2) {
         this.handleTapCollectionAction({ currentTarget: { id: 0 } });
       } else {
         this.setData({

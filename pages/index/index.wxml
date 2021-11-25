@@ -50,3 +50,5 @@
 <notice-dialog />
 
 <tabbar-control />
+
+<van-toast id="van-toast" />

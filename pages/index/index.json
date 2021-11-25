@@ -11,6 +11,7 @@
     "Home": "./components/Home/Home",
     "Glamour": "/components/views/Glamour/Glamour",
     "Scene": "/components/views/Scene/Scene",
-    "Activity": "./components/Activity/Activity"
+    "Activity": "./components/Activity/Activity",
+    "van-toast": "@vant/weapp/toast/index"
   }
 }
