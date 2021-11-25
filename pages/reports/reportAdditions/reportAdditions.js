@@ -1,66 +1,59 @@
 // pages/reportAdditions/reportAdditions.js
+import { api } from "../../../utils/http";
+const APP = getApp();
+
 Page({
-
-  /**
-   * 页面的初始数据
-   */
   data: {
-
+    content: '',
+    remark: '',
+    loading: false
   },
 
-  /**
-   * 生命周期函数--监听页面加载
-   */
   onLoad: function (options) {
-
+    this.setData({
+      content: options.content
+    });
   },
 
-  /**
-   * 生命周期函数--监听页面初次渲染完成
-   */
-  onReady: function () {
-
+  handleSubmit() {
+    this.setData({
+      loading: true,
+    });
+    wx.showLoading({
+      title: '正在提交'
+    });
+    api({
+      url: 'report/sendReport',
+      method: 'POST',
+      data: {
+        uid: APP.globalData.userInfo.uid,
+        token: APP.globalData.userInfo.token,
+        type: this.options.type,
+        targetId: this.options.targetId,
+        reasonId: this.options.reasonId,
+        remark: this.data.remark,
+      }
+    }).then(() => {
+      wx.showToast({
+        title: '举报成功',
+        icon: 'success'
+      });
+      setTimeout(() => {
+        wx.navigateBack({
+          delta: 3,
+        });
+      }, 1500);
+    }).catch(() => {
+      wx.hideLoading();
+      this.setData({
+        loading: true
+      });
+    });
   },
 
-  /**
-   * 生命周期函数--监听页面显示
-   */
-  onShow: function () {
-
+  onChange(e) {
+    this.setData({
+      remark: e.detail
+    });
   },
-
-  /**
-   * 生命周期函数--监听页面隐藏
-   */
-  onHide: function () {
-
-  },
-
-  /**
-   * 生命周期函数--监听页面卸载
-   */
-  onUnload: function () {
-
-  },
-
-  /**
-   * 页面相关事件处理函数--监听用户下拉动作
-   */
-  onPullDownRefresh: function () {
-
-  },
-
-  /**
-   * 页面上拉触底事件的处理函数
-   */
-  onReachBottom: function () {
-
-  },
-
-  /**
-   * 用户点击右上角分享
-   */
-  onShareAppMessage: function () {
-
-  }
 })

@@ -143,7 +143,7 @@ Component({
         data.collectionStatus = data.collectionStatus || data.collectionState || 0;
         Reflect.deleteProperty(data, 'collectionNum');
       }
-      console.log(data);
+      // console.log(data);
       return data;
     },
     getData(id) { // 获取投稿详情数据

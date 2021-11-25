@@ -101,6 +101,10 @@
   <view class="popup-right-action flex-col flex-align-center" wx:if="{{ data.forkStatus === -1 }}" catchtap="handleActions">
     <van-icon name="edit" size="30px" />
   </view>
+  <!-- 举报 -->
+  <navigator class="popup-right-action flex-col flex-align-center" wx:else url="/pages/reports/report/report?type={{ type === 'glamour' ? 1 : 2 }}&targetId={{ data.glamourId || data.chakaId }}">
+    <van-icon name="warn-o" size="30px" />
+  </navigator>
   <view class="apple-safe-bottom"></view>
 </view>
 
