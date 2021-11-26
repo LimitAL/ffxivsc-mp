@@ -27,6 +27,9 @@ module.exports = {
   },
   userAvatar: function (avatar) {
     return avatar || 'https://pic.imgdb.cn/item/5d46a63a451253d178528c79.jpg';
+  },
+  getContentImageHeight: function (owidth, oheight, pwidth, col) {
+    return oheight / owidth * ((pwidth / 24 - 2) * col);
   }
 }
 

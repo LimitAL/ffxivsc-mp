@@ -58,17 +58,18 @@ Component({
     }
   },
   data: {
+    pwidth: APP.globalData.deviceInfo.windowWidth,
     spanValue,
     list: [
       [], // 第一列
       [], //第二列
     ], // 数据池
-    heights: [0, 0], // 数据列长度
     finished: false,
     empty: false,
     loadFailADID: []
   },
   scrollElement: null,
+  heights: [0, 0], // 数据列长度
   lifetimes: {
     attached() {
       this.columnsPadding();
@@ -95,18 +96,21 @@ Component({
     // 构建视图
     reloadView(e, list, isLastPage, callback = null) {
       const LIST = this.data.list;
-      const HEIGHTS = this.data.heights;
+      const HEIGHTS = this.heights;
       list.forEach(item => {
         const CURRENT = this.getMinPosition(HEIGHTS);
+        console.log(CURRENT, JSON.stringify(this.heights));
         LIST[CURRENT].push(item);
-        HEIGHTS[CURRENT] += item[this.properties.imageKey] ? item[this.properties.imageKey].imageHeight : 720;
+        HEIGHTS[CURRENT] += item[this.properties.imageKey] ?
+          this.getContentImageHeight(item[this.properties.imageKey].imageWidth, item[this.properties.imageKey].imageHeight) :
+          this.getNormalHeight();
       });
       const CURRENT = this.getMinPosition(HEIGHTS);
       LIST[CURRENT].push(null);
-      HEIGHTS[CURRENT] += 720;
+      HEIGHTS[CURRENT] += this.getNormalHeight();
+      this.heights = HEIGHTS;
       this.setData({
         list: LIST,
-        heights: HEIGHTS,
         finished: this.properties.hasLastPage ? isLastPage : false,
         empty: e.detail.page === 1 && list.length === 0
       }, () => {
@@ -124,11 +128,18 @@ Component({
       };
       this.setData({
         list: LIST,
-        heights: HEIGHTS
+        pwidth: APP.globalData.deviceInfo.windowWidth
       });
+      this.heights = HEIGHTS;
     },
     getMinPosition(arr) { // 取数据列最小值的位置
       return arr.indexOf(Math.min(...arr));
+    },
+    getNormalHeight() {
+      return this.data.pwidth / 24 * spanValue[this.properties.span] * 16 / 9;
+    },
+    getContentImageHeight(owidth, oheight, pwidth = this.data.pwidth, col = spanValue[this.properties.span]) {
+      return oheight / owidth * ((pwidth / 24 - 2) * col);
     },
     triggerRefresh() {
       this.scrollElement.customRefresh();
