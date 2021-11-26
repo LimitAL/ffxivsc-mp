@@ -502,8 +502,12 @@ export const SEX = [
 ];
 
 // 时间筛选
-export const TIME = [
-  '不限时间', '最近24小时以内', '最近一周以内', '最近一个月以内', '最近两周以内'
+export const TIME_TEXT_VALUE = [
+  { value: 0, text: '不限时间' },
+  { value: 1, text: '最近24小时以内' },
+  { value: 2, text: '最近一周以内' },
+  { value: 4, text: '最近两周以内' },
+  { value: 3, text: '最近一个月以内' }
 ];
 
 // 发布类型

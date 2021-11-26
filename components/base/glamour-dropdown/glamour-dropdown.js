@@ -3,7 +3,7 @@ import {
   JOB,
   RACE,
   SEX,
-  TIME,
+  TIME_TEXT_VALUE,
   SORT
 } from '../../../configs/options';
 
@@ -32,12 +32,7 @@ Component({
         value: index
       };
     }),
-    timeOptions: TIME.map((item, index) => {
-      return {
-        text: item,
-        value: index
-      };
-    }),
+    timeOptions: TIME_TEXT_VALUE,
     sortOptions: SORT.map((item, index) => {
       return {
         text: item,

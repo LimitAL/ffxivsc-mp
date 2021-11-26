@@ -1,6 +1,6 @@
 // components/base/chaka-dropdown/chaka-dropdown.js
 import {
-  TIME,
+  TIME_TEXT_VALUE,
   SORT,
   CHAKA_STYLE
 } from '../../../configs/options';
@@ -30,12 +30,7 @@ Component({
     }
   },
   data: {
-    timeOptions: TIME.map((item, index) => {
-      return {
-        text: item,
-        value: index
-      };
-    }),
+    timeOptions: TIME_TEXT_VALUE,
     sortOptions: SORT.map((item, index) => {
       return {
         text: item,
