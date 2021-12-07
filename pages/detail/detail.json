@@ -2,5 +2,6 @@
   "navigationStyle": "custom",
   "usingComponents": {
     "DetailComponent": "./pageContainer/DetailComponent/DetailComponent"
-  }
+  },
+  "disableScroll": true
 }

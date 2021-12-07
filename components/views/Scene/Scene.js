@@ -97,12 +97,14 @@ Component({
     reloadView(e, list, isLastPage, callback = null) {
       const LIST = this.data.list;
       const HEIGHTS = this.heights;
+      const KEY = this.properties.imageKey;
       list.forEach(item => {
         const CURRENT = this.getMinPosition(HEIGHTS);
-        console.log(CURRENT, JSON.stringify(this.heights));
+        console.log(item[KEY]);
+        // console.log(CURRENT, JSON.stringify(this.heights), item[KEY].imageWidth, item[KEY].imageHeight);
         LIST[CURRENT].push(item);
-        HEIGHTS[CURRENT] += item[this.properties.imageKey] ?
-          this.getContentImageHeight(item[this.properties.imageKey].imageWidth, item[this.properties.imageKey].imageHeight) :
+        HEIGHTS[CURRENT] += item[KEY] ?
+          this.getContentImageHeight(item[KEY].imageWidth, item[KEY].imageHeight) :
           this.getNormalHeight();
       });
       const CURRENT = this.getMinPosition(HEIGHTS);
@@ -139,7 +141,7 @@ Component({
       return this.data.pwidth / 24 * spanValue[this.properties.span] * 16 / 9;
     },
     getContentImageHeight(owidth, oheight, pwidth = this.data.pwidth, col = spanValue[this.properties.span]) {
-      return oheight / owidth * ((pwidth / 24 - 2) * col);
+      return oheight / owidth * ((pwidth / 24 - 2) * col) + 95;
     },
     triggerRefresh() {
       this.scrollElement.customRefresh();
