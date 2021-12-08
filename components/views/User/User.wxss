@@ -1,5 +1,5 @@
 /* components/views/User/User.wxss */
-@import '../../../assets/font_2840125_4udkcdat5up/iconfont.wxss';
+@import '../../../assets/font_2840125_a1ar1qxgnm/iconfont.wxss';
 
 .flex-row {
   display: flex;
