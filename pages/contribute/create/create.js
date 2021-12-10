@@ -33,6 +33,7 @@ Page({
     tagId: 0, // 摄影标签ID
     tagLabel: '', // 摄影标签文本
     images: getBaseImages(),
+    ids: [], // 关联作品数据
   },
   onShow() {
     this.setData({

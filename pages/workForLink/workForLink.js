@@ -20,12 +20,14 @@ Page({
     ids: [],
     loading: false
   },
+  prevPage: null,
+  isCreate: false,
 
   onLoad: function (options) {
     this.setData({
       type: options.type,
       windowWidth: APP.globalData.deviceInfo.windowWidth
-    })
+    });
   },
 
   handleGetData(e) {
@@ -34,14 +36,17 @@ Page({
       token: APP.globalData.userInfo.token
     }, e.detail);
     const PAGES = getCurrentPages();
-    const PrevPage = PAGES[PAGES.length - 2];
+    this.prevPage = PAGES[PAGES.length - 2];
+    this.isCreate = this.prevPage.is === 'pages/contribute/create/create';
     if (this.options.type === 'glamour') {
       url = 'glamour/linkChakaList';
-      data.glamourId = PrevPage.data.subject.glamourId;
+      console.log(this.isCreate);
+      data.glamourId = this.isCreate ? 0 : this.prevPage.data.subject.glamourId;
     } else {
       url = 'chaka/linkGlamourList';
-      data.chakaId = PrevPage.data.subject.chakaId;
+      data.chakaId = this.isCreate ? 0 : this.prevPage.data.subject.chakaId;
     }
+    data.ids = this.prevPage.data.ids ? this.prevPage.data.ids.join(',') : '';
     api({
       url,
       data
@@ -87,49 +92,64 @@ Page({
 
   // 提交关联
   handleSubmit() {
-    wx.showLoading({
-      title: '正在处理',
-      mask: true
-    });
-    this.setData({
-      loading: true
-    });
-    let url, data = {
-      uid: APP.globalData.userInfo.uid,
-      token: APP.globalData.userInfo.token
-    };
-    const PAGES = getCurrentPages();
-    const PrevPage = PAGES[PAGES.length - 2];
-    if (this.data.type === 'glamour') {
-      url = 'glamour/linkChaka';
-      data.glamourId = PrevPage.data.subject.glamourId;
-      data.chakaIds = this.data.ids.join(',')
+    if (this.isCreate) {
+      this.prevPage.setData({
+        ids: this.data.ids
+      });
+      wx.navigateBack();
     } else {
-      url = 'chaka/linkGlamour';
-      data.chakaId = PrevPage.data.subject.chakaId;
-      data.glamourIds = this.data.ids.join(',')
-    }
-    api({
-      url,
-      method: 'POST',
-      data
-    }).then(() => {
-      wx.showToast({
-        title: '提交成功！',
+      wx.showLoading({
+        title: '正在处理',
+        mask: true
       });
-      setTimeout(wx.navigateBack.bind(this, {}), 1500);
-    }).catch(() => {
       this.setData({
-        loading: false
+        loading: true
       });
-      wx.hideLoading();
-    });
+      let url, data = {
+        uid: APP.globalData.userInfo.uid,
+        token: APP.globalData.userInfo.token
+      };
+      if (this.data.type === 'glamour') {
+        url = 'glamour/linkChaka';
+        data.glamourId = this.prevPage.data.subject.glamourId;
+        data.chakaIds = this.data.ids.join(',')
+      } else {
+        url = 'chaka/linkGlamour';
+        data.chakaId = this.prevPage.data.subject.chakaId;
+        data.glamourIds = this.data.ids.join(',')
+      }
+      api({
+        url,
+        method: 'POST',
+        data
+      }).then(() => {
+        wx.showToast({
+          title: '提交成功！',
+        });
+        setTimeout(wx.navigateBack.bind(this, {}), 1500);
+      }).catch(() => {
+        this.setData({
+          loading: false
+        });
+        wx.hideLoading();
+      });
+    }
   },
 
   handleSortEnd(e) {
     this.setData({
       ids: e.detail.listData.map(item => item.chakaId || item.glamourId)
     });
+  },
+
+  handleRemoveImage(e) {
+    const KEY = e.detail.chakaId ? 'chakaId' : 'glamourId';
+    const ID = e.detail[KEY];
+    let ids = this.data.ids;
+    let list = this.data.list;
+    ids.splice(ids.findIndex(item => item === ID), 1);
+    list.splice(list.findIndex(item => item[KEY] === ID), 1);
+    this.setData({ ids, list });
   },
 
   onShareAppMessage,

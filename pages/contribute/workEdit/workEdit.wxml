@@ -1,8 +1,4 @@
 <!--pages/contribute/workEdit/workEdit.wxml-->
 <view class="wrapper">
-  <glamour-submit active="{{ active }}" images="{{ images }}" title="{{ title }}" description="{{ description }}"
-    style-label="{{ styleLabel }}" style-id="{{ styleId }}" tag-label="{{ tagLabel }}" tag-id="{{ tagId }}"
-    eventTitle="{{ eventTitle }}" eventId="{{ eventId }}" work-type="{{ workType }}" editId="{{ workId }}"
-    bind:imageChange="handleImageChange" bind:fieldChange="handleInputField"
-    active="{{ workType === 'glamour' ? 0 : 1 }}" />
+  <glamour-submit active="{{ active }}" images="{{ images }}" title="{{ title }}" description="{{ description }}" style-label="{{ styleLabel }}" style-id="{{ styleId }}" tag-label="{{ tagLabel }}" tag-id="{{ tagId }}" ids="{{ ids }}" eventTitle="{{ eventTitle }}" eventId="{{ eventId }}" work-type="{{ workType }}" editId="{{ workId }}" bind:imageChange="handleImageChange" bind:fieldChange="handleInputField" active="{{ workType === 'glamour' ? 0 : 1 }}" />
 </view>

@@ -2,7 +2,7 @@
 <wxs src="../../../../utils/utils.wxs" module="utils" />
 <view class="container" wx:if="{{ data }}">
   <van-nav-bar title="{{ current + 1 }}/{{ data.glamourUrls.length || data.images.length }}" left-arrow bind:click-left="onClickLeft" bind:click-right="onClickRight" fixed border="{{ false }}" custom-class="vex-nav-bar" />
-  <swiper class="swiper" current="{{ current }}" bindchange="handleSwiperChange" bindtap="multipleTap" bind:longpress="longTap" bindtouchstart="touchStart" bindtouchend="touchEnd" bindtouchcancel="handleTouchCancel">
+  <swiper class="swiper" indicator-dots current="{{ current }}" bindchange="handleSwiperChange" bindtap="multipleTap" bind:longpress="longTap" bindtouchstart="touchStart" bindtouchend="touchEnd" bindtouchcancel="handleTouchCancel">
     <swiper-item wx:if="{{ type === 'glamour' }}" class="swiper-item flex-col flex-align-center" wx:for="{{ data.glamourUrls }}" wx:key="index" data-index="{{ index }}">
       <image class="image" src="{{ item }}" mode="{{ appPlatform === 'wechat' ? 'heightFix' : 'widthFix' }}" bind:error="imageLoadError" />
     </swiper-item>
@@ -30,8 +30,7 @@
         <view class="popup-left-tags flex-row">
           <!-- 分类标签 -->
           <block wx:if="{{ data.glamourId }}">
-            <view class="chaka-tag-item flex-row flex-align-center">{{ data.jobName }} / {{ data.raceName }} / {{
-              data.sexName }}</view>
+            <view class="chaka-tag-item flex-row flex-align-center">{{ data.jobName }} / {{ data.raceName }} / {{ data.sexName }}</view>
           </block>
           <!-- 摄影标签 -->
           <block wx:else>
@@ -44,11 +43,11 @@
               <text>{{ data.tag }}</text>
             </navigator>
           </block>
-          <navigator wx:if="{{ data.linkNum }}" class="chaka-tag-item flex-row flex-align-center" url="/pages/link/{{ type === 'glamour' ? 'chaka' : 'glamour' }}/index?id={{ data.glamourId || data.chakaId }}&title={{ data.title }}">
-            <text class="iconfont i-sc-link"></text>
-            <text>有{{ data.linkNum }}个关联{{ data.glamourId ? '摄影' : '幻化' }}</text>
-          </navigator>
         </view>
+        <navigator wx:if="{{ data.linkNum }}" class="chaka-tag-item flex-row flex-align-center" url="/pages/link/{{ type === 'glamour' ? 'chaka' : 'glamour' }}/index?id={{ data.glamourId || data.chakaId }}&title={{ data.title }}">
+          <text class="iconfont i-sc-link link-icon"></text>
+          <text>有{{ data.linkNum }}个关联作品</text>
+        </navigator>
       </view>
     </view>
     <view class="popup-footer flex-col flex-align-center">

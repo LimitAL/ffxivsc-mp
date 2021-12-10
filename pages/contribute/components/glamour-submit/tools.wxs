@@ -1,0 +1,5 @@
+module.exports = {
+  linkLabel: function (ids) {
+    return !ids || ids.length === 0 ? '请选择' : ('已选择' + ids.length + '个');
+  }
+}

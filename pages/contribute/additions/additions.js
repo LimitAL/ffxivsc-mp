@@ -234,7 +234,8 @@ Page({
       raceId: this.data.raceId,
       sexId: this.data.sexId,
       glamourUrls: PrevPage.data.images.filter(item => item.url).map(item => item.url).join(','),
-      items: JSON.stringify(items)
+      items: JSON.stringify(items),
+      chakaIds: PrevPage.data.ids.join(',')
     };
   },
 

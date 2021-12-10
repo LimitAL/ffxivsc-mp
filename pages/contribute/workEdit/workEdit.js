@@ -29,6 +29,7 @@ Page({
     tagId: 0, // 摄影标签ID
     tagLabel: '', // 摄影标签文本
     images: getBaseImages(),
+    ids: []
   },
   originData: null,
   onLoad: function (options) {

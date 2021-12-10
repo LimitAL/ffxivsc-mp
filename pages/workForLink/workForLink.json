@@ -1,4 +1,5 @@
 {
+  "navigationBarTitleText": "作品关联",
   "usingComponents": {
     "ffxivsc-scroll-view": "/components/base/ffxivsc-scroll-view/ffxivsc-scroll-view",
     "van-icon": "@vant/weapp/icon/index",

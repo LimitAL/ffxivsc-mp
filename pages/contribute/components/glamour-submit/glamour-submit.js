@@ -58,6 +58,9 @@ Component({
     description: {
       type: String,
       value: ''
+    },
+    ids: {
+      type: Array
     }
   },
   data: {
@@ -189,7 +192,8 @@ Component({
         eventId: this.properties.eventId,
         styleId: this.properties.styleId,
         tagId: this.properties.tagId,
-        imageIds: this.properties.images.filter(item => item.url).map(item => item.id).join(',')
+        imageIds: this.properties.images.filter(item => item.url).map(item => item.id).join(','),
+        glamourIds: this.properties.ids.join(',')
       }
       if (this.properties.editId) {
         url = 'works/editChaka';

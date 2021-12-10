@@ -22,6 +22,8 @@ Component({
 
   },
   methods: {
-
+    handleTapRemove() {
+      this.triggerEvent('remove', this.properties.itemData);
+    }
   }
 })

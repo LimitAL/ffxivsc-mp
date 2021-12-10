@@ -79,7 +79,7 @@
           "scene": null
         },
         {
-          "name": "pages/contribute/create/create",
+          "name": "作品投稿",
           "pathName": "pages/contribute/create/create",
           "query": "",
           "scene": null
@@ -214,6 +214,18 @@
           "name": "pages/canvasForUser/canvasForUser",
           "pathName": "pages/canvasForUser/canvasForUser",
           "query": "",
+          "scene": null
+        },
+        {
+          "name": "摄影详情（有关联）",
+          "pathName": "pages/detail/detail",
+          "query": "id=651&type=chaka",
+          "scene": null
+        },
+        {
+          "name": "幻化详情（有关联）",
+          "pathName": "pages/detail/detail",
+          "query": "id=67420&type=glamour",
           "scene": null
         }
       ]

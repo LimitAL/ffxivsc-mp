@@ -1,31 +1,26 @@
 <!--pages/contribute/components/glamour-submit/glamour-submit.wxml-->
+<wxs src="./tools.wxs" module="wxs" />
 <view class="flex-col">
   <van-cell use-label-slot border="{{ false }}">
     <text slot="title">投稿标题<text class="tips-text">（必填）</text></text>
-    <van-field class="field-control" slot="label" custom-class="vex-field-control" placeholder="填写投稿的标题"
-      bind:change="handleInputField" data-key="title" value="{{ title }}" />
+    <van-field class="field-control" slot="label" custom-class="vex-field-control" placeholder="填写投稿的标题" bind:change="handleInputField" data-key="title" value="{{ title }}" />
   </van-cell>
   <van-cell title="投稿说明" use-label-slot border="{{ false }}">
-    <van-field class="field-control" slot="label" custom-class="vex-field-control"
-      placeholder="{{ active === 1 ? '在哪里拍的？天气如何？分享一下吧！' : '填写投稿的说明' }}" bind:change="handleInputField"
-      data-key="description" value="{{ description }}" type="textarea" autosize="{{ { minHeight: 60 } }}"
-      show-word-limit maxlength="100" />
+    <van-field class="field-control" slot="label" custom-class="vex-field-control" placeholder="{{ active === 1 ? '在哪里拍的？天气如何？分享一下吧！' : '填写投稿的说明' }}" bind:change="handleInputField" data-key="description" value="{{ description }}" type="textarea" autosize="{{ { minHeight: 60 } }}" show-word-limit maxlength="100" />
   </van-cell>
-  <van-cell wx:if="{{ active === 0 }}" title="主题活动" isLink value="{{ eventId ? eventTitle : '请选择' }}"
-    border="{{ false }}" url="/pages/contribute/eventSelect/eventSelect?type=1" />
+  <van-cell wx:if="{{ active === 0 }}" title="主题活动" isLink value="{{ eventId ? eventTitle : '请选择' }}" border="{{ false }}" url="/pages/contribute/eventSelect/eventSelect?type=1" />
+  <van-cell wx:if="{{ !editId }}" title="关联{{ active === 0 ? '摄影' : '幻化' }}投稿" isLink value="{{ wxs.linkLabel(ids) }}" border="{{ false }}" url="/pages/workForLink/workForLink?type={{ active === 0 ? 'glamour' : 'chaka' }}" />
   <van-divider hairline customStyle="margin: 5px 0" />
   <!-- 投稿信息：摄影投稿特有 -->
   <block wx:if="{{ active === 1 }}">
     <van-cell use-label-slot title="投稿信息" border="{{ false }}">
       <view class="chaka-field flex-col" slot="label">
-        <van-cell isLink value="{{ styleLabel || '请选择' }}" border="{{ false }}" bind:click="handleTapStyle"
-          use-label-slot>
+        <van-cell isLink value="{{ styleLabel || '请选择' }}" border="{{ false }}" bind:click="handleTapStyle" use-label-slot>
           <text slot="title">分类<text class="tips-text">（必填）</text></text>
           <text slot="label" class="style-label">※如您的作品使用了合成技法，请选择合成分类</text>
         </van-cell>
         <van-cell title="标签" isLink value="{{ tagLabel || '请选择' }}" border="{{ false }}" bind:click="handleTapTag" />
-        <van-cell title="主题活动" isLink value="{{ eventId ? eventTitle : '请选择' }}" border="{{ false }}"
-          url="/pages/contribute/eventSelect/eventSelect?type=2" />
+        <van-cell title="主题活动" isLink value="{{ eventId ? eventTitle : '请选择' }}" border="{{ false }}" url="/pages/contribute/eventSelect/eventSelect?type=2" />
       </view>
     </van-cell>
     <van-divider hairline customStyle="margin: 5px 0" />
@@ -33,9 +28,7 @@
   <van-cell use-label-slot border="{{ false }}">
     <text slot="title">投稿图片<text class="tips-text">（首张封面必传）</text></text>
     <view slot="label" class="column">
-      <wxp-drag generic:item="image-item" list-data="{{ images }}" columns="{{ 3 }}" item-height="108"
-        active-mode="{{ active }}" bind:sortend="handleSortEnd" bind:click="handleClickImage"
-        bind:remove="handleRemoveImage">
+      <wxp-drag generic:item="image-item" list-data="{{ images }}" columns="{{ 3 }}" item-height="108" active-mode="{{ active }}" bind:sortend="handleSortEnd" bind:click="handleClickImage" bind:remove="handleRemoveImage">
       </wxp-drag>
     </view>
   </van-cell>
@@ -49,5 +42,4 @@
   <navigator class="protocols" url="/pages/auditRules/auditRules?type={{ active + 1 }}">投稿前请阅读投稿须知 ></navigator>
 </view>
 
-<van-action-sheet title="请选择摄影分类" show="{{ show }}" actions="{{ actions }}" bind:close="onClose" bind:select="onSelect"
-  cancel-text="关闭" bind:cancel="onClose" />
+<van-action-sheet title="请选择摄影分类" show="{{ show }}" actions="{{ actions }}" bind:close="onClose" bind:select="onSelect" cancel-text="关闭" bind:cancel="onClose" />
