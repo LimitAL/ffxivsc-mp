@@ -73,7 +73,7 @@
           "scene": null
         },
         {
-          "name": "pages/user/user",
+          "name": "个人中心",
           "pathName": "pages/user/user",
           "query": "",
           "scene": null
@@ -226,6 +226,12 @@
           "name": "幻化详情（有关联）",
           "pathName": "pages/detail/detail",
           "query": "id=67420&type=glamour",
+          "scene": null
+        },
+        {
+          "name": "我的幻化收藏夹",
+          "pathName": "pages/collection/collection",
+          "query": "type=1&authorId=",
           "scene": null
         }
       ]

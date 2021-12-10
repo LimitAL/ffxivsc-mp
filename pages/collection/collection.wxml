@@ -5,14 +5,15 @@
 
 <view class="container flex-col">
   <view class="content">
-    <van-cell icon="arrow" wx:for="{{ list }}" wx:key="favoriteId" center
-      url="/pages/collectionContent/collectionContent?type={{ type }}&id={{ item.favoriteId }}&authorId={{ authorId }}">
+    <van-cell icon="arrow" wx:for="{{ list }}" wx:key="favoriteId" center url="/pages/collectionContent/collectionContent?type={{ type }}&id={{ item.favoriteId }}&authorId={{ authorId }}">
       <view class="title" slot="title">
         <text>{{ item.favoriteName }}</text>
         <text class="collection-number">{{ item.collectionNumber }}</text>
       </view>
-      <van-icon slot="right-icon" name="ellipsis" size="20px" catchtap="handleTapExtra" custom-class="vex-icon-class"
-        wx:if="{{ !authorId && item.favoriteId !== 0 }}" data-index="{{ index }}" />
+      <block wx:if="{{ !authorId && item.favoriteId !== 0 }}">
+        <van-icon slot="right-icon" name="{{ item.isShow === 1 ? 'eye-o' : 'closed-eye' }}" size="20px" catchtap="handleTapShowState" custom-class="vex-icon-class" data-index="{{ index }}" />
+        <van-icon slot="right-icon" name="ellipsis" size="20px" catchtap="handleTapExtra" custom-class="vex-icon-class" data-index="{{ index }}" />
+      </block>
     </van-cell>
   </view>
 
@@ -22,7 +23,8 @@
   </view>
 </view>
 
-<van-action-sheet show="{{ show }}" actions="{{ actions }}" bind:close="onClose" bind:select="onSelect" cancel-text="取消"
-  bind:cancel="onClose" />
+<van-action-sheet show="{{ show }}" actions="{{ actions }}" bind:close="onClose" bind:select="onSelect" cancel-text="取消" bind:cancel="onClose" />
 
 <van-dialog id="van-dialog" />
+
+<van-toast id="van-toast" />

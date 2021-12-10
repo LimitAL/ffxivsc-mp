@@ -98,6 +98,9 @@
       "selectedIconPath": "/images/tabbar/userSelected.png"
     }]
   },
+  "usingComponents": {
+    "van-toast": "@vant/weapp/toast/index"
+  },
   "resizable": true,
   "darkmode": true,
   "themeLocation": "configs/theme.json",

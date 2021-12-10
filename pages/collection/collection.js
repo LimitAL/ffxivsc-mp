@@ -2,6 +2,7 @@
 import { onShareAppMessage, onShareTimeline } from "../../utils/commonPageFunc";
 import { api } from "../../utils/http";
 import Dialog from '../../miniprogram_npm/@vant/weapp/dialog/dialog';
+import Toast from '../../miniprogram_npm/@vant/weapp/toast/toast';
 const APP = getApp();
 
 Page({
@@ -116,6 +117,39 @@ Page({
     }).catch(() => {
       wx.hideLoading();
     });
+  },
+
+  handleTapShowState(e) {
+    const INDEX = e.currentTarget.dataset.index;
+    const ITEM = this.data.list[INDEX];
+    Dialog.confirm({
+      title: (ITEM.isShow === 1 ? '隐藏' : '显示') + '收藏夹',
+      message: '要改变收藏夹 ' + ITEM.favoriteName + ' 的私密状态吗？'
+    }).then(() => {
+      Toast.loading({
+        message: '正在处理',
+        forbidClick: true,
+        duration: 0
+      });
+      api({
+        url: 'collection/changeFavoriteShow',
+        method: 'POST',
+        data: {
+          uid: APP.globalData.userInfo.uid,
+          token: APP.globalData.userInfo.token,
+          type: this.data.type,
+          favoriteId: ITEM.favoriteId,
+          isShow: ITEM.isShow === 1 ? 0 : 1
+        }
+      }).then(() => {
+        Toast.success('修改成功');
+        APP.resetCollection(this.data.type === 1 ? 'glamour' : 'chaka');
+        this.getData();
+      }).catch(() => {
+        Toast.clear();
+      });
+    });
+
   },
 
   onClose() {
