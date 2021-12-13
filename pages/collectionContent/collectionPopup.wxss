@@ -1,0 +1,46 @@
+.vex-popup {
+  width: 300px;
+}
+
+.popup-footer {
+  text-align: center;
+  color: #fff;
+  text-shadow: 1px 1px 2px #666;
+}
+
+.popup-right {
+  bottom: 20px;
+  right: 0;
+  color: #fff;
+}
+
+.popup-left {
+  left: 0;
+}
+
+.van-popup-title {
+  padding: 10px 5px 0 15px;
+  border-bottom: 1px solid var(--background-color-secondary);
+}
+
+.van-popup-title-main {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.van-popup-title-sub {
+  color: var(--text-color-secondary);
+}
+
+.scroll-view {
+  max-height: 400rpx;
+}
+
+.van-popup-button {
+  padding: 10px;
+}
+
+.vex-cell-class {
+  margin: 6px 0;
+  border-radius: 7px;
+}

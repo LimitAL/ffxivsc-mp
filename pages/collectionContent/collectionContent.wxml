@@ -4,21 +4,40 @@
 </page-meta>
 <wxs src="../../utils/utils.wxs" module="wxs" />
 <view class="wrapper">
+  <van-nav-bar id="header">
+    <view class="nav-bar-left flex-row flex-align-center" slot="left">
+      <block wx:if="{{ !isEdit }}">
+        <navigator class="return-btn flex-row flex-align-center" open-type="navigateBack">
+          <van-icon name="arrow-left" size="20px" />
+        </navigator>
+        <van-button wx:if="{{ !authorId }}" size="mini" round plain type="primary" bind:click="handleSwitchEditState">移动</van-button>
+      </block>
+      <block wx:else>
+        <van-button size="mini" type="primary" bind:click="handleShowMoveModal">确认</van-button>
+        <!-- <van-button size="mini" type="warning">全选</van-button> -->
+        <van-button size="mini" bind:click="handleSwitchEditState">取消</van-button>
+        <text class="selected-text">已选中{{ selectedItems.length }}项</text>
+      </block>
+    </view>
+    <view wx:if="{{ !isEdit }}" class="nav-bar-title" slot="title">
+      {{ type === 1 ? '幻化' : '摄影' }}收藏列表
+    </view>
+  </van-nav-bar>
   <ffxivsc-scroll-view wx:if="{{ ready && type > 0 }}" class="scroll-view" headHeight="{{ headHeight }}" bind:onload="handleGetData" finished="{{ finished }}" empty="{{ empty }}">
     <view class="block-content flex-row">
       <block wx:for="{{ list }}" wx:key="chakaId">
-        <navigator class="content-item" url="/pages/detail/detail?id={{ item.chakaId || item.glamourId }}&type={{ type === 1 ? 'glamour' : 'chaka' }}" wx:if="{{ item }}">
+        <view class="content-item" wx:if="{{ item }}" data-id="{{ item.chakaId || item.glamourId }}" data-collectionId="{{ item.collectionId }}" data-type="{{ type === 1 ? 'glamour' : 'chaka' }}" catchtap="handleTapItem">
           <van-image custom-class="vex-image" image-class="vex-image-class" src="{{ item.coverUrl || item.images.imageUrl }}?w=250" fit="{{ type === 1 ? 'fill' : 'cover' }}" width="244rpx" height="{{ type === 1 ? '433.778rpx' : '244rpx' }}" lazy-load />
           <view class="content-info flex-row">
             <view class="flex-row flex-align-center">
               <van-icon size="18px" name="like-o" />
               <text>{{ item.collectionNum || item.collectionNumber || 0 }}</text>
             </view>
-            <view wx:if="{{ item.isVisible !== 1 }}">
-              <!-- <van-icon size="18px" name="clock-o" /> -->
-            </view>
           </view>
-        </navigator>
+          <view wx:if="{{ isEdit && wxs.show(item.collectionId, selectedItems) }}" class="selected-icon flex-col flex-align-center">
+            <van-icon name="passed" size="120rpx" color="#18c699" />
+          </view>
+        </view>
         <view class="content-item content-item-ad" wx:else hidden="{{ wxs.show(index, loadFailADID) }}">
           <ad-custom unit-id="{{ type === 1 ? 'adunit-d87226e9467ebf1b' : 'adunit-dd9482a4ac687f30' }}" data-adid="{{ index }}" bind:error="adLoadError"></ad-custom>
         </view>
@@ -29,3 +48,20 @@
     </view>
   </ffxivsc-scroll-view>
 </view>
+
+<!-- 收藏夹 -->
+<van-popup custom-class="{{ collectionPosition === 'center' ? 'vex-popup' : '' }}" show="{{ show }}" position="{{ collectionPosition }}" bind:close="handleSwitchShow" round>
+  <view class="van-popup-title flex-col">
+    <text class="van-popup-title-main">移动{{ selectedItems.length }}个作品</text>
+    <text class="van-popup-title-sub">请选定要移动的目标收藏夹</text>
+  </view>
+  <scroll-view class="scroll-view" scroll-y>
+    <van-cell title="{{ item.favoriteName }}" value="{{ item.collectionNumber }}" is-link wx:for="{{ favorite }}" wx:key="favoriteId" bind:click="handleTapCollectionAction" id="{{ item.favoriteId }}" />
+    <view class="van-popup-empty">没有可用的收藏夹</view>
+  </scroll-view>
+  <!-- <view class="van-popup-button">
+    <van-button round block plain="{{ theme === 'dark' }}" type="info" size="small" bind:click="handleTapCreateCollection">新建收藏夹</van-button>
+  </view> -->
+</van-popup>
+
+<van-toast id="van-toast" />

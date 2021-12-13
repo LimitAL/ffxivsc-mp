@@ -1,7 +1,12 @@
 {
+  "navigationStyle": "custom",
   "usingComponents": {
     "ffxivsc-scroll-view": "/components/base/ffxivsc-scroll-view/ffxivsc-scroll-view",
+    "van-nav-bar": "@vant/weapp/nav-bar/index",
     "van-image": "@vant/weapp/image/index",
-    "van-icon": "@vant/weapp/icon/index"
+    "van-icon": "@vant/weapp/icon/index",
+    "van-cell": "@vant/weapp/cell/index",
+    "van-popup": "@vant/weapp/popup/index",
+    "van-button": "@vant/weapp/button/index"
   }
 }

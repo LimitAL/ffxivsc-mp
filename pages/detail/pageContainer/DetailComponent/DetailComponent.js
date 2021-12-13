@@ -103,7 +103,6 @@ Component({
         windowHeight: APP.globalData.deviceInfo.windowHeight
       });
       // 获取胶囊信息
-      console.log(this.data.windowHeight);
       const MenuBtnInfo = wx.getMenuButtonBoundingClientRect();
       this.setData({
         menuBtnBottom: MenuBtnInfo.bottom,

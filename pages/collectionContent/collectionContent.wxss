@@ -1,4 +1,5 @@
 /* pages/collectionContent/collectionContent.wxss */
+@import "./collectionPopup.wxss";
 
 .block-content {
   justify-items: flex-start;
@@ -34,4 +35,30 @@
 
 .content-item-ad {
   width: 244rpx;
+}
+
+.return-btn {
+  padding-right: 10px;
+}
+
+.selected-icon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  justify-content: center;
+  text-shadow: 1px 1px 1px #333;
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+.selected-text,
+.van-popup-empty {
+  font-size: 12px;
+  color: var(--disabled-color);
+}
+
+.van-popup-empty {
+  padding: 10px;
+  text-align: center;
 }

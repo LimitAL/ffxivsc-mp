@@ -1,9 +1,10 @@
 // pages/collectionContent/collectionContent.js
+import Toast from '../../miniprogram_npm/@vant/weapp/toast/toast';
 import { onShareAppMessage, onShareTimeline } from "../../utils/commonPageFunc";
+import { getElemHeight } from '../../utils/util';
 import { api } from "../../utils/http";
 const APP = getApp();
 const KEY_MAP = ['', 'glamour', 'chaka']
-// envVersion: APP.globalData.envVersion,
 
 Page({
   data: {
@@ -15,7 +16,12 @@ Page({
     empty: false,
     type: 0,
     AD_SPACE: 0,
-    loadFailADID: []
+    loadFailADID: [],
+    isEdit: false,
+    favorite: [],
+    collectionPosition: 'center',
+    show: false,
+    selectedItems: []
   },
 
   type: 1,
@@ -30,6 +36,24 @@ Page({
       authorId: options.authorId,
       ready: true,
       AD_SPACE: options.authorId ? 12 : 18
+    });
+  },
+
+  onShow() {
+    if (!this.data.authorId) {
+      APP.getCollection(this.data.type).then(res => {
+        this.setData({
+          favorite: res.filter(item => item.favoriteId !== parseInt(this.id))
+        });
+      });
+    }
+    // 获取导航高度
+    getElemHeight('#header', this).then(height => {
+      this.setData({
+        headHeight: height,
+      });
+    }).catch(() => {
+      console.log('未登录');
     });
   },
 
@@ -88,6 +112,68 @@ Page({
     let loadFailADID = this.data.loadFailADID;
     loadFailADID.push(adid);
     this.setData({ loadFailADID });
+  },
+
+  handleTapItem(e) {
+    const DATASET = e.currentTarget.dataset;
+    if (this.data.isEdit) {
+      let selectedItems = this.data.selectedItems;
+      const INDEX = selectedItems.findIndex(item => item === DATASET.collectionid);
+      if (INDEX > -1) {
+        selectedItems.splice(INDEX, 1);
+      } else {
+        selectedItems.push(DATASET.collectionid);
+      }
+      this.setData({ selectedItems });
+    } else {
+      wx.navigateTo({
+        url: '/pages/detail/detail?id=' + DATASET.id + '&type=' + DATASET.type,
+      });
+    }
+  },
+
+  handleTapCollectionAction(e) {
+    const ID = e.currentTarget.id;
+    Toast.loading({
+      message: '正在处理',
+      forbidClick: true,
+      duration: 0
+    });
+    api({
+      url: 'collection/moveFavoriteCollection',
+      method: 'POST',
+      data: {
+        uid: APP.globalData.userInfo.uid,
+        token: APP.globalData.userInfo.token,
+        type: this.data.type,
+        favoriteId: ID,
+        collectionIds: this.data.selectedItems.join(',')
+      }
+    }).then(() => {
+      Toast.success('移动成功');
+      APP.resetCollection(this.data.type === 1 ? 'glamour' : 'chaka');
+      this.triggerRefresh();
+      this.setData({
+        selectedItems: [],
+        show: false,
+        isEdit: false
+      });
+    }).catch(() => {
+      Toast.clear();
+    });
+  },
+
+  // 编辑模式切换
+  handleSwitchEditState() {
+    this.setData({ isEdit: !this.data.isEdit });
+  },
+
+  handleShowMoveModal() {
+    this.handleSwitchShow();
+  },
+
+  handleSwitchShow() {
+    this.setData({ show: !this.data.show });
   },
 
   onShareAppMessage,
