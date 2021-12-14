@@ -9,6 +9,10 @@ const URL_MAP = {
     title: '用户注册协议',
     url: 'https://app.ffxivsc.cn/user_agreement.htm'
   }, // 用户注册协议
+  demo: {
+    title: '测试页面',
+    url: 'https://bcy.net/item/detail/7039049576266865668?_source_page=draw'
+  }
 };
 
 

@@ -233,6 +233,12 @@
           "pathName": "pages/collection/collection",
           "query": "type=1&authorId=",
           "scene": null
+        },
+        {
+          "name": "测试Web-View",
+          "pathName": "pages/webview/webview",
+          "query": "type=demo",
+          "scene": null
         }
       ]
     }
