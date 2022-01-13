@@ -75,6 +75,12 @@ Page({
               'share.image_url': originImageUrl
             });
             this.initWidget(res.data);
+          }).catch(() => {
+            wx.hideLoading();
+            wx.showModal({
+              content: 'getImage服务错误，请联系管理员',
+              showCancel: false
+            });
           });
         } else {
           wx.showToast({ title: '分享模板生成失败', icon: 'none' });

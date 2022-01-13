@@ -207,6 +207,10 @@ Page({
       }
     }).catch(e => {
       wx.hideLoading();
+      wx.showModal({
+        content: 'getImage服务错误，请联系管理员',
+        showCancel: false
+      });
       log.error('[用户卡片分享]加载用户头像失败！', e);
     });
   },

@@ -79,6 +79,12 @@ Page({
             });
             this.subjects = res.data;
             this.initWidget();
+          }).catch(() => {
+            wx.showModal({
+              content: 'getImage服务错误，请联系管理员',
+              showCancel: false
+            });
+            wx.hideLoading();
           });
           // 获取用户头像
           res.data.avatar && getImageStream({
@@ -86,11 +92,16 @@ Page({
             uid: APP.globalData.userInfo.uid,
             token: APP.globalData.userInfo.token
           }).then(e => {
-            // const originImageUrl = res.data.glamourUrls[0];
             this.avatar = 'data:image/png;base64,' + wx.arrayBufferToBase64(e);
             if (this.subject) {
               this.initWidget();
             }
+          }).catch(() => {
+            wx.showModal({
+              content: 'getImage服务错误，请联系管理员',
+              showCancel: false
+            });
+            wx.hideLoading();
           });
         } else {
           wx.showToast({ title: '分享模板生成失败', icon: 'none' });
