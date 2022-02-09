@@ -37,10 +37,11 @@
           "scene": null
         },
         {
-          "name": "pages/settings/setting/setting",
+          "name": "设置",
           "pathName": "pages/settings/setting/setting",
           "query": "",
-          "scene": null
+          "scene": null,
+          "launchMode": "default"
         },
         {
           "name": "pages/reports/report/report",

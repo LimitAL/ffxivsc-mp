@@ -16,16 +16,6 @@ export const JOB = [{
     type: 2,
     classJob: '所有职业',
   }, {
-    text: '战斗精英通用',
-    id: 8,
-    type: 2,
-    classJob: '所有职业',
-  }, {
-    text: '魔法导师通用',
-    id: 9,
-    type: 2,
-    classJob: '所有职业',
-  }, {
     text: '防护职业通用',
     id: 2,
     type: 2,
@@ -45,6 +35,26 @@ export const JOB = [{
     id: 5,
     type: 2,
     classJob: '吟游诗人 机工士 舞者',
+  }, {
+    text: '强袭职业通用',
+    id: 10,
+    type: 2,
+    classJob: '所有职业',
+  }, {
+    text: '制敌职业通用',
+    id: 11,
+    type: 2,
+    classJob: '所有职业',
+  }, {
+    text: '战斗精英通用(防护+进攻)',
+    id: 8,
+    type: 2,
+    classJob: '所有职业',
+  }, {
+    text: '魔法导师通用(魔法+治疗)',
+    id: 9,
+    type: 2,
+    classJob: '所有职业',
   }, {
     text: '生产职业通用',
     id: 6,

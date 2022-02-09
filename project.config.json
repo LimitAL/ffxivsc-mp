@@ -63,7 +63,7 @@
     "ignoreUploadUnusedFiles": true
   },
   "compileType": "miniprogram",
-  "libVersion": "2.21.2",
+  "libVersion": "2.18.0",
   "appid": "wxfdf7bbb1bc429ba3",
   "projectname": "ffxivsc",
   "debugOptions": {
