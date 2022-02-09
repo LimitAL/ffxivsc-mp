@@ -133,10 +133,8 @@ Component({
           APP.globalData.refreshFlag.base = false;
         }
         wx.stopPullDownRefresh();
-      }).catch(e => {
-        if (e.data.status === 2) {
-          APP.resetUserInfo();
-        }
+      }).catch(() => {
+        APP.resetUserInfo();
         wx.stopPullDownRefresh();
       });
     },

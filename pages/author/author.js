@@ -5,19 +5,32 @@ Page({
     uid: ''
   },
   userElement: null,
+  loadInit: false,
 
   onLoad: function (options) {
     this.setData({
       uid: options.id
     }, () => {
       this.userElement = this.selectComponent('#user');
-      this.userElement.init();
+      this.userComponentInit();
+      this.loadInit = true;
     });
   },
 
   onShow() {
+    if (this.loadInit && this.userElement) {
+      this.userComponentInit();
+    }
+  },
+
+  userComponentInit() {
     if (this.userElement) {
       this.userElement.init();
+    } else {
+      setTimeout(() => {
+        this.userElement = this.selectComponent('#user');
+        this.userElement.init();
+      }, 500);
     }
   },
 
