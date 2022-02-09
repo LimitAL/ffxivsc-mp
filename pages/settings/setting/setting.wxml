@@ -2,6 +2,7 @@
 <view class="wrapper">
   <van-cell-group custom-class="vex-cell-group">
     <van-cell title="账号设置" isLink url="/pages/settings/account/account" />
+    <van-cell title="WiFi状态下加载原图" isLink value="{{ value ? '开启' : '关闭' }}" bind:click="handleTapImageLoadSwitch" />
   </van-cell-group>
   <van-cell-group custom-class="vex-cell-group">
     <van-cell title="隐私" isLink url="/pages/webview/webview?type=privacy" />
@@ -14,3 +15,5 @@
   </van-cell-group>
   <view class="exit-btn" bindtap="handleTapExit">退出登录</view>
 </view>
+
+<van-action-sheet show="{{ show }}" actions="{{ actions }}" title="请选择" cancel-text="取消" bind:close="onClose" bind:select="onSelect" bind:cancel="onClose" />

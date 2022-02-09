@@ -6,6 +6,7 @@ import { api } from './utils/http';
 import { userinfo } from './configs/initData';
 import { Notice } from './classes/Notice';
 import { DeviceInfo } from './classes/DeviceInfo';
+import { LocalSetting } from './classes/LocalSetting';
 const ENV = wx.getAccountInfoSync();
 const SYSTEM = wx.getSystemInfoSync();
 const appPlatform = SYSTEM.AppPlatform || 'wechat';
@@ -23,6 +24,11 @@ App({
   globalData: {
     appPlatform,
     globalNotice: new Notice(),
+    localSetting: null,
+    network: {
+      isConnected: true,
+      networkType: 'wifi'
+    },
     userInfo: userinfo(), // 用户基本信息
     refreshFlag: { // 个人数据更新标志位，标志位为true时，个人面板需调用接口更新数据
       base: true, // 个人基本信息
@@ -50,6 +56,22 @@ App({
       source: 'url("https://static.arinsinfinity.com/font/SCIN-Bold-2.ttf")',
       scopes: ['webview', 'native'],
       success: console.log
+    });
+    // 本地设置实例化
+    this.globalData.localSetting = new LocalSetting();
+    // 设置当前网络状态
+    wx.getNetworkType({
+      success: res => {
+        this.globalData.network.networkType = res.networkType;
+      }
+    });
+    // 注册网络状态监听事件
+    wx.onNetworkStatusChange(res => {
+      this.globalData.network.isConnected = res.isConnected;
+      this.globalData.network.networkType = res.networkType;
+      if (res.networkType !== 'wifi') {
+        wx.showToast({ title: '当前处于移动网络状态，请注意流量消耗', icon: 'none' });
+      }
     });
   },
   localDataLoad() {

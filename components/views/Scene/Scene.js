@@ -2,6 +2,7 @@
 import { api } from '../../../utils/http.js';
 import { spanValue } from '../../../configs/settings';
 import { imageLoadError } from '../../../utils/monitor';
+import { getImageUrl } from '../../../utils/util.js';
 const APP = getApp();
 
 Component({
@@ -100,8 +101,15 @@ Component({
       const KEY = this.properties.imageKey;
       list.forEach(item => {
         const CURRENT = this.getMinPosition(HEIGHTS);
-        console.log(item[KEY]);
+        // console.log(item[KEY]);
         // console.log(CURRENT, JSON.stringify(this.heights), item[KEY].imageWidth, item[KEY].imageHeight);
+        const TargetKEY = item.images ? 'images' : item.coverImage ? 'coverImage' : 'coverUrl';
+        if (TargetKEY === 'coverUrl') {
+          item[TargetKEY] = getImageUrl(item[TargetKEY]);
+        } else {
+          item[TargetKEY].imageUrl = getImageUrl(item[TargetKEY].imageUrl);
+        }
+        // console.log(KEY, item[KEY].imageUrl);
         LIST[CURRENT].push(item);
         HEIGHTS[CURRENT] += item[KEY] ?
           this.getContentImageHeight(item[KEY].imageWidth, item[KEY].imageHeight) :

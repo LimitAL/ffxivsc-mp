@@ -76,6 +76,7 @@ Page({
         pageSize: 20
       }
     }).then(res => {
+      // ! 需要做图片链接是否缩略处理，getImageUrl
       this.setData({
         list: res.data.list,
         finished: res.data.isLastPage,

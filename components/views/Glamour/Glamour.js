@@ -2,6 +2,7 @@
 import { api } from '../../../utils/http.js';
 import { spanValue } from '../../../configs/settings';
 import { imageLoadError } from '../../../utils/monitor';
+import { getImageUrl } from '../../../utils/util.js';
 const APP = getApp();
 
 Component({
@@ -60,7 +61,10 @@ Component({
           uid: APP.globalData.userInfo.uid
         }, e.detail, this.properties.extraData)
       }).then(res => {
-        const LIST = res.data.list;
+        const LIST = res.data.list.map(item => {
+          item.coverUrl = getImageUrl(item.coverUrl);
+          return item;
+        });
         LIST.push(null);
         this.setData({
           list: e.detail.page === 1 ? LIST : this.data.list.concat(LIST),

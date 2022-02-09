@@ -4,9 +4,16 @@ const APP = getApp();
 
 Page({
   data: {
+    show: false,
+    value: true,
+    actions: [{ name: '开启', value: true }, { name: '关闭', value: false }],
     version: APP.globalData.version || APP.globalData.envVersion
   },
-  
+
+  onShow() {
+    this.setData({ value: APP.globalData.localSetting.setting.useOriginalInWiFi });
+  },
+
   handleTapText() {
     wx.showToast({
       title: '还没有开通的功能',
@@ -32,6 +39,19 @@ Page({
         }
       }
     });
+  },
+
+  onSelect(e) {
+    this.setData({ value: e.detail.value });
+    APP.globalData.localSetting.updateOriginalInWiFi(e.detail.value);
+  },
+
+  handleTapImageLoadSwitch() {
+    this.setData({ show: true });
+  },
+
+  onClose() {
+    this.setData({ show: false });
   },
 
   onShareAppMessage,
