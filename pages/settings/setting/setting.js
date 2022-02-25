@@ -31,7 +31,7 @@ Page({
           APP.resetUserInfo();
           wx.clearStorage({
             success: () => {
-              wx.switchTab({
+              wx.reLaunch({
                 url: '/pages/index/index',
               });
             },
