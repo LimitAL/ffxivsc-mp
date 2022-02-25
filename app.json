@@ -62,7 +62,8 @@
     "pages/canvas/canvas",
     "pages/canvasForGlamour/canvasForGlamour",
     "pages/canvasForUser/canvasForUser",
-    "pages/webview/webview"
+    "pages/webview/webview",
+    "pages/test/test"
   ],
   "window": {
     "backgroundTextStyle": "light",

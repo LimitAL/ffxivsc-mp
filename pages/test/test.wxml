@@ -1,0 +1,2 @@
+<!--pages/test/test.wxml-->
+<button bind:tap="handleTapButton">触发</button>
