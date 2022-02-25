@@ -13,8 +13,11 @@ Page({
     }, () => {
       this.userElement = this.selectComponent('#user');
       this.userComponentInit();
-      this.loadInit = true;
     });
+  },
+
+  onHide() {
+    this.loadInit = true;
   },
 
   onShow() {
