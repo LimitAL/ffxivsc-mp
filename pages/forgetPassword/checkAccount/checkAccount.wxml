@@ -1,0 +1,10 @@
+<!--pages/forgetPassword/checkAccount/checkAccount.wxml-->
+<ffxivsc-label-layout class="container" title="找回密码" subTitle="通过手机号或邮箱找回密码">
+  <view class="control flex-col">
+    <view class="action">
+      <ffxivsc-input placeholder="请输入手机号或邮箱" value="{{ account }}" max-length="{{ 100 }}" bind:input="handleFieldInput" />
+      <van-button block round plain="{{ theme === 'dark' }}" class="login-btn" type="info" loading="{{ loading }}" bind:click="handleClickBtn">下一步
+      </van-button>
+    </view>
+  </view>
+</ffxivsc-label-layout>

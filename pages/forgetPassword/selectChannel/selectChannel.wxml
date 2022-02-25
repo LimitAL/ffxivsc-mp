@@ -1,0 +1,24 @@
+<!--pages/forgetPassword/selectChannel/selectChannel.wxml-->
+<ffxivsc-label-layout class="container" title="选择找回方式" subTitle="正在为账号{{ email }}找回密码">
+  <view class="control flex-col">
+    <view class="action">
+      <view class="flex-col">
+        <view class="channel flex-row flex-align-center {{ current === 'mobile' ? 'channel-selected' : '' }}" wx:if="{{ mobile }}" data-type="mobile" bind:tap="handleTapChannel">
+          <image class="channel-icon" src="/images/icon/phone{{ current === 'mobile' ? '_selected' : '' }}.png" />
+          <view class="flex-col">
+            <text>通过手机找回</text>
+            <text>{{ mobile }}</text>
+          </view>
+        </view>
+        <view class="channel flex-row flex-align-center {{ current === 'email' ? 'channel-selected' : '' }}" wx:if="{{ email }}" data-type="email" bind:tap="handleTapChannel">
+          <image class="channel-icon" src="/images/icon/email{{ current === 'email' ? '_selected' : '' }}.png" />
+          <view class="flex-col">
+            <text>通过邮箱找回</text>
+            <text>{{ email }}</text>
+          </view>
+        </view>
+      </view>
+      <van-button block round plain="{{ theme === 'dark' }}" class="login-btn" color="#00a8f4" loading="{{ loading }}" disabled="{{ !current }}" bind:click="handleClickBtn">发送验证码</van-button>
+    </view>
+  </view>
+</ffxivsc-label-layout>

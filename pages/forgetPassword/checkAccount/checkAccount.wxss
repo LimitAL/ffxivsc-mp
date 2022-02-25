@@ -1,0 +1,15 @@
+/* pages/forgetPassword/checkAccount/checkAccount.wxss */
+
+.control {
+  height: 80%;
+}
+
+.action {
+  flex-grow: 1;
+}
+
+.login-btn {
+  display: inline-block;
+  margin: 28px 0;
+  width: 100%;
+}

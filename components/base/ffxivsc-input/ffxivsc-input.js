@@ -6,7 +6,7 @@ Component({
   properties: {
     label: {
       type: String,
-      value: '标签'
+      value: ''
     },
     placeholder: {
       type: String,

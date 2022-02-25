@@ -40,8 +40,8 @@
           "name": "设置",
           "pathName": "pages/settings/setting/setting",
           "query": "",
-          "scene": null,
-          "launchMode": "default"
+          "launchMode": "default",
+          "scene": null
         },
         {
           "name": "pages/reports/report/report",
@@ -240,6 +240,27 @@
           "pathName": "pages/webview/webview",
           "query": "type=demo",
           "scene": null
+        },
+        {
+          "name": "登录",
+          "pathName": "pages/login/login",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "找回密码 - 确认账户",
+          "pathName": "pages/forgetPassword/checkAccount/checkAccount",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "找回密码 - 选择找回方式",
+          "pathName": "pages/forgetPassword/selectChannel/selectChannel",
+          "query": "",
+          "scene": null,
+          "launchMode": "default"
         }
       ]
     }

@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "输入验证码",
+  "usingComponents": {
+    "ffxivsc-label-layout": "/components/basic/ffxivsc-label-layout/ffxivsc-label-layout",
+    "ffxivsc-password-input": "/components/base/ffxivsc-password-input/ffxivsc-password-input",
+    "van-button": "@vant/weapp/button/index"
+  }
+}

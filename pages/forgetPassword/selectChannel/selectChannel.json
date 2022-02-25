@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "选择找回方式",
+  "usingComponents": {
+    "ffxivsc-label-layout": "/components/basic/ffxivsc-label-layout/ffxivsc-label-layout",
+    "van-button": "@vant/weapp/button/index"
+  }
+}

@@ -1,0 +1,23 @@
+/* pages/forgetPassword/selectChannel/selectChannel.wxss */
+.container {
+  color: #333;
+}
+
+.channel {
+  margin-bottom: 20px;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  color: #666;
+}
+
+.channel-icon {
+  margin-right: 10px;
+  width: 30px;
+  height: 30px;
+}
+
+.channel-selected {
+  border: 1px solid #00a8f4;
+  color: #00a8f4;
+}

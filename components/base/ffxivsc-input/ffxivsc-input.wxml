@@ -1,6 +1,5 @@
 <!--components/ffxivsc-input/ffxivsc-input.wxml-->
 <view class="ffxivsc-input">
-  <view class="ffxivsc-input-label" style="width: {{ labelWidth }}px">{{ label }}</view>
-  <input class="ffxivsc-input-control" type="{{ type }}" placeholder="{{ placeholder }}" maxlength="{{ maxLength }}"
-    bindinput="handleInput" value="{{ value }}" />
+  <view class="ffxivsc-input-label" style="width: {{ labelWidth }}px" wx:if="{{ label }}">{{ label }}</view>
+  <input class="ffxivsc-input-control" type="{{ type }}" placeholder="{{ placeholder }}" maxlength="{{ maxLength }}" bindinput="handleInput" value="{{ value }}" />
 </view>
