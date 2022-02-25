@@ -92,7 +92,7 @@ App({
                 uid: res.data.uid,
                 token: res.data.token
               }
-            }).then(() => {
+            }, false).then(() => {
               // 数据有效性校验通过，本地快速登陆完成
               console.log('数据有效性校验通过，本地快速登陆完成');
               reslove(this.globalData.userInfo);
