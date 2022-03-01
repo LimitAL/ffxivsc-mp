@@ -39,6 +39,17 @@ Component({
     }),
     styleOption: STYLE_OPTIONS,
   },
+
+  lifetimes: {
+    attached() {
+      this.setData({
+        styleOption: APP.globalData.config.chakaFormConfig.getSearchOptions(),
+        sortOptions: APP.globalData.config.chakaFormConfig.getSearchOptionsForSort(),
+        timeOptions: APP.globalData.config.chakaFormConfig.getSearchOptionsForTime(),
+      });
+    }
+  },
+
   methods: {
     // 标签变更（摄影）提交到上一级处理
     onTapSelectTag() {

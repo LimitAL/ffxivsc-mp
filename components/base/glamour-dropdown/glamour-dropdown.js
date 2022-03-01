@@ -6,6 +6,7 @@ import {
   TIME_TEXT_VALUE,
   SORT
 } from '../../../configs/options';
+const APP = getApp();
 
 Component({
   properties: {
@@ -41,9 +42,18 @@ Component({
     })
   },
 
-  /**
-   * 组件的方法列表
-   */
+  lifetimes: {
+    attached() {
+      this.setData({
+        jobOptions: APP.globalData.config.glamourFormConfig.getSearchOptions(),
+        raceOptions: APP.globalData.config.glamourFormConfig.getSearchOptionsForRace(),
+        sexOptions: APP.globalData.config.glamourFormConfig.getSearchOptionsForSex(),
+        sortOptions: APP.globalData.config.glamourFormConfig.getSearchOptionsForSort(),
+        timeOptions: APP.globalData.config.glamourFormConfig.getSearchOptionsForTime(),
+      });
+    }
+  },
+
   methods: {
     onClickNav({
       detail = {}

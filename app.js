@@ -7,6 +7,7 @@ import { userinfo } from './configs/initData';
 import { Notice } from './class/Notice';
 import { DeviceInfo } from './class/DeviceInfo';
 import { LocalSetting } from './class/LocalSetting';
+import { Config } from './class/Config';
 const ENV = wx.getAccountInfoSync();
 const SYSTEM = wx.getSystemInfoSync();
 const appPlatform = SYSTEM.AppPlatform || 'wechat';
@@ -24,6 +25,7 @@ App({
   globalData: {
     appPlatform,
     globalNotice: new Notice(),
+    config: null,
     localSetting: null,
     network: {
       isConnected: true,
@@ -73,6 +75,7 @@ App({
         wx.showToast({ title: '当前处于移动网络状态，请注意流量消耗', icon: 'none' });
       }
     });
+    this.globalData.config = new Config();
   },
   localDataLoad() {
     // 冷启动本地数据加载
