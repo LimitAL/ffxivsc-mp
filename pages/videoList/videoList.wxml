@@ -1,0 +1,9 @@
+<!--pages/videoList/videoList.wxml-->
+<import src="../../templates/video-item/video-item.wxml" />
+<view class="wrapper">
+  <ffxivsc-scroll-view wx:if="{{ ready }}" class="scroll-view" bind:onload="handleGetData" finished="{{ finished }}" empty="{{ empty }}">
+    <view class="video-wrapper flex-row">
+      <template is="video-item" wx:for="{{ list }}" wx:key="videoId" wx:for-item="video" data="{{ video }}" />
+    </view>
+  </ffxivsc-scroll-view>
+</view>

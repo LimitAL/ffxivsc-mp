@@ -1,0 +1,12 @@
+<template name="video-item">
+  <view class="video-item flex-col" data-videoid="{{ video.videoId }}" data-type="{{ video.typeId }}" data-id="{{ video.bvId }}" bind:tap="handleTapVideo">
+    <van-image custom-class="vex-image" src="{{ video.coverUrl }}" width="100%" fit="widthFix" />
+    <view class="video-item-content flex-col">
+      <text class="video-item-title">{{ video.title }}</text>
+      <view class="video-item-author flex-row flex-align-center">
+        <van-image custom-class="vex-image" src="{{ video.avatar }}" width="20px" height="20px" round />
+        <text>{{ video.name }}</text>
+      </view>
+    </view>
+  </view>
+</template>

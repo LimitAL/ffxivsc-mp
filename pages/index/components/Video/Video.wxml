@@ -1,0 +1,27 @@
+<!--pages/index/components/Video/Video.wxml-->
+<import src="../../../../templates/video-item/video-item.wxml" />
+<view class="container flex-col">
+  <scroll-view class="scroll-view" scroll-y style="height: calc(100vh - {{ headHeight }}px);">
+    <!-- 轮播 -->
+    <swiper class="activity-swiper" autoplay indicator-dots wx:if="{{ swipers.length > 0 }}">
+      <swiper-item class="activity-swiper-item" wx:for="{{ swipers }}" wx:key="videoId" data-videoid="{{ item.videoId }}" data-type="{{ item.typeId }}" data-id="{{ item.bvId }}" bind:tap="handleTapVideo">
+        <image src="{{ item.coverUrl }}" class="swiper-asset" mode="aspectFill" />
+      </swiper-item>
+    </swiper>
+    <view class="block-wrapper flex-col" wx:for="{{ videos }}" wx:key="typeId">
+      <view class="block-header flex-row flex-align-center flex-between">
+        <text class="block-header-title">{{ item.typeName }}</text>
+        <navigator class="block-header-action" url="/pages/videoList/videoList?typeId={{ item.typeId }}">
+          <text>更多</text>
+          <van-icon name="arrow" />
+        </navigator>
+      </view>
+      <view class="video-wrapper flex-row">
+        <template is="video-item" wx:for="{{ item.video }}" wx:key="videoId" wx:for-item="video" data="{{ video }}" />
+      </view>
+      <view class="empty" wx:if="{{ recommendEventEmpty }}">
+        <text>没有可以展示的活动</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>

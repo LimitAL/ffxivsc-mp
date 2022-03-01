@@ -1,0 +1,13 @@
+/* pages/index/components/Video/Video.wxss */
+
+@import "../Activity/Activity.wxss";
+@import "../../../../templates/video-item/video-item.wxss";
+.container {
+  background-color: var(--background-color-secondary);
+  overflow-y: scroll;
+}
+
+.video-wrapper {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}

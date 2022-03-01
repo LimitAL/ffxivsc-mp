@@ -1,0 +1,11 @@
+/* pages/videoList/videoList.wxss */
+@import "../../templates/video-item/video-item.wxss";
+
+.wrapper {
+  padding: 0 10px;
+}
+
+.video-wrapper {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}

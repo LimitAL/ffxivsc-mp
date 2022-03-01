@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "视频列表",
+  "usingComponents": {
+    "ffxivsc-scroll-view": "/components/base/ffxivsc-scroll-view/ffxivsc-scroll-view",
+    "van-image": "@vant/weapp/image/index"
+  }
+}

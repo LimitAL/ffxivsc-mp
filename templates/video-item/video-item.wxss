@@ -1,0 +1,22 @@
+.video-item {
+  margin-bottom: 10px;
+  border-radius: 4px;
+  width: 49%;
+  background-color: var(--background-color);
+  overflow: hidden;
+}
+
+.video-item-content {
+  flex-grow: 1;
+  justify-content: space-between;
+  padding: 2px 4px;
+}
+
+.vex-image {
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+.video-item-author {
+  margin: 5px 0;
+}

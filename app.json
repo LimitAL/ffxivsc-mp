@@ -38,6 +38,7 @@
     "pages/search/glamourByItem/glamourByItem",
     "pages/search/user/user",
     "pages/activityDetail/activityDetail",
+    "pages/videoList/videoList",
     "pages/contribute/create/create",
     "pages/contribute/eventSelect/eventSelect",
     "pages/contribute/additions/additions",

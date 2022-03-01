@@ -12,6 +12,7 @@
     "Glamour": "/components/views/Glamour/Glamour",
     "Scene": "/components/views/Scene/Scene",
     "Activity": "./components/Activity/Activity",
+    "scVideo": "./components/Video/Video",
     "van-toast": "@vant/weapp/toast/index"
   }
 }

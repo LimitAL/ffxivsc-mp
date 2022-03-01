@@ -48,6 +48,9 @@
         <swiper-item>
           <Scene id="scene" wx:if="{{ wxs.show(1, subActived) }}" headHeight="{{ headHeight + 30 }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}" span="{{ span }}" has-last-page="{{ false }}" />
         </swiper-item>
+        <swiper-item>
+          <scVideo id="video" wx:if="{{ wxs.show(2, subActived) }}" headHeight="{{ headHeight + 30 }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}" />
+        </swiper-item>
       </swiper>
     </swiper-item>
     <!-- 页面4 - 活动 -->
