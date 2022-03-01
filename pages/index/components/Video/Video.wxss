@@ -7,6 +7,11 @@
   overflow-y: scroll;
 }
 
+.activity-swiper,
+.activity-swiper-item {
+  height: 440rpx;
+}
+
 .video-wrapper {
   flex-wrap: wrap;
   justify-content: space-between;
