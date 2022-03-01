@@ -16,6 +16,7 @@
           </view>
         </view>
       </view>
+      <view class="template-glamour-item-tag" wx:if="{{ type !== undefined }}">{{ type === 1 ? '幻化' : '摄影' }}</view>
     </view>
   </navigator>
 </template>

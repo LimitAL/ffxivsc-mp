@@ -45,3 +45,13 @@
 .template-glamour-item-info-collection {
   color: #df333e;
 }
+
+.template-glamour-item-tag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  background-color: rgba(0, 0, 0, 0.3);
+  color: #fff;
+}
