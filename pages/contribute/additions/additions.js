@@ -47,6 +47,7 @@ Page({
     submitLoading: false,
     btnDisabled: false
   },
+  _options: [],
   onLoad: function (options) {
     if (options.draftId !== '0') { // 草稿模式时，获取草稿信息
       const PAGES = getCurrentPages();
@@ -84,6 +85,20 @@ Page({
         items
       });
     }
+    // 设置服务器选项数据
+    this._options = APP.globalData.config.glamourFormConfig.getSubmitOptions();
+    this.setData({
+      jobOptions: [{
+        values: this._options,
+        className: 'column1'
+      }, {
+        values: this._options[0].children,
+        className: 'column2'
+      }],
+      raceOptions: APP.globalData.config.glamourFormConfig.getSearchOptionsForRace(),
+      sexOptions: APP.globalData.config.glamourFormConfig.getSearchOptionsForSex(),
+    });
+    console.log(this.data.jobOptions);
   },
 
   onShow() {
@@ -401,8 +416,8 @@ Page({
       });
     }
     this.setData({
-      raceId: e.detail.index,
-      raceLabel: e.detail.value
+      raceId: e.detail.value.value,
+      raceLabel: e.detail.value.text
     });
     this.onRacePickerCancel();
   },
@@ -431,8 +446,8 @@ Page({
       });
     }
     this.setData({
-      sexId: e.detail.index,
-      sexLabel: e.detail.value
+      sexId: e.detail.value.value,
+      sexLabel: e.detail.value.text
     });
     this.onSexPickerCancel();
   },

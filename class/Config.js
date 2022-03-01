@@ -38,6 +38,23 @@ export class GlamourFormConfig {
     });
   }
 
+  // 获取投稿结构体（职业）
+  getSubmitOptions() {
+    return this.jobForm.map(item => {
+      return {
+        id: item.id,
+        text: item.title,
+        children: item.job.map(item => {
+          return {
+            id: item.jobId,
+            text: item.jobName,
+            classJob: item.jobCategory
+          }
+        })
+      };
+    });
+  }
+
   // 获取搜索结构体（职业）
   getSearchOptions() {
     return this.jobType.map(item => {
@@ -120,6 +137,16 @@ export class ChakaFormConfig {
     return this.style.map(item => {
       return {
         text: item.styleName,
+        value: item.styleId
+      };
+    });
+  }
+
+  // 获取搜索结构体（分类）VantSheetAction组件结构
+  getSearchOptionsForSheetAction() {
+    return this.style.map(item => {
+      return {
+        name: item.styleName,
         value: item.styleId
       };
     });

@@ -67,6 +67,13 @@ Component({
     show: false, // 摄影分类选择面板
     actions: CHAKA_STYLE
   },
+  lifetimes: {
+    attached() {
+      this.setData({
+        actions: APP.globalData.config.chakaFormConfig.getSearchOptionsForSheetAction(),
+      });
+    }
+  },
   methods: {
     // 点击下一步（幻化）
     handleClickNext() {
