@@ -26,9 +26,9 @@ Page({
       timeType: 0,
       sortType: 0,
     },
-    forkQuery: {
-      token: APP.globalData.userInfo.token,
-    },
+    // forkQuery: {
+    //   token: APP.globalData.userInfo.token,
+    // },
     tagLabel: '标签',
     activeId: null,
 

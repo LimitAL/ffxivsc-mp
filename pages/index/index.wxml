@@ -19,26 +19,40 @@
   </ffxivsc-custom-header>
   <van-tabs active="{{ active }}" line-width="20px" bind:change="onTabChange" bind:click="onTapTabs">
     <!-- <van-tab title="推荐" title-style="{{ active === 0 ? 'font-size:14px' : '' }}"></van-tab> -->
-    <van-tab title="幻化" title-style="{{ active === 1 ? 'font-size:15px;color:#1890ff;' : '' }}" name="{{ 1 }}" />
-    <van-tab title="摄影" title-style="{{ active === 2 ? 'font-size:15px;color:#1890ff;' : '' }}" name="{{ 2 }}" />
-    <van-tab title="活动" title-style="{{ active === 3 ? 'font-size:15px;color:#1890ff;' : '' }}" name="{{ 3 }}" />
+    <van-tab title="关注" title-style="{{ active === 0 ? 'font-size:15px;color:#1890ff;' : '' }}" name="{{ 0 }}" wx:if="{{ uid }}" />
+    <van-tab title="推荐" title-style="{{ active === 1 ? 'font-size:15px;color:#1890ff;' : '' }}" name="{{ 1 }}" />
+    <van-tab title="活动" title-style="{{ active === 3 ? 'font-size:15px;color:#1890ff;' : '' }}" name="{{ 2 }}" />
   </van-tabs>
-  <swiper class="swiper" style="height:calc(100vh - {{ headHeight }}px)" current="{{ active - 1 }}" bindchange="handleSwiperChange">
-    <!-- 页面1 - 推荐 -->
-    <!-- <view hidden="{{ active !== 0 }}" wx:if="{{ wxs.show(0, actived) }}">
-    <Home headHeight=" {{ headHeight }}" />
-  </view> -->
-    <!-- 页面2 - 幻化 -->
-    <swiper-item class="glamour-wrapper swiper-item">
-      <Glamour id="glamour" headHeight="{{ headHeight }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}" span="{{ span }}" has-last-page="{{ false }}" bind:onTapItem="handleTapGlamourItem" />
+  <swiper class="swiper" style="height:calc(100vh - {{ headHeight }}px)" current="{{ active }}" bindchange="handleSwiperChange">
+    <!-- 页面1 - 推荐（Dashboard） -->
+    <!-- 
+      <view hidden="{{ active !== 0 }}" wx:if="{{ wxs.show(0, actived) }}">
+        <Home headHeight=" {{ headHeight }}" />
+      </view> 
+    -->
+    <!-- 页面1 - 关注 -->
+    <swiper-item class="swiper-item" wx:if="{{ uid }}" item-id="scene-fork">
+      <Scene id="scene-fork" wx:if="{{ wxs.show(0, actived) }}" headHeight="{{ headHeight }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}" image-key="coverImage" span="{{ span }}" url="message/dynamicList" extra-data="{{ forkQuery }}" />
     </swiper-item>
-    <!-- 页面3 - 摄影 -->
-    <swiper-item class="swiper-item">
-      <Scene id="scene" wx:if="{{ wxs.show(2, actived) }}" headHeight="{{ headHeight }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}" span="{{ span }}" has-last-page="{{ false }}" />
+    <!-- 页面2 - 推荐 -->
+    <swiper-item class="swiper-item" item-id="recommend">
+      <van-tabs custom-class="vex-tabs-class" tab-class="vex-tab-class" line-width="20px" line-height="0" bind:change="onTabSubChange" bind:click="onTapSubTabs">
+        <van-tab title="幻化" title-style="{{ subActive === 0 ? 'font-size:12px;color:#1890ff;' : '' }}" name="{{ 0 }}" />
+        <van-tab title="摄影" title-style="{{ subActive === 1 ? 'font-size:12px;color:#1890ff;' : '' }}" name="{{ 1 }}" />
+        <van-tab title="视频" title-style="{{ subActive === 2 ? 'font-size:12px;color:#1890ff;' : '' }}" name="{{ 2 }}" />
+      </van-tabs>
+      <swiper style="height:calc(100vh - {{ headHeight }}px - 30px)" current="{{ subActive }}" bindchange="handleSubSwiperChange">
+        <swiper-item>
+          <Glamour id="glamour" headHeight="{{ headHeight + 30 }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}" span="{{ span }}" has-last-page="{{ false }}" bind:onTapItem="handleTapGlamourItem" />
+        </swiper-item>
+        <swiper-item>
+          <Scene id="scene" wx:if="{{ wxs.show(1, subActived) }}" headHeight="{{ headHeight + 30 }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}" span="{{ span }}" has-last-page="{{ false }}" />
+        </swiper-item>
+      </swiper>
     </swiper-item>
     <!-- 页面4 - 活动 -->
-    <swiper-item class="swiper-item">
-      <Activity id="activity" wx:if="{{ wxs.show(3, actived) }}" headHeight="{{ headHeight }}" />
+    <swiper-item class="swiper-item" item-id="activity">
+      <Activity id="activity" wx:if="{{ wxs.show(2, actived) }}" headHeight="{{ headHeight }}" />
     </swiper-item>
   </swiper>
 </view>

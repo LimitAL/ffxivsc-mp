@@ -13,11 +13,6 @@
   display: none;
 }
 
-.glamour-wrapper {
-  padding: 0 2x;
-  background-color: var(--background-color-secondary);
-}
-
 .swiper {
   width: 100vw;
 }
@@ -28,4 +23,13 @@
 
 .navigator-elem {
   padding: 10px 0;
+}
+
+.vex-tabs-class {
+  padding: 0 8rpx;
+}
+
+.vex-tab-class {
+  padding: 0 20rpx !important;
+  flex: none !important;
 }

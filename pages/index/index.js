@@ -5,16 +5,23 @@ const APP = getApp();
 
 Page({
   data: {
+    uid: '',
     canIUsePageContianer: wx.canIUse('page-container'),
     active: 1, // 当前激活标签
     actived: [1], // 已被激活的标签
+    subActive: 0, // 当前激活推荐标签
+    subActived: [0], // 已被激活的推荐标签
     headHeight: 91,
     resizable: 0, // 屏幕方向 [0:纵向] [1:横向]
     resizableRPX: true, // RPX兼容模式
     span: 'xs', // 栅格类型
-    pageContainerShow: false
+    pageContainerShow: false,
+    forkQuery: {
+      token: APP.globalData.userInfo.token,
+    },
   },
   _active: 1,
+  _subActive: 0,
 
   onLoad() {
     let resizableRPX = true;
@@ -35,6 +42,19 @@ Page({
     });
   },
 
+  onShow() {
+    this.setData({
+      'forkQuery.token': APP.globalData.userInfo.token
+    });
+    APP.getGlobalData().then(res => {
+      this.setData({
+        uid: res.uid
+      });
+    }).catch(e => {
+      console.log('fail', e);
+    });
+  },
+
   // Tabs切换
   onTabChange(e) {
     let actived = new Set(this.data.actived);
@@ -49,7 +69,7 @@ Page({
 
   // Swiper切换
   handleSwiperChange(e) {
-    this.onTabChange({ detail: { name: e.detail.current + 1 } });
+    this.onTabChange({ detail: { name: e.detail.current } });
   },
 
   // Tabs点击
@@ -58,14 +78,50 @@ Page({
       // 点击当前标签页，触发refresh
       let component;
       switch (this._active) {
+      case 0:
+        component = this.selectComponent('#scene-fork');
+        break;
       case 1:
-        component = this.selectComponent('#glamour');
+        this.onTabSubChange({ detail: { name: this._subActive } });
         break;
       case 2:
-        component = this.selectComponent('#scene');
-        break;
-      case 3:
         component = this.selectComponent('#activity');
+        break;
+      default:
+        return console.error('错误的ACTIVE');
+      }
+      component && component.triggerRefresh();
+    }
+  },
+
+  // SubTabs切换
+  onTabSubChange(e) {
+    let actived = new Set(this.data.subActived);
+    actived.add(e.detail.name);
+    this.setData({
+      subActive: e.detail.name,
+      subActived: [...actived]
+    }, () => {
+      this._subActive = e.detail.name;
+    });
+  },
+
+  // SubSwiper切换
+  handleSubSwiperChange(e) {
+    this.onTabSubChange({ detail: { name: e.detail.current } });
+  },
+
+  // SubTabs点击
+  onTapSubTabs(e) {
+    if (e.detail.name === this._subActive) {
+      // 点击当前标签页，触发refresh
+      let component;
+      switch (this._subActive) {
+      case 0:
+        component = this.selectComponent('#glamour');
+        break;
+      case 1:
+        component = this.selectComponent('#scene');
         break;
       default:
         return console.error('错误的ACTIVE');
