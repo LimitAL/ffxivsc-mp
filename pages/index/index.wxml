@@ -1,5 +1,6 @@
 <!--index.wxml-->
 <wxs src="../../utils/utils.wxs" module="wxs" />
+<wxs src="./tools.wxs" module="indexWxs" />
 <view class="container">
   <ffxivsc-custom-header id="ffxivsc-custom-header" hide-bottom-border>
     <!-- <view class="slogan" slot="title">
@@ -19,11 +20,11 @@
   </ffxivsc-custom-header>
   <van-tabs active="{{ active }}" line-width="20px" bind:change="onTabChange" bind:click="onTapTabs">
     <!-- <van-tab title="推荐" title-style="{{ active === 0 ? 'font-size:14px' : '' }}"></van-tab> -->
-    <van-tab title="关注" title-style="{{ active === 0 ? 'font-size:15px;color:#1890ff;' : '' }}" name="{{ 0 }}" wx:if="{{ uid }}" />
-    <van-tab title="推荐" title-style="{{ active === 1 ? 'font-size:15px;color:#1890ff;' : '' }}" name="{{ 1 }}" />
-    <van-tab title="活动" title-style="{{ active === 3 ? 'font-size:15px;color:#1890ff;' : '' }}" name="{{ 2 }}" />
+    <van-tab title="关注" title-style="{{ active === 'scene-fork' ? 'font-size:15px;color:#1890ff;' : '' }}" name="scene-fork" wx:if="{{ uid }}" />
+    <van-tab title="推荐" title-style="{{ active === 'recommend' ? 'font-size:15px;color:#1890ff;' : '' }}" name="recommend" />
+    <van-tab title="活动" title-style="{{ active === 'activity' ? 'font-size:15px;color:#1890ff;' : '' }}" name="activity" />
   </van-tabs>
-  <swiper class="swiper" style="height:calc(100vh - {{ headHeight }}px)" current="{{ active }}" bindchange="handleSwiperChange">
+  <swiper class="swiper" style="height:calc(100vh - {{ headHeight }}px)" current="{{ indexWxs.getSwiperCurrent(uid, active) }}" duration="{{ duration }}" bindchange="handleSwiperChange">
     <!-- 页面1 - 推荐（Dashboard） -->
     <!-- 
       <view hidden="{{ active !== 0 }}" wx:if="{{ wxs.show(0, actived) }}">
@@ -32,7 +33,7 @@
     -->
     <!-- 页面1 - 关注 -->
     <swiper-item class="swiper-item" wx:if="{{ uid }}" item-id="scene-fork">
-      <Scene id="scene-fork" wx:if="{{ wxs.show(0, actived) }}" headHeight="{{ headHeight }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}" image-key="coverImage" span="{{ span }}" url="message/dynamicList" extra-data="{{ forkQuery }}" />
+      <Scene id="scene-fork" wx:if="{{ wxs.show('scene-fork', actived) }}" headHeight="{{ headHeight }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}" image-key="coverImage" span="{{ span }}" url="message/dynamicList" extra-data="{{ forkQuery }}" />
     </swiper-item>
     <!-- 页面2 - 推荐 -->
     <swiper-item class="swiper-item" item-id="recommend">
@@ -42,20 +43,23 @@
         <van-tab title="视频" title-style="{{ subActive === 2 ? 'font-size:12px;color:#1890ff;' : '' }}" name="{{ 2 }}" />
       </van-tabs>
       <swiper style="height:calc(100vh - {{ headHeight }}px - 30px)" current="{{ subActive }}" bindchange="handleSubSwiperChange">
-        <swiper-item>
+        <!-- 幻化 -->
+        <swiper-item item-id="glamour">
           <Glamour id="glamour" headHeight="{{ headHeight + 30 }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}" span="{{ span }}" has-last-page="{{ false }}" bind:onTapItem="handleTapGlamourItem" />
         </swiper-item>
-        <swiper-item>
+        <!-- 摄影 -->
+        <swiper-item item-id="scene">
           <Scene id="scene" wx:if="{{ wxs.show(1, subActived) }}" headHeight="{{ headHeight + 30 }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}" span="{{ span }}" has-last-page="{{ false }}" />
         </swiper-item>
-        <swiper-item>
+        <!-- 视频 -->
+        <swiper-item item-id="video">
           <scVideo id="video" wx:if="{{ wxs.show(2, subActived) }}" headHeight="{{ headHeight + 30 }}" resizable="{{ resizable }}" resizableRPX="{{ resizableRPX }}" />
         </swiper-item>
       </swiper>
     </swiper-item>
-    <!-- 页面4 - 活动 -->
+    <!-- 页面3 - 活动 -->
     <swiper-item class="swiper-item" item-id="activity">
-      <Activity id="activity" wx:if="{{ wxs.show(2, actived) }}" headHeight="{{ headHeight }}" />
+      <Activity id="activity" wx:if="{{ wxs.show('activity', actived) }}" headHeight="{{ headHeight }}" />
     </swiper-item>
   </swiper>
 </view>

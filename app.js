@@ -173,12 +173,15 @@ App({
       if (this.globalData.userInfo.uid && !this.isLogin) {
         console.log('用户数据已存在，数据同步');
         reslove(this.globalData.userInfo);
-      } else {
+      } else if (this.isLogin) {
         clearTimeout(timeout);
         timeout = setTimeout(() => {
           console.log('等待登陆状态更新');
           return self.getGlobalData().then(reslove).catch(reject);
         }, 1000);
+      } else {
+        clearTimeout(timeout);
+        return reject();
       }
     });
   },

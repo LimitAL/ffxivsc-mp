@@ -7,8 +7,8 @@ Page({
   data: {
     uid: '',
     canIUsePageContianer: wx.canIUse('page-container'),
-    active: 1, // 当前激活标签
-    actived: [1], // 已被激活的标签
+    active: 'recommend', // 当前激活标签
+    actived: ['recommend'], // 已被激活的标签
     subActive: 0, // 当前激活推荐标签
     subActived: [0], // 已被激活的推荐标签
     headHeight: 91,
@@ -19,6 +19,7 @@ Page({
     forkQuery: {
       token: APP.globalData.userInfo.token,
     },
+    duration: 500,
   },
   _active: 1,
   _subActive: 0,
@@ -46,11 +47,21 @@ Page({
     this.setData({
       'forkQuery.token': APP.globalData.userInfo.token
     });
+    const UID = this.data.uid;
     APP.getGlobalData().then(res => {
       this.setData({
-        uid: res.uid
+        uid: res.uid,
+        active: UID ? this.data.active : 'recommend',
+        actived: UID ? this.data.actived : ['recommend'],
+        duration: UID ? 500 : 0
+      }, () => {
+        this.setData({ duration: 500 });
       });
     }).catch(e => {
+      this.setData({
+        active: 'recommend',
+        actived: ['recommend']
+      });
       console.log('fail', e);
     });
   },
@@ -69,11 +80,16 @@ Page({
 
   // Swiper切换
   handleSwiperChange(e) {
-    this.onTabChange({ detail: { name: e.detail.current } });
+    // const offset = this.data.uid ? 0 : -1;
+    if (e.detail.source) {
+      console.log('handleSwiperChange', e.detail);
+      this.onTabChange({ detail: { name: e.detail.currentItemId } });
+    }
   },
 
   // Tabs点击
   onTapTabs(e) {
+    console.log('tab', e);
     if (e.detail.name === this._active) {
       // 点击当前标签页，触发refresh
       let component;

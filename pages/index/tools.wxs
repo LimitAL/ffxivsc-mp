@@ -1,0 +1,8 @@
+var swiperItems = ['scene-fork', 'recommend', 'activity'];
+var swiperItemsUnauth = ['recommend', 'activity'];
+
+module.exports = {
+  getSwiperCurrent: function (uid, itemId) {
+    return uid ? swiperItems.indexOf(itemId) : swiperItemsUnauth.indexOf(itemId);
+  }
+}
