@@ -23,13 +23,11 @@ Component({
   methods: {
     // 切换协议许可状态
     onProtocolChange(e) {
+      wx.showLoading({
+        title: '正在处理',
+      });
       this.triggerEvent('change', e.detail);
       console.log('triggerEvent');
-    },
-
-    // 点击查看协议
-    handleTapProtocol() {
-      console.log('web-view');
     }
   }
 })

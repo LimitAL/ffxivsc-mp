@@ -56,6 +56,8 @@ Page({
   onProtocolChange(e) {
     this.setData({
       checked: e.detail
+    }, () => {
+      wx.hideLoading();
     });
   },
 
