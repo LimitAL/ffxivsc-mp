@@ -4,6 +4,7 @@ import {
   SORT,
   CHAKA_STYLE
 } from '../../../configs/options';
+const APP = getApp();
 
 const STYLE_OPTIONS = CHAKA_STYLE.map(item => {
   return {
