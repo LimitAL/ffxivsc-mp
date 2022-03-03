@@ -3,6 +3,7 @@ import { api } from '../../../utils/http.js';
 import { spanValue } from '../../../configs/settings';
 import { imageLoadError } from '../../../utils/monitor';
 import { getImageUrl } from '../../../utils/util.js';
+import log from '../../../utils/log.js';
 const APP = getApp();
 
 Component({
@@ -103,6 +104,7 @@ Component({
         const CURRENT = this.getMinPosition(HEIGHTS);
         // console.log(item[KEY]);
         // console.log(CURRENT, JSON.stringify(this.heights), item[KEY].imageWidth, item[KEY].imageHeight);
+        if (!item) log.error('[摄影&关注加载]reloadView', 'forEach->item值为', item);
         const TargetKEY = item.images ? 'images' : item.coverImage ? 'coverImage' : 'coverUrl';
         if (TargetKEY === 'coverUrl') {
           item[TargetKEY] = getImageUrl(item[TargetKEY]);

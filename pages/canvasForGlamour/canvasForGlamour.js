@@ -146,7 +146,11 @@ Page({
         console.log('render', APP.globalData.deviceInfo.theme, THEME_STYLE[APP.globalData.deviceInfo.theme]);
         ctx.fillStyle = THEME_STYLE[APP.globalData.deviceInfo.theme].bgc;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-        this['renderTemplate' + (this.data.templateIndex + 1)](subject, ctx, canvas, avatar);
+        try {
+          this['renderTemplate' + (this.data.templateIndex + 1)](subject, ctx, canvas, avatar);
+        } catch (e) {
+          log.error('[创建分享模板]renderTemplate', e);
+        }
         wx.hideLoading();
       })
   },

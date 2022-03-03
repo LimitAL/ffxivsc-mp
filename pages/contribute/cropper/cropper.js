@@ -1,6 +1,6 @@
 import { upload } from '../../../utils/http';
+import log from '../../../utils/log';
 const APP = getApp();
-const RATIO_MAP = []
 
 // 获取应用实例
 Page({
@@ -16,7 +16,8 @@ Page({
     limit_move: true, // 是否限制移动
     max: 0, // 最大上传数量，用于在上传完毕后追加上传位
   },
-  onLoad: function (options) {
+  onShow: function () {
+    const options = this.options;
     let data = {
       max_width: APP.globalData.deviceInfo.windowWidth - 40,
       max_height: APP.globalData.deviceInfo.windowHeight,
@@ -67,8 +68,19 @@ Page({
     this.cropper.imgReset();
   },
   handleClickSubmit(e) {
-    console.log(e);
-    this.cropper._click(e.detail);
+    if (this.cropper) {
+      this.cropper._click(e.detail);
+    } else {
+      log.warn('[图片裁剪]handleClickSubmit', '组件未找到');
+      wx.showModal({
+        content: '无法完成该操作，请重试！',
+        showCancel: false,
+        success: () => {
+          this.cropper = this.selectComponent("#image-cropper");
+          this.cropper.imgReset();
+        }
+      });
+    }
   },
   clickcut(e) {
     const _SELF = e;

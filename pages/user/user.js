@@ -26,7 +26,7 @@ Page({
   },
   onShow: function () {
     this.setData({ uid: APP.globalData.userInfo.uid });
-    if (!this.isLoad) {
+    if (!this.isLoad && this.data.uid) {
       if (this.userElement) {
         this.userElement.init(this.getAppRefreshFlagToArray());
       } else {
