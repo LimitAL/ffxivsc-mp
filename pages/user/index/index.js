@@ -23,7 +23,7 @@ Page({
           nickname: res.nickname,
           signature: res.signature,
           homePage: res.homePage,
-          worldId: res.worldId,
+          worldId: res.worldId || 0,
           characterName: res.characterName,
           isDownload: res.isDownload
         }

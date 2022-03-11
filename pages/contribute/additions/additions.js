@@ -1,6 +1,7 @@
 // pages/contribute/additions/additions.js
 import { JOB_BY_SUBMIT, RACE, SEX } from '../../../configs/options';
 import { api } from '../../../utils/http';
+import log from '../../../utils/log';
 import { workSubmit } from '../../../utils/monitor';
 const APP = getApp();
 
@@ -239,6 +240,12 @@ Page({
         color: this.data.items[i].color
       });
     }
+    let chakaIds;
+    try {
+      chakaIds = PrevPage.data.ids.join(',');
+    } catch (e) {
+      log.error('[幻化投稿补充页]getBaseParams', e, PrevPage.data);
+    }
     return {
       uid: APP.globalData.userInfo.uid,
       token: APP.globalData.userInfo.token,
@@ -250,7 +257,7 @@ Page({
       sexId: this.data.sexId,
       glamourUrls: PrevPage.data.images.filter(item => item.url).map(item => item.url).join(','),
       items: JSON.stringify(items),
-      chakaIds: PrevPage.data.ids.join(',')
+      chakaIds
     };
   },
 

@@ -1,7 +1,6 @@
 import { upload } from '../../../utils/http';
-import {
-  loadCanvasImage
-} from './util';
+import log from '../../../utils/log';
+import { loadCanvasImage } from './util';
 const APP = getApp();
 
 Page({
@@ -125,66 +124,81 @@ Page({
         size: true
       })
       .exec((res) => {
-        const canvas = res[0].node;
-        const context = canvas.getContext('2d');
-
-        canvas.width = res[0].width * dpr;
-        canvas.height = res[0].height * dpr;
-        context.scale(dpr, dpr);
-
-        // 在 canvas 上把原图上裁剪框对应的部分给画上去，然后导出
-        loadCanvasImage(canvas, imageSrc).then((img) => {
-          context.drawImage(
-            img,
-            sx,
-            sy,
-            canvasSize,
-            canvasSize,
-            0,
-            0,
-            canvasSize,
-            canvasSize
-          );
-
-          wx.canvasToTempFilePath({
-            canvas,
-            success: (res) => {
-              // 上传采集后图片
-              upload({
-                uid: APP.globalData.userInfo.uid,
-                token: APP.globalData.userInfo.token,
-                file: res.tempFilePath,
-                type: 3,
-                zone: 'user'
-              }).then(res => {
-                wx.hideLoading();
-                const eventChannel = this.getOpenerEventChannel();
-                eventChannel.emit('onConfirmChange', {
-                  data: res.data.url
-                });
+        if (!res) {
+          wx.showModal({
+            content: '未能获取到有效的节点，请重试',
+            confirmText: '重试',
+            success: e => {
+              if (e.confirm) {
+                this.onClickConfirm();
+              } else {
                 wx.navigateBack();
-              }).catch(e => {
-                console.log(e);
-                wx.hideLoading();
-                wx.showModal({
-                  title: '上传失败',
-                  content: '上传失败，可能是服务器短时故障导致的，要重试吗？',
-                  success: res => {
-                    if (res.confirm) {
-                      this.setData({
-                        loading: false
-                      });
-                      this.onClickConfirm();
+              }
+            }
+          });
+          log.error('[用户头像裁剪]onClickConfirm', '未能获取到有效的节点，请重试');
+        } else {
+          const canvas = res[0].node;
+          const context = canvas.getContext('2d');
+
+          canvas.width = res[0].width * dpr;
+          canvas.height = res[0].height * dpr;
+          context.scale(dpr, dpr);
+
+          // 在 canvas 上把原图上裁剪框对应的部分给画上去，然后导出
+          loadCanvasImage(canvas, imageSrc).then((img) => {
+            context.drawImage(
+              img,
+              sx,
+              sy,
+              canvasSize,
+              canvasSize,
+              0,
+              0,
+              canvasSize,
+              canvasSize
+            );
+
+            wx.canvasToTempFilePath({
+              canvas,
+              success: (res) => {
+                // 上传采集后图片
+                upload({
+                  uid: APP.globalData.userInfo.uid,
+                  token: APP.globalData.userInfo.token,
+                  file: res.tempFilePath,
+                  type: 3,
+                  zone: 'user'
+                }).then(res => {
+                  wx.hideLoading();
+                  const eventChannel = this.getOpenerEventChannel();
+                  eventChannel.emit('onConfirmChange', {
+                    data: res.data.url
+                  });
+                  wx.navigateBack();
+                }).catch(e => {
+                  console.log(e);
+                  wx.hideLoading();
+                  wx.showModal({
+                    title: '上传失败',
+                    content: '上传失败，可能是服务器短时故障导致的，要重试吗？',
+                    success: res => {
+                      if (res.confirm) {
+                        this.setData({
+                          loading: false
+                        });
+                        this.onClickConfirm();
+                      }
                     }
-                  }
-                })
-              });
-            },
-            fail: wx.hideLoading.bind(this)
-          })
-        }).catch(e => {
-          console.log('catch', e);
-        });
+                  })
+                });
+              },
+              fail: wx.hideLoading.bind(this)
+            });
+          }).catch(e => {
+            console.log('catch', e);
+          });
+        }
       });
   },
 })

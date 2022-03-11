@@ -123,19 +123,16 @@ Component({
     },
     // 点击查看活动详情
     handleTapActivity(e) {
-      const eventId = e.currentTarget.dataset.eventid;
-      const eventType = e.currentTarget.dataset.type;
-      const link = e.currentTarget.dataset.link;
-      if (eventType === 3 && link.indexOf('weibo.cn/status') > -1) {
-        // 识别微博链接
-        const blogId = link.substr(link.indexOf('weibo.cn/status/') + 16);
+      const DATASET = e.currentTarget.dataset;
+      // return console.log(DATASET);
+      if (DATASET.type === 3 && DATASET.platform === 'weibo') {
         wx.navigateToMiniProgram({
           appId: 'wx9074de28009e1111',
-          path: '/pages/index/index?blog_id=' + blogId
+          path: '/pages/index/index?blog_id=' + DATASET.launchparams
         });
       } else {
         wx.navigateTo({
-          url: `/pages/activityDetail/activityDetail?id=${ eventId }&type=${ eventType }`
+          url: `/pages/activityDetail/activityDetail?id=${ DATASET.eventid }&type=${ DATASET.type }`
         });
       }
     },

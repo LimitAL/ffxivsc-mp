@@ -6,6 +6,7 @@ Page({
   },
   userElement: null,
   loadInit: false,
+  interval: null,
 
   onLoad: function (options) {
     this.setData({
@@ -16,25 +17,41 @@ Page({
     });
   },
 
-  onHide() {
-    this.loadInit = true;
+  onShow() {
+    if (this.loadInit && !this.userElement) {
+      this.userComponentInit();
+    }
   },
 
-  onShow() {
-    if (this.loadInit && this.userElement) {
-      this.userComponentInit();
+  onHide() {
+    this.loadInit = true;
+    if (this.interval) {
+      clearInterval(this.interval);
+    }
+  },
+
+  onUnload() {
+    if (this.interval) {
+      clearInterval(this.interval);
     }
   },
 
   userComponentInit() {
     if (this.userElement) {
-      this.userElement.init();
+      return this.userElement.init();
     } else {
-      setTimeout(() => {
-        this.userElement = this.selectComponent('#user');
-        this.userElement.init();
-      }, 500);
+      this.userElement = this.selectComponent('#user');
     }
+    this.interval = setInterval(() => {
+      if (this.userElement) {
+        this.userElement.init();
+        clearInterval(this.interval);
+        this.interval = null;
+      } else {
+        this.userElement = this.selectComponent('#user');
+      }
+      console.log('interval');
+    }, 500);
   },
 
   onShareAppMessage,

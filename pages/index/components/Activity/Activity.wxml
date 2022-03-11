@@ -5,7 +5,7 @@
   <view class="container" wx:if="{{ !globalEmpty }}">
     <!-- 轮播 -->
     <swiper class="activity-swiper" autoplay indicator-dots wx:if="{{ swipers.length > 0 }}">
-      <swiper-item class="activity-swiper-item" wx:for="{{ swipers }}" wx:key="id" data-eventid="{{ item.id }}" data-type="{{ item.type }}" data-link="{{ item.link }}" bind:tap="handleTapActivity">
+      <swiper-item class="activity-swiper-item" wx:for="{{ swipers }}" wx:key="id" data-eventid="{{ item.id }}" data-type="{{ item.type }}" data-link="{{ item.link }}" data-platform="{{ item.platform }}" data-launchParams="{{ item.launchParams }}" bind:tap="handleTapActivity">
         <image src="{{ item.coverUrl }}" class="swiper-asset" mode="aspectFill" />
       </swiper-item>
     </swiper>

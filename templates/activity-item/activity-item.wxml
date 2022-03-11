@@ -1,6 +1,6 @@
 <wxs src="../../utils/utils.wxs" module="wxs" />
 <template name="activity-item">
-  <view class="flex-row" data-eventid="{{ eventId }}" data-type="{{ eventType }}" data-link="{{ link }}" bind:tap="handleTapActivity">
+  <view class="flex-row" data-eventid="{{ eventId }}" data-type="{{ eventType }}" data-link="{{ link }}" data-platform="{{ platform }}" data-launchParams="{{ launchParams }}" bind:tap="handleTapActivity">
     <van-image class="block-item-image" width="142px" height="87px" radius="6" fit="cover" src="{{ coverImageUrl }}" />
     <view class="block-item-content flex-row flex-between">
       <view class="block-item-left flex-col">

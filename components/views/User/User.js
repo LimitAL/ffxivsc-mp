@@ -120,7 +120,7 @@ Component({
           mobile: res.data.mobile || '',
           blackState: res.data.blackState || '',
           nickname: res.data.nickname,
-          worldId: res.data.worldId,
+          worldId: res.data.worldId || 0,
           characterName: res.data.characterName,
           homePage: res.data.homepage,
           nickname: res.data.nickname,

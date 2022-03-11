@@ -54,6 +54,7 @@ Page({
   onLoad: async function (options) {
     wx.showLoading({
       title: '正在生成',
+      mask: true
     });
     this.getStorage();
   },
@@ -149,7 +150,7 @@ Page({
         try {
           this['renderTemplate' + (this.data.templateIndex + 1)](subject, ctx, canvas, avatar);
         } catch (e) {
-          log.error('[创建分享模板]renderTemplate', e);
+          log.error('[创建分享模板]renderTemplate', e, this.data.templateIndex, subject);
         }
         wx.hideLoading();
       })
@@ -205,41 +206,6 @@ Page({
     default:
     }
   },
-
-  // 转发
-  onShareAppMessage(e) {
-    this.shareCallback();
-    return {
-      title: this.data.subject.title,
-      path: '/pages/detail/detail?id=' + this.data.subject.glamourId
-    };
-  },
-
-  // 转发到朋友圈
-  onShareTimeline(e) {
-    this.shareCallback();
-    return {
-      title: this.data.subject.title,
-      path: '/pages/detail/detail?id=' + this.data.subject.glamourId
-    };
-  },
-
-  // 转发成功回调
-  shareCallback() {
-    if (APP.globalData.userInfo.uid) {
-      log.info('[作品转发回调]作品转发回调', this.data.subject.glamourId);
-      api({
-        url: 'glamour/glamourShare',
-        method: 'POST',
-        data: {
-          uid: APP.globalData.userInfo.uid,
-          token: APP.globalData.userInfo.token,
-          glamourId: this.data.subject.glamourId
-        }
-      });
-    }
-  },
-
   // 模板1
   renderTemplate1(subject, ctx, canvas, avatar) {
     // 绘制作品编号
@@ -384,7 +350,41 @@ Page({
       // ctx.clip();
       ctx.drawImage(avatarImg, startX, pWidth * 0.11, avatarSize, avatarSize);
     }
+  },
+
+  // 转发
+  onShareAppMessage(e) {
+    this.shareCallback();
+    return {
+      title: this.data.subject.title,
+      path: '/pages/detail/detail?id=' + this.data.subject.glamourId
+    };
+  },
+
+  // 转发到朋友圈
+  onShareTimeline(e) {
+    this.shareCallback();
+    return {
+      title: this.data.subject.title,
+      path: '/pages/detail/detail?id=' + this.data.subject.glamourId
+    };
+  },
+
+  // 转发成功回调
+  shareCallback() {
+    if (APP.globalData.userInfo.uid && this.data.subject.glamourId) {
+      log.info('[作品转发回调]作品转发回调', this.data.subject.glamourId);
+      api({
+        url: 'glamour/glamourShare',
+        method: 'POST',
+        data: {
+          uid: APP.globalData.userInfo.uid,
+          token: APP.globalData.userInfo.token,
+          glamourId: this.data.subject.glamourId
+        }
+      });
+    } else {
+      log.error('[幻化模板分享]shareCallback', '转发回调缺失关键参数', this.data.subject);
+    }
   }
-
-
 });

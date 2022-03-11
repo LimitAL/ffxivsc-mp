@@ -23,7 +23,7 @@ Component({
       }).then(res => {
         this.setData(res.data);
       }).catch(e => {
-        if (e.data.status === 2) {
+        if (e.data && e.data.status === 2) {
           APP.resetUserInfo();
         }
       });

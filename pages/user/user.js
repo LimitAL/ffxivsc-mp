@@ -9,31 +9,54 @@ Page({
   },
   userElement: null,
   isLoad: true, // 是否正在首次启动中
+  interval: null,
 
   onLoad() {
-    // this.setData({
-    //   uid: APP.globalData.userInfo.uid
-    // });
     APP.getGlobalData().then(res => {
       this.setData({ uid: res.uid });
       this.userElement = this.selectComponent('#user');
-      this.userElement.init(this.getAppRefreshFlagToArray());
+      this.userComponentInit();
       this.isLoad = false;
     }).catch(e => {
-      console.log('fail', e);
       this.isLoad = false;
     });
   },
+
   onShow: function () {
     this.setData({ uid: APP.globalData.userInfo.uid });
     if (!this.isLoad && this.data.uid) {
+      this.userComponentInit();
+    }
+  },
+
+  onHide() {
+    if (this.interval) {
+      clearInterval(this.interval);
+    }
+  },
+
+  onUnload() {
+    if (this.interval) {
+      clearInterval(this.interval);
+    }
+  },
+
+  userComponentInit() {
+    if (this.userElement) {
+      return this.userElement.init(this.getAppRefreshFlagToArray());
+    } else {
+      this.userElement = this.selectComponent('#user');
+    }
+    this.interval = setInterval(() => {
       if (this.userElement) {
         this.userElement.init(this.getAppRefreshFlagToArray());
+        clearInterval(this.interval);
+        this.interval = null;
       } else {
         this.userElement = this.selectComponent('#user');
-        this.userElement.init(this.getAppRefreshFlagToArray());
       }
-    }
+      console.log('interval');
+    }, 500);
   },
 
   // 获取全局数据中“数据更新标志位”，进行Object -> Array转换，并仅获取其中值为True的项
