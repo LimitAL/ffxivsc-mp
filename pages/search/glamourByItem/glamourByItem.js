@@ -21,11 +21,13 @@ Page({
       sortType: 0, // 排序方式 0时间 1收藏 2点赞 默认0
     },
   },
+  customItemId: 0,
 
   onLoad: function (options) {
     wx.setNavigationBarTitle({
       title: options.key,
     });
+    this.customItemId = options.id;
     this.setData({
       key: options.key,
       ready: true
@@ -37,7 +39,7 @@ Page({
       url: 'search/searchItemGlamourList',
       data: Object.assign({
         uid: APP.globalData.userInfo.uid,
-        item: this.data.key
+        itemId: this.customItemId
       }, e.detail, this.data.glamourQuery)
     }).then(res => {
       this.setData({

@@ -266,6 +266,13 @@
           "name": "",
           "pathName": "pages/test/test",
           "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "作者中心",
+          "pathName": "pages/author/author",
+          "query": "id=B91AC162B66FF15D2479AED9F540F7E7",
           "scene": null,
           "launchMode": "default"
         }

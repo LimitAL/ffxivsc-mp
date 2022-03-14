@@ -128,7 +128,7 @@
       <text class="link-action-item-label">{{ linkItem.name }}</text>
     </view>
     <view class="link-action-button-group flex-row">
-      <navigator class="link-action-button-btn link-action-button-btn-link" url="/pages/search/glamourByItem/glamourByItem?key={{ linkItem.name }}">相关投稿</navigator>
+      <navigator class="link-action-button-btn link-action-button-btn-link" url="/pages/search/glamourByItem/glamourByItem?key={{ linkItem.name }}&id={{ linkItem.itemId }}">相关投稿</navigator>
       <navigator class="link-action-button-btn link-action-button-btn-source" target="miniProgram" app-id="wx895a7377514cce46" path="/pages/item/item" extra-data="{{ { type: 'Item', value: linkItem.name } }}">查询来源</navigator>
     </view>
     <view class="apple-safe-bottom"></view>

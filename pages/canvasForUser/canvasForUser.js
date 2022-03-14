@@ -44,10 +44,13 @@ Page({
 
   onLoad: function (options) {
     wx.showLoading({
-      title: '正在生成',
-      mask: true
+      title: '正在生成'
     });
-    this.render();
+    try {
+      this.render();
+    } catch (e) {
+      console.log(e);
+    }
   },
 
   // 构建canvas基本结构
@@ -132,11 +135,11 @@ Page({
     let sWidth = ctx.measureText(data.signature).width;
     let signature = data.signature;
     while (sWidth >= cWidth) {
-      signature = signature.substring(0, signature.length - 3);
+      signature = signature.substring(0, signature.length - 10);
       signature += '...';
       sWidth = ctx.measureText(signature).width;
     }
-    ctx.fillText(data.signature, pWidth / 2 - sWidth / 2, pWidth - pWidth / 2 + pWidth * 0.06);
+    ctx.fillText(signature, pWidth / 2 - sWidth / 2, pWidth - pWidth / 2 + pWidth * 0.06);
     // 绘制数据
     ctx.font = 'normal bold ' + pWidth * 0.04 + "px serif";
     let tWidth = ctx.measureText(data.worksNum).width;

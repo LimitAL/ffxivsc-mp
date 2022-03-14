@@ -23,7 +23,10 @@ Page({
     sexOptions: SEX,
     search: {
       item: '',
-      color: ''
+      iconUrl: '',
+      itemId: 0,
+      color: '',
+      colorId: ''
     },
     /* 参数 */
     draftId: 0, // 草稿ID
@@ -236,8 +239,8 @@ Page({
     for (let i of Object.keys(this.data.items)) {
       items.push({
         category: parseInt(i),
-        name: this.data.items[i].name,
-        color: this.data.items[i].color
+        itemId: this.data.items[i].itemId,
+        colorId: this.data.items[i].colorId
       });
     }
     let chakaIds;
@@ -302,7 +305,15 @@ Page({
   // 点击确认切换道具
   handleTapItem(e) {
     const SEARCH = this.data.search;
-    SEARCH[e.currentTarget.dataset.key] = e.currentTarget.dataset.name;
+    const DATASET = e.currentTarget.dataset;
+    if (e.currentTarget.dataset.key === 'item') {
+      SEARCH.item = DATASET.name;
+      SEARCH.itemId = DATASET.id;
+      SEARCH.iconUrl = DATASET.icon;
+    } else {
+      SEARCH.color = DATASET.name;
+      SEARCH.colorId = DATASET.id;
+    }
     this.setData({
       search: SEARCH,
       list: [],
@@ -316,13 +327,16 @@ Page({
   handleTapConfirm() {
     let items = this.data.items;
     items[this.data.currentOpretion] = {
+      itemId: this.data.search.itemId,
+      iconUrl: this.data.search.iconUrl,
       name: this.data.search.item,
-      color: this.data.search.color
+      color: this.data.search.color,
+      colorId: this.data.search.colorId
     };
     this.setData({
       items,
       currentOpretion: '',
-      search: { item: '', color: '' }
+      search: { item: '', color: '', itemId: 0, iconUrl: '', colorId: '' }
     });
   },
 
@@ -332,11 +346,10 @@ Page({
     for (let i of Object.keys(this.data.items)) {
       items.push({
         category: parseInt(i),
-        name: this.data.items[i].name,
-        color: this.data.items[i].color
+        itemId: this.data.items[i].itemId
       });
     }
-    if (items.filter(item => item.name).length < 2) {
+    if (items.filter(item => item.itemId !== 0).length < 2) {
       wx.showModal({
         content: '至少需要设定两个以上部位的道具',
         showCancel: false,
@@ -355,10 +368,21 @@ Page({
 
   // 点击打开装备、染剂搜索弹层
   handleTapChangeItem(e) {
-    // console.log(e.currentTarget.dataset);
-    this.setData({
-      currentOpretion: e.currentTarget.dataset.category
-    });
+    const CATEGORY = e.currentTarget.dataset.category;
+    let data = {
+      currentOpretion: CATEGORY
+    };
+    const ITEM = this.data.items[CATEGORY];
+    if (ITEM) {
+      data.search = {
+        item: ITEM.name,
+        iconUrl: ITEM.iconUrl || '',
+        itemId: ITEM.itemId,
+        color: ITEM.color,
+        colorId: ITEM.colorId
+      };
+    };
+    this.setData(data);
   },
 
   // 装备、染剂搜索弹层事件冒泡拦截

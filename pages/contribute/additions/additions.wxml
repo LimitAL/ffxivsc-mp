@@ -70,7 +70,7 @@
     </view>
   </view>
   <scroll-view class="item-picker-scroll-view" scroll-y>
-    <van-cell wx:for="{{ list }}" wx:key="itemId" title="{{ item.itemName }}" data-name="{{ item.itemName }}" data-key="{{ item.category === 0 ? 'color' : 'item' }}" bind:click="handleTapItem" catchtap="handleItemPickerLayoutCatch" use-label-slot center>
+    <van-cell wx:for="{{ list }}" wx:key="itemId" title="{{ item.itemName }}" data-name="{{ item.itemName }}" data-id="{{ item.itemId }}" data-icon="{{ item.iconUrl }}" data-key="{{ item.category === 0 ? 'color' : 'item' }}" bind:click="handleTapItem" catchtap="handleItemPickerLayoutCatch" use-label-slot center>
       <image slot="icon" class="item-icon" src="https://img.ffxivsc.cn/FFxivSCImage/zh/{{ item.itemName }}.png" />
       <view slot="label" class="item-color" style="background-color: {{ item.colorCode }};" wx:if="{{ item.colorCode }}"></view>
     </van-cell>
