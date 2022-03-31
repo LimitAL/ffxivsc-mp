@@ -73,7 +73,7 @@
   </view>
 </view>
 <!-- 右侧功能区域 -->
-<view class="popup-right flex-col flex-align-center" wx:if="{{ showAction }}">
+<view class="popup-right flex-col flex-align-center" wx:if="{{ showAction && data }}">
   <!-- 作者信息 -->
   <navigator class="popup-right-action flex-col flex-align-center" url="/pages/author/author?id={{ data.uid || data.userId }}">
     <image class="avatar" src="{{ utils.userAvatar(data.avatar) }}" />
