@@ -1,5 +1,5 @@
 <!--pages/webview/webview.wxml-->
 <page-meta>
-  <navigation-bar title="{{ title }}"></navigation-bar>
+  <navigation-bar title="{{ title || '加载中' }}"></navigation-bar>
 </page-meta>
 <web-view src="{{ src }}"></web-view>

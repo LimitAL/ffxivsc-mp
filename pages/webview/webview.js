@@ -18,15 +18,22 @@ const URL_MAP = {
 
 Page({
   data: {
-    title: '',
+    title: '加载中',
     src: '',
   },
 
   onLoad: function (options) {
-    this.setData({
-      src: URL_MAP[options.type].url,
-      title: URL_MAP[options.type].title,
-    });
+    if (options.link) {
+      this.setData({
+        src: decodeURIComponent(options.link),
+        title: decodeURIComponent(options.title)
+      });
+    } else {
+      this.setData({
+        src: URL_MAP[options.type].url,
+        title: URL_MAP[options.type].title,
+      });
+    }
   },
 
   onShareAppMessage,

@@ -124,11 +124,14 @@ Component({
     // 点击查看活动详情
     handleTapActivity(e) {
       const DATASET = e.currentTarget.dataset;
-      // return console.log(DATASET);
       if (DATASET.type === 3 && DATASET.platform === 'weibo') {
         wx.navigateToMiniProgram({
           appId: 'wx9074de28009e1111',
           path: '/pages/index/index?blog_id=' + DATASET.launchparams
+        });
+      } else if (DATASET.type === 3 && DATASET.platform === 'web') {
+        wx.navigateTo({
+          url: '/pages/webview/webview?link=' + encodeURIComponent(DATASET.link) + '&title=' + encodeURIComponent(DATASET.eventTitle),
         });
       } else {
         wx.navigateTo({
