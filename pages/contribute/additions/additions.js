@@ -39,11 +39,6 @@ Page({
     raceLabel: '', // 种族名称
     sexId: 0, // 性别ID
     sexLabel: '', // 性别名称
-    /* 搜索参数 */
-    list: [],
-    finished: false,
-    empty: false,
-    loading: false,
     /* 部位操作 */
     currentOpretion: 0,
     /* 按钮状态 */
@@ -57,6 +52,7 @@ Page({
       const PAGES = getCurrentPages();
       const PrevPage = PAGES[PAGES.length - 2];
       let items = {};
+      if (!PrevPage) return wx.showToast({ title: '参数异常', icon: 'none' });
       PrevPage.originData.item.forEach(item => {
         items[item.category] = item;
       });
@@ -264,44 +260,6 @@ Page({
     };
   },
 
-  // 搜索道具
-  handleSearchItem(e) {
-    this.setData({
-      loading: true
-    });
-    wx.showLoading({
-      title: '正在搜索',
-    });
-    api({
-      url: 'search/searchItemList',
-      data: {
-        uid: APP.globalData.userInfo.uid,
-        keyword: e.detail,
-        category: this.data.currentOpretion,
-        classJob: this.data.jobClassJob,
-        searchType: e.currentTarget.dataset.id,
-        page: 1,
-        pageSize: 20
-      }
-    }).then(res => {
-      this.setData({
-        list: res.data.list,
-        finished: res.data.isLastPage,
-        loading: false,
-        empty: res.data.size === 0 && res.data.pageNum === 1
-      });
-      if (this.data.empty) {
-        wx.showToast({
-          title: '没有搜索到符合条件的道具',
-          icon: 'none'
-        });
-      }
-      wx.hideLoading();
-    }).catch(() => {
-      wx.hideLoading();
-    });
-  },
-
   // 点击确认切换道具
   handleTapItem(e) {
     const SEARCH = this.data.search;
@@ -381,19 +339,22 @@ Page({
         color: ITEM.color,
         colorId: ITEM.colorId
       };
-    };
+    } else {
+      data.search = {
+        item: '',
+        iconUrl: '',
+        itemId: 0,
+        color: '',
+        colorId: ''
+      };
+    }
     this.setData(data);
-  },
-
-  // 装备、染剂搜索弹层事件冒泡拦截
-  handleItemPickerLayoutCatch(e) {
-    console.log('catch');
   },
 
   // 关闭装备、染剂搜索弹层
   handleItemPickerLayout() {
     this.setData({
-      currentOpretion: ''
+      currentOpretion: '',
     });
   },
 
@@ -487,6 +448,20 @@ Page({
   onSexPickerCancel() {
     this.setData({
       sexShow: false
+    });
+  },
+
+  // 点击选择装备
+  handleTapSelectItem() {
+    wx.navigateTo({
+      url: '../search/search?keyword=' + this.data.search.item,
+    });
+  },
+
+  // 点击选择染剂
+  handleTapSelectDye() {
+    wx.navigateTo({
+      url: '../dye/dye?id=' + this.data.search.colorId,
     });
   }
 })

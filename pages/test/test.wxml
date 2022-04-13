@@ -1,2 +1,3 @@
 <!--pages/test/test.wxml-->
+<rich-text nodes="{{ nodes }}"></rich-text>
 <button bind:tap="handleTapButton">触发</button>

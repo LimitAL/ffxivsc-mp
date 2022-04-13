@@ -1,0 +1,14 @@
+<!--pages/contribute/dye/dye.wxml-->
+<van-tabs id="tabs" swipeable animated sticky>
+  <van-tab title="最近使用">
+    <van-cell wx:for="{{ history }}" wx:key="colorId" title="{{ item.colorName }}" is-link center data-index="{{ index }}" bind:click="handleTapDyeOfHistory">
+      <view slot="icon" class="dye-icon" style="background-color: {{ item.colorCode }};"></view>
+    </van-cell>
+    <van-empty wx:if="{{ history.length === 0 }}" description="暂无使用记录"></van-empty>
+  </van-tab>
+  <van-tab title="{{ item.typeName }}" wx:for="{{ subjects }}" wx:key="typeId" wx:for-index="pindex">
+    <van-cell wx:for="{{ item.items }}" wx:key="colorId" title="{{ item.colorName }}" is-link center data-pindex="{{ pindex }}" data-index="{{ index }}" bind:click="handleTapDye">
+      <view slot="icon" class="dye-icon" style="background-color: {{ item.colorCode }};"></view>
+    </van-cell>
+  </van-tab>
+</van-tabs>

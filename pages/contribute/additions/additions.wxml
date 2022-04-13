@@ -57,23 +57,14 @@
 </van-popup>
 <!-- 角色信息选择器 - 结束 -->
 
-<!-- 道具染剂选择器 - 开始 -->
-<view class="item-picker-layout {{ currentOpretion ? 'item-picker-layout-show' : 'item-picker-layout-hide' }}" bindtap="handleItemPickerLayout">
-  <view class="item-picker-search flex-row" catchtap="handleItemPickerLayoutCatch">
-    <view class="item-picker-search-control">
-      <van-search custom-class="vex-item-picker-search" value="{{ search.item }}" placeholder="请输入道具名称关键字" background="{{ theme === 'light' ? '#fff' : '#333' }}" bind:search="handleSearchItem" data-id="1" />
-      <van-search custom-class="vex-item-picker-search" value="{{ search.color }}" placeholder="请输入染剂名称关键字" background="{{ theme === 'light' ? '#fff' : '#333' }}" bind:search="handleSearchItem" data-id="0" />
-    </view>
-    <view class="item-picker-search-btn">
-      <van-button class="vex-item-picker-search-btn" plain="{{ theme === 'dark' }}" custom-class="vex-item-picker-search-btn" type="info" bind:click="handleTapConfirm">完成
-      </van-button>
+<van-dialog use-slot title="请选择编辑内容" show="{{ currentOpretion }}" show-confirm-button="{{ false }}" close-on-click-overlay>
+  <view class="dialog-container flex-col">
+    <text>装备名：{{ search.item || '无' }}</text>
+    <text>染剂名：{{ search.color || '无' }}</text>
+    <view class="dialog-actions flex-col">
+      <van-button custom-class="dialog-action-btn" block size="small" round type="info" bind:click="handleTapSelectItem">选择装备</van-button>
+      <van-button custom-class="dialog-action-btn" block size="small" round type="primary" bind:click="handleTapSelectDye">选择染剂</van-button>
+      <van-button custom-class="dialog-action-btn" block size="small" round bind:click="handleItemPickerLayout">取消</van-button>
     </view>
   </view>
-  <scroll-view class="item-picker-scroll-view" scroll-y>
-    <van-cell wx:for="{{ list }}" wx:key="itemId" title="{{ item.itemName }}" data-name="{{ item.itemName }}" data-id="{{ item.itemId }}" data-icon="{{ item.iconUrl }}" data-key="{{ item.category === 0 ? 'color' : 'item' }}" bind:click="handleTapItem" catchtap="handleItemPickerLayoutCatch" use-label-slot center>
-      <image slot="icon" class="item-icon" src="https://img.ffxivsc.cn/FFxivSCImage/zh/{{ item.itemName }}.png" />
-      <view slot="label" class="item-color" style="background-color: {{ item.colorCode }};" wx:if="{{ item.colorCode }}"></view>
-    </van-cell>
-  </scroll-view>
-</view>
-<!-- 道具染剂选择器 - 结束 -->
+</van-dialog>

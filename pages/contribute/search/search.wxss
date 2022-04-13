@@ -1,0 +1,7 @@
+/* pages/contribute/search/search.wxss */
+.item-icon {
+  margin-right: 10px;
+  border-radius: 50%;
+  height: 30px;
+  width: 30px;
+}

@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "选择道具",
+  "usingComponents": {
+    "ffxivsc-scroll-view": "/components/base/ffxivsc-scroll-view/ffxivsc-scroll-view",
+    "van-cell": "@vant/weapp/cell/index",
+    "van-search": "@vant/weapp/search/index"
+  }
+}

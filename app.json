@@ -46,6 +46,8 @@
     "pages/contribute/draftEdit/draftEdit",
     "pages/contribute/workEdit/workEdit",
     "pages/contribute/cropper/cropper",
+    "pages/contribute/search/search",
+    "pages/contribute/dye/dye",
     "pages/selectTag/selectTag",
     "pages/lead/lead",
     "pages/share/share",

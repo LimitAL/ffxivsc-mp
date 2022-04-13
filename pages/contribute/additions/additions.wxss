@@ -96,3 +96,15 @@
 .vex-cell-value {
   flex-grow: 1;
 }
+
+.dialog-container {
+  padding: 10px 20px;
+}
+
+.dialog-actions {
+  margin: 5px 0;
+}
+
+.dialog-action-btn {
+  margin-top: 15px;
+}

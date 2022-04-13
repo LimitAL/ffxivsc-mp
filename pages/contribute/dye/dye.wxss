@@ -1,0 +1,8 @@
+/* pages/contribute/dye/dye.wxss */
+
+.dye-icon {
+  margin-right: 10px;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+}

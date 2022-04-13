@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "选择染剂",
+  "disableScroll": true,
+  "usingComponents": {
+    "van-tab": "@vant/weapp/tab/index",
+    "van-tabs": "@vant/weapp/tabs/index",
+    "van-cell": "@vant/weapp/cell/index",
+    "van-empty": "@vant/weapp/empty/index"
+  }
+}
