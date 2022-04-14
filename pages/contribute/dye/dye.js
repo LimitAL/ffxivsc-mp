@@ -12,23 +12,21 @@ Page({
   prevPage: null, // 搭配页面实例
 
   onLoad(options) {
-    const PAGES = getCurrentPages();
-    this.prevPage = PAGES[PAGES.length - 2];
-    this.currentOpretion = this.prevPage.data.currentOpretion;
     const CURRENT = new Date().getTime();
     this.getStorage().then(res => {
       if (res.time + 86400000 > CURRENT) {
-        console.log('缓存有效');
         this.setData({ history: res.history, subjects: res.subjects });
         this.selectComponent('#tabs').resize();
       } else {
-        console.log('缓存无效');
         this.setData({ history: res.history });
         this.getDyeData();
       }
     }).catch(() => {
       this.getDyeData();
     });
+    const PAGES = getCurrentPages();
+    this.prevPage = PAGES[PAGES.length - 2];
+    this.currentOpretion = this.prevPage.data.currentOpretion;
   },
 
   // 获取远程染剂数据

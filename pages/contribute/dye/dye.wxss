@@ -1,5 +1,9 @@
 /* pages/contribute/dye/dye.wxss */
 
+.container {
+  overflow-y: auto;
+}
+
 .dye-icon {
   margin-right: 10px;
   border-radius: 50%;
