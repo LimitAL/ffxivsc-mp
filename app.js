@@ -157,7 +157,7 @@ App({
           }
         },
         fail: err => {
-          log.info('[全局登陆]小程序标准登陆未成功3:', err.data.message);
+          log.info('[全局登陆]小程序标准登陆未成功3:', err.message);
           this.resetUserInfo();
           this.isLogin = false;
           reject(err);
