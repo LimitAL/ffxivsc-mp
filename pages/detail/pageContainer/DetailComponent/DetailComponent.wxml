@@ -1,6 +1,6 @@
 <!--pages/detail/components/DetailComponent.wxml-->
 <wxs src="../../../../utils/utils.wxs" module="utils" />
-<view class="container" wx:if="{{ data }}">
+<view class="container" wx:if="{{ data }}" style="{{ data && type === 'chaka' ? ('background-image: url(' + data.images[current].imageUrl + ')' ) : '' }}">
   <van-nav-bar title="{{ current + 1 }}/{{ data.glamourUrls.length || data.images.length }}" left-arrow bind:click-left="onClickLeft" bind:click-right="onClickRight" fixed border="{{ false }}" custom-class="vex-nav-bar" />
   <swiper class="swiper" indicator-dots current="{{ current }}" bindchange="handleSwiperChange" bindtap="multipleTap" bind:longpress="longTap" bindtouchstart="touchStart" bindtouchend="touchEnd" bindtouchcancel="handleTouchCancel">
     <swiper-item wx:if="{{ type === 'glamour' }}" class="swiper-item flex-col flex-align-center" wx:for="{{ data.glamourUrls }}" wx:key="index" data-index="{{ index }}">
