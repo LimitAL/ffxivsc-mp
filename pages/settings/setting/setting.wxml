@@ -2,7 +2,7 @@
 <view class="wrapper">
   <van-cell-group custom-class="vex-cell-group">
     <van-cell title="账号设置" isLink url="/pages/settings/account/account" />
-    <van-cell title="WiFi状态下加载原图" isLink value="{{ value ? '开启' : '关闭' }}" bind:click="handleTapImageLoadSwitch" />
+    <van-cell title="图片省流模式" isLink value="{{ !value ? '开启' : '关闭' }}" bind:click="handleTapImageLoadSwitch" />
   </van-cell-group>
   <van-cell-group custom-class="vex-cell-group">
     <van-cell title="隐私" isLink url="/pages/webview/webview?type=privacy" />

@@ -126,33 +126,19 @@ Page({
       }
       wx.navigateBack();
     }).catch(err => {
-      if (err.status === 2) {
-        wx.showModal({
-          title: '上传失败',
-          content: '因为某些原因，图片处理失败了……可能是服务器故障引起的，要重试吗？',
-          confirmText: '重试',
-          success: e => {
-            if (e.confirm) {
-              this.clickcut(_SELF);
-            }
+      wx.showModal({
+        title: '上传失败',
+        content: '因为某些原因，图片处理失败了……可能是服务器故障引起的，要重试吗？',
+        confirmText: '重试',
+        success: e => {
+          if (e.confirm) {
+            this.clickcut(_SELF);
           }
-        });
-      } else {
-        wx.showModal({
-          content: err.message || err.errMsg || err.data.message,
-          showCancel: false,
-          success: () => {
-            wx.navigateBack();
-          }
-        });
-      }
+        }
+      });
       wx.hideLoading();
+      log.error('[上传失败]', err);
     });
-    //图片预览
-    // wx.previewImage({
-    //   current: e.detail.url, // 当前显示图片的http链接
-    //   urls: [e.detail.url] // 需要预览的图片http链接列表
-    // })
   },
   upload() {
     let that = this;
