@@ -4,7 +4,7 @@ import log from '../utils/log';
 export class LocalSetting {
   setting = {
     // WIFI条件下加载原图
-    useOriginalInWiFi: true
+    useOriginalInWiFi: false
   }
 
   constructor() {
