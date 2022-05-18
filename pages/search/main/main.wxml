@@ -56,9 +56,15 @@
     <van-tab title="道具" name="{{ 2 }}">
       <itemComponent wx:if="{{ active === 2 }}" key="{{ key }}" headHeight="{{ 84 }}" />
     </van-tab>
-    <van-tab title="幻化" name="{{ 3 }}">内容 3</van-tab>
-    <van-tab title="摄影" name="{{ 4 }}">内容 4</van-tab>
-    <van-tab title="用户" name="{{ 5 }}">内容 4</van-tab>
+    <van-tab title="幻化" name="{{ 3 }}">
+      <glamourComponent wx:if="{{ active === 3 }}" key="{{ key }}" headHeight="{{ 124 }}" />
+    </van-tab>
+    <van-tab title="摄影" name="{{ 4 }}">
+      <chakaComponent wx:if="{{ active === 4 }}" key="{{ key }}" headHeight="{{ 124 }}" />
+    </van-tab>
+    <van-tab title="用户" name="{{ 5 }}">
+      <userComponent wx:if="{{ active === 5 }}" key="{{ key }}" headHeight="{{ 84 }}" />
+    </van-tab>
   </van-tabs>
 
 </view>

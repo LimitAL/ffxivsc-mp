@@ -1,0 +1,9 @@
+{
+  "component": true,
+  "usingComponents": {
+    "ffxivsc-scroll-view": "/components/base/ffxivsc-scroll-view/ffxivsc-scroll-view",
+    "glamour-dropdown": "/components/base/glamour-dropdown/glamour-dropdown",
+    "van-image": "@vant/weapp/image/index",
+    "van-icon": "@vant/weapp/icon/index"
+  }
+}

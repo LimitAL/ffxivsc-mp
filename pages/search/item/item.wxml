@@ -1,11 +1,4 @@
 <!--pages/search/item/item.wxml-->
 <view class="wrapper">
-  <ffxivsc-scroll-view wx:if="{{ ready }}" class="scroll-view" bind:onload="handleGetData" finished="{{ finished }}"
-    empty="{{ empty }}">
-    <view class="block-content flex-col">
-      <van-cell wx:for="{{ list }}" wx:key="itemId" title="{{ item.itemName }}" is-link center url="/pages/search/glamourByItem/glamourByItem?key={{ item.itemName }}&id={{ item.itemId }}">
-        <image slot="icon" class="item-icon" src="https://img.ffxivsc.cn/FFxivSCImage/zh/{{ item.itemName }}.png" lazy-load />
-      </van-cell>
-    </view>
-  </ffxivsc-scroll-view>
+  <itemComponent key="{{ key }}" />
 </view>

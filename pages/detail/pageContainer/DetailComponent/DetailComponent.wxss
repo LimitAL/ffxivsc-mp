@@ -216,10 +216,11 @@
 }
 
 .link-action-button-btn {
-  padding: 20px 0;
+  padding: 10px 0;
   width: 50%;
   text-align: center;
   color: #fff;
+  font-size: 16px;
 }
 
 .link-action-button-btn-link {

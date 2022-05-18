@@ -1,8 +1,7 @@
 {
   "navigationBarTitleText": "用户搜索",
   "usingComponents": {
-    "ffxivsc-scroll-view": "/components/base/ffxivsc-scroll-view/ffxivsc-scroll-view",
     "van-search": "@vant/weapp/search/index",
-    "van-cell": "@vant/weapp/cell/index"
+    "userComponent": "./components/userComponent/userComponent"
   }
 }

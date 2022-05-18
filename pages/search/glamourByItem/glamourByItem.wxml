@@ -13,9 +13,6 @@
             <van-icon name="like-o" />
             <text>{{ item.greatNum }}</text>
           </view>
-          <view wx:if="{{ item.isVisible !== 1 }}">
-            <van-icon name="clock-o" />
-          </view>
         </view>
       </navigator>
     </view>

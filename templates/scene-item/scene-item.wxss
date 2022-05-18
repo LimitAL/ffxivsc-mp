@@ -1,10 +1,10 @@
-.template-glamour-wrapper {
+.template-chaka-wrapper {
   /* padding: 5px; */
   padding: 2px;
   min-height: 100px;
 }
 
-.template-glamour-item {
+.template-chaka-item {
   position: relative;
   border-radius: 8px;
   box-shadow: var(--box-shadow1);
@@ -12,41 +12,41 @@
   /* background-color: #f00; */
 }
 
-.vex-template-glamour-item-image {
+.vex-template-chaka-item-image {
   display: block;
 }
 
-.template-glamour-item-info {
+.template-chaka-item-info {
   padding: 10px;
   background-color: var(--background-color);
 }
 
-.template-glamour-item-info-avatar {
+.template-chaka-item-info-avatar {
   margin-right: 10px;
 }
 
-.template-glamour-item-info-title {
+.template-chaka-item-info-title {
   margin-bottom: 15px;
   font-size: 12px;
 }
 
-.template-glamour-item-info-footer {
+.template-chaka-item-info-footer {
   font-size: 10px;
 }
 
-.template-glamour-item-info-number {
+.template-chaka-item-info-number {
   color: #999;
 }
 
-.template-glamour-item-image-vex {
+.template-chaka-item-image-vex {
   vertical-align: middle;
 }
 
-.template-glamour-item-info-collection {
+.template-chaka-item-info-collection {
   color: #df333e;
 }
 
-.template-glamour-item-tag {
+.template-chaka-item-tag {
   position: absolute;
   top: 10px;
   right: 10px;

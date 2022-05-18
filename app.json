@@ -36,6 +36,8 @@
     "pages/search/glamour/glamour",
     "pages/search/scene/scene",
     "pages/search/glamourByItem/glamourByItem",
+    "pages/search/recommend/recommend",
+    "pages/search/recommendRaceRanking/recommendRaceRanking",
     "pages/search/user/user",
     "pages/activityDetail/activityDetail",
     "pages/videoList/videoList",

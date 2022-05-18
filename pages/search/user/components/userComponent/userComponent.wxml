@@ -1,0 +1,9 @@
+<!--pages/search/user/components/userComponents/userComponents.wxml-->
+<wxs src="../../../../../utils/utils.wxs" module="utils" />
+<ffxivsc-scroll-view class="scroll-view" headHeight="{{ headHeight }}" bind:onload="handleGetData" finished="{{ finished }}" empty="{{ empty }}" immediateLoad="{{ immediateLoad }}">
+  <view class="block-content flex-col">
+    <van-cell wx:for="{{ list }}" wx:key="uid" title="{{ item.name }}" label="{{ item.signature }}" is-link center url="/pages/author/author?id={{ item.uid }}">
+      <image slot="icon" class="item-icon" src="{{ utils.userAvatar(item.avatar) }}" lazy-load />
+    </van-cell>
+  </view>
+</ffxivsc-scroll-view>

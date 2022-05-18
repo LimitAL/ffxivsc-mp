@@ -1,0 +1,17 @@
+<!--pages/search/glamour/glamourComponent/glamourComponent.wxml-->
+<view class="wrapper">
+  <glamour-dropdown glamour-query="{{ glamourQuery }}" bind:change="handleGlamourDropdownChange" />
+  <ffxivsc-scroll-view wx:if="{{ key }}" class="scroll-view" headHeight="{{ headHeight }}" bind:onload="handleGetData" finished="{{ finished }}" empty="{{ empty }}">
+    <view class="block-content flex-row">
+      <navigator class="content-item" wx:for="{{ list }}" wx:key="glamourId" url="/pages/detail/detail?id={{ item.glamourId }}">
+        <van-image custom-class="vex-image" image-class="vex-image-class" lazy-load src="{{ item.coverUrl }}?w=250" fit="widthFix" width="250rpx" />
+        <view class="content-info flex-row">
+          <view>
+            <van-icon name="like-o" />
+            <text>{{ item.greatNum }}</text>
+          </view>
+        </view>
+      </navigator>
+    </view>
+  </ffxivsc-scroll-view>
+</view>

@@ -13,6 +13,9 @@
     "van-icon": "@vant/weapp/icon/index",
     "van-row": "@vant/weapp/row/index",
     "van-col": "@vant/weapp/col/index",
-    "itemComponent": "../item/components/itemComponent/itemComponent"
+    "itemComponent": "../item/components/itemComponent/itemComponent",
+    "glamourComponent": "../glamour/components/glamourComponent/glamourComponent",
+    "chakaComponent": "../scene/components/chakaComponent/chakaComponent",
+    "userComponent": "../user/components/userComponent/userComponent"
   }
 }

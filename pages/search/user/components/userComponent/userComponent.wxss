@@ -1,0 +1,8 @@
+/* pages/search/user/components/userComponents/userComponents.wxss */
+
+.item-icon {
+  margin-right: 10px;
+  border-radius: 50%;
+  height: 50px;
+  width: 50px;
+}

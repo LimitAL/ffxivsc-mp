@@ -10,12 +10,6 @@
           "scene": null
         },
         {
-          "name": "pages/register/password/password",
-          "pathName": "pages/register/password/password",
-          "query": "email=270092092@qq.com&code=95993",
-          "scene": null
-        },
-        {
           "name": "pages/activityDetail/activityDetail",
           "pathName": "pages/activityDetail/activityDetail",
           "query": "id=2&type=1",
@@ -121,12 +115,6 @@
         {
           "name": "pages/selectTag/selectTag",
           "pathName": "pages/selectTag/selectTag",
-          "query": "",
-          "scene": null
-        },
-        {
-          "name": "pages/search/main/main",
-          "pathName": "pages/search/main/main",
           "query": "",
           "scene": null
         },
@@ -278,6 +266,20 @@
           "name": "幻化投稿 - 选择染剂",
           "pathName": "pages/contribute/dye/dye",
           "query": "id=",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "添加用户 - 推荐关注",
+          "pathName": "pages/search/recommend/recommend",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "推荐种族 - 种族内排名",
+          "pathName": "pages/search/recommendRaceRanking/recommendRaceRanking",
+          "query": "id=1&label=%E4%BA%BA%E6%97%8F",
           "launchMode": "default",
           "scene": null
         }
