@@ -1,0 +1,61 @@
+/* pages/search/recommend/components/userComponents.wxss */
+
+.li::before {
+  content: counter(cell-left, decimal-leading-zero) ".";
+  margin-right: 10px;
+  color: #999;
+}
+
+.cell-left {
+  margin-right: 10px;
+}
+
+.cell {
+  counter-increment: cell-left;
+}
+
+.cell-index {
+  margin-right: 10px;
+  color: #666;
+}
+
+.avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.glamours-scroll-view {
+  width: 100vw;
+  background-color: var(--background-color);
+}
+
+.glamours {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--background-color-secondary);
+  /* flex-wrap: wrap; */
+}
+
+.glamour {
+  margin: 0 5px;
+  flex-shrink: 0;
+  border-radius: 7px;
+  width: 135px;
+  height: 240px;
+  overflow: hidden;
+}
+
+.glamour-image {
+  width: 100%;
+  height: 100%;
+}
+
+.glamour:first-child {
+  margin-left: 20px;
+}
+
+.glamour-last {
+  background-color: red;
+  opacity: 0;
+}

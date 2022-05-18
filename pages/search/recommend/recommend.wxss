@@ -1,0 +1,21 @@
+/* pages/search/recommend/recommend.wxss */
+@import "../main/main.wxss";
+
+.vex-nav-bar {
+  background-color: transparent ;
+}
+
+.head-action {
+  padding-right: 20px;
+}
+
+.container {
+  height: 100vh;
+}
+
+.ranking-text {
+  padding: 20px;
+  text-align: center;
+  background-color: var(--background-color-secondary);
+  color: var(--text-color-secondary);
+}

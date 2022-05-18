@@ -1,0 +1,21 @@
+<!--pages/search/recommend/components/userComponents.wxml-->
+<view class="content flex-col">
+  <ffxivsc-scroll-view class="scroll-view" headHeight="{{ navHeight + 30 }}" bind:onload="handleGetData" finished="{{ finished }}" empty="{{ empty }}" immediateLoad="{{ false }}">
+    <slot></slot>
+    <view class="flex-col cell" wx:for="{{ list }}" wx:key="uid">
+      <van-cell is-link title="{{ item.name }}" label="{{ label }}：{{ item.count }}" border="{{ false }}" center url="/pages/author/author?id={{ item.uid }}">
+        <view class="li flex-row flex-align-center cell-left" slot="icon">
+          <image class="avatar" src="{{ item.avatar }}?w=200" lazy-load />
+        </view>
+      </van-cell>
+      <scroll-view class="glamours-scroll-view" scroll-x enable-flex>
+        <view class="glamours flex-row">
+          <navigator class="glamour" wx:for="{{ item.glamours }}" wx:key="glamourId" url="/pages/detail/detail?id={{ item.glamourId }}">
+            <van-image class="glamour-image" width="135px" height="240px" src="{{ item.coverUrl }}?w=250" lazy-load />
+          </navigator>
+          <view class="glamour-last">Empty</view>
+        </view>
+      </scroll-view>
+    </view>
+  </ffxivsc-scroll-view>
+</view>

@@ -5,6 +5,9 @@ const APP = getApp();
 
 Page({
   data: {
+    active: 1,
+    resizableRPX: 1,
+    pwidth: APP.globalData.deviceInfo.windowWidth,
     theme: 'light',
     numberSearchDialog: false,
     key: '',
@@ -16,7 +19,7 @@ Page({
 
   onShow() {
     this.setData({
-      theme: APP.globalData.deviceInfo.theme
+      theme: APP.globalData.deviceInfo.theme,
     });
   },
 
@@ -47,6 +50,7 @@ Page({
       }
     }).then(res => {
       this.setData({
+        active: 1,
         chakaList: res.data.chakaList,
         glamourList: res.data.glamourList,
         itemList: res.data.itemList,
@@ -79,6 +83,12 @@ Page({
   handleCloseDirectDialog() {
     this.setData({
       numberSearchDialog: false
+    });
+  },
+
+  onTabsChange(e) {
+    this.setData({
+      active: e.detail.name
     });
   },
 

@@ -83,6 +83,8 @@ page {
     --picker-option-selected-text-color: var(--text-color);
     --picker-option-text-color: var(--text-color);
     --button-plain-background-color: transparent !important;
+    --nav-bar-background-color: var(--background-color-secondary);
+    --nav-bar-title-text-color: var(--text-color);
   }
 
   .van-cell:after {

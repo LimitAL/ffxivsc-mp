@@ -7,7 +7,7 @@
         <navigator class="user-head-action" url="/pages/settings/setting/setting">
           <text class="iconfont i-sc-setting"></text>
         </navigator>
-        <navigator class="user-head-action" url="/pages/search/user/user">
+        <navigator class="user-head-action" url="/pages/search/recommend/recommend">
           <text class="iconfont i-sc-adduser"></text>
         </navigator>
         <view class="user-head-action" bind:tap="handleTapShareUser">

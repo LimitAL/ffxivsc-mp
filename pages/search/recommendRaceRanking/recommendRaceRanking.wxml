@@ -1,0 +1,18 @@
+<!--pages/search/recommendRaceRanking/recommendRaceRanking.wxml-->
+<page-meta>
+  <navigation-bar title="{{ label }}"></navigation-bar>
+</page-meta>
+
+<view class="conatainer" wx:if="{{ id }}">
+  <van-tabs active="{{ active }}" animated swipeable bind:change="onTabChange">
+    <van-tab title="全部" name="{{ 0 }}">
+      <userComponents url="user/recommendRaceUserInfo" extra="{{ { raceId: id, sexId: 0 } }}" navHeight="{{ navHeight }}" label="获收藏数" />
+    </van-tab>
+    <van-tab title="男" name="{{ 1 }}">
+      <userComponents url="user/recommendRaceUserInfo" extra="{{ { raceId: id, sexId: 1 } }}" navHeight="{{ navHeight }}" label="获收藏数" />
+    </van-tab>
+    <van-tab title="女" name="{{ 2 }}">
+      <userComponents url="user/recommendRaceUserInfo" extra="{{ { raceId: id, sexId: 2 } }}" navHeight="{{ navHeight }}" label="获收藏数" />
+    </van-tab>
+  </van-tabs>
+</view>

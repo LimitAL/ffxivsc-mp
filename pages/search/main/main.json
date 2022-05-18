@@ -2,11 +2,17 @@
   "navigationBarTitleText": "搜索",
   "usingComponents": {
     "ContentWrapper": "/components/views/User/components/ContentWrapper/ContentWrapper",
+    "van-tab": "@vant/weapp/tab/index",
+    "van-tabs": "@vant/weapp/tabs/index",
+    "van-image": "@vant/weapp/image/index",
     "van-search": "@vant/weapp/search/index",
     "van-button": "@vant/weapp/button/index",
     "van-cell": "@vant/weapp/cell/index",
     "van-empty": "@vant/weapp/empty/index",
     "van-dialog": "@vant/weapp/dialog/index",
-    "van-icon": "@vant/weapp/icon/index"
+    "van-icon": "@vant/weapp/icon/index",
+    "van-row": "@vant/weapp/row/index",
+    "van-col": "@vant/weapp/col/index",
+    "itemComponent": "../item/components/itemComponent/itemComponent"
   }
 }

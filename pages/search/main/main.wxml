@@ -1,31 +1,66 @@
+<import src="/templates/glamour-item/glamour-item.wxml" />
+<import src="/templates/scene-item/scene-item.wxml" />
+
 <view class="wrapper">
   <van-search placeholder="请输入搜索关键字" background="{{ theme === 'dark' ? '#333' : '#fff' }}" value="{{ key }}" bind:change="handleSearchChange" bind:search="handleSearch" use-action-slot>
     <van-button slot="action" size="small" round plain="{{ theme === 'dark' }}" type="info" bind:click="handleSearch">搜索</van-button>
   </van-search>
-
   <van-empty description="在上方搜索框输入关键字搜索" image="search" wx:if="{{ globalEmpty }}"></van-empty>
 
-  <view class="flex-col" wx:else>
-    <view class="flex-col">
+  <van-tabs active="{{ active }}" bind:change="onTabsChange" wx:else>
+    <van-tab title="全部" name="{{ 1 }}">
+      <view class="flex-col">
+        <!-- 道具检索结果 -->
+        <view class="block flex-row flex-align-center">
+          <view class="block-header">道具</view>
+          <navigator class="navigator" url="/pages/search/item/item?key={{ key }}">查看更多
+            <van-icon name="arrow" />
+          </navigator>
+        </view>
+        <view class="block-content flex-col">
+          <van-cell wx:for="{{ itemList }}" wx:key="itemId" title="{{ item.itemName }}" is-link center url="/pages/search/glamourByItem/glamourByItem?key={{ item.itemName }}&id={{ item.itemId }}">
+            <image slot="icon" class="item-icon" src="https://img.ffxivsc.cn/FFxivSCImage/zh/{{ item.itemName }}.png" />
+          </van-cell>
+          <view wx:if="{{ list.length === 0 }}" class="empty">
+            <van-empty description="啥也没有" />
+          </view>
+        </view>
+        <!-- 幻化检索结果 -->
+        <view class="block flex-row flex-align-center">
+          <view class="block-header">幻化</view>
+          <navigator class="navigator" url="/pages/search/glamour/glamour?key={{ key }}">查看更多
+            <van-icon name="arrow" />
+          </navigator>
+        </view>
+        <van-row class="block-content">
+          <van-col class="scroll-item" wx:for="{{ glamourList }}" wx:key="glamourId" span="{{ 12 }}">
+            <template is="glamour-item" data="{{ resizableRPX, ...item }}" />
+          </van-col>
+        </van-row>
+      </view>
+      <!-- <ContentWrapper list="{{ glamourList }}" title="幻化" navigator="/pages/search/glamour/glamour?key={{ key }}" /> -->
+      <!-- 摄影检索结果 -->
       <view class="block flex-row flex-align-center">
-        <view class="block-header">道具</view>
-        <navigator url="/pages/search/item/item?key={{ key }}">查看更多
+        <view class="block-header">摄影</view>
+        <navigator class="navigator" url="/pages/search/scene/scene?key={{ key }}">查看更多
           <van-icon name="arrow" />
         </navigator>
       </view>
-      <view class="block-content flex-col">
-        <van-cell wx:for="{{ itemList }}" wx:key="itemId" title="{{ item.itemName }}" is-link center url="/pages/search/glamourByItem/glamourByItem?key={{ item.itemName }}&id={{ item.itemId }}">
-          <image slot="icon" class="item-icon" src="https://img.ffxivsc.cn/FFxivSCImage/zh/{{ item.itemName }}.png" />
-        </van-cell>
-        <view wx:if="{{ list.length === 0 }}" class="empty">
-          <van-empty description="啥也没有" />
-        </view>
-      </view>
-    </view>
+      <van-row class="block-content">
+        <van-col class="scroll-item" wx:for="{{ chakaList }}" wx:key="chakaId" span="{{ 12 }}">
+          <template is="scene-item" data="{{ resizableRPX, ...item, pwidth, span: 12, imageKey: 'images' }}" wx:if="{{ item !== null }}" />
+        </van-col>
+      </van-row>
+      <!-- <ContentWrapper list="{{ chakaList }}" title="摄影" type="chaka" mkey="chakaId" idStr="chakaId" height="250rpx" navigator="/pages/search/scene/scene?key={{ key }}" fit="cover" /> -->
+    </van-tab>
+    <van-tab title="道具" name="{{ 2 }}">
+      <itemComponent wx:if="{{ active === 2 }}" key="{{ key }}" headHeight="{{ 84 }}" />
+    </van-tab>
+    <van-tab title="幻化" name="{{ 3 }}">内容 3</van-tab>
+    <van-tab title="摄影" name="{{ 4 }}">内容 4</van-tab>
+    <van-tab title="用户" name="{{ 5 }}">内容 4</van-tab>
+  </van-tabs>
 
-    <ContentWrapper list="{{ glamourList }}" title="幻化" navigator="/pages/search/glamour/glamour?key={{ key }}" />
-    <ContentWrapper list="{{ chakaList }}" title="摄影" type="chaka" mkey="chakaId" idStr="chakaId" height="250rpx" navigator="/pages/search/scene/scene?key={{ key }}" fit="cover" />
-  </view>
 </view>
 
 <van-dialog id="van-dialog" show="{{ numberSearchDialog }}" use-slot close-on-click-overlay show-confirm-button="{{ false }}" bind:close="handleCloseDirectDialog">

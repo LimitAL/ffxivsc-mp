@@ -1,4 +1,6 @@
 /* pages/search/main/main.wxss */
+@import "/templates/glamour-item/glamour-item.wxss";
+@import "/templates/scene-item/scene-item.wxss";
 
 .block {
   justify-content: space-between;
@@ -36,4 +38,9 @@
 
 .action {
   margin: 5px 0;
+}
+
+.navigator {
+  padding: 10px 0;
+  color: var(--text-color-secondary);
 }

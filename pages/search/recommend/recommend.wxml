@@ -1,0 +1,30 @@
+<!--pages/search/recommend/recommend.wxml-->
+<view class="container flex-col">
+  <van-nav-bar id="van-nav-bar" custom-class="vex-nav-bar" title="添加关注" border="{{ false }}" fixed placeholder bind:click-left="onClickLeft">
+    <view class="flex-row flex-align-center" slot="left">
+      <navigator class="head-action" open-type="navigateBack">
+        <van-icon name="arrow-left" size="20px" />
+      </navigator>
+      <navigator class="head-action" url="/pages/search/user/user">
+        <van-icon name="search" size="20px" />
+      </navigator>
+    </view>
+  </van-nav-bar>
+  <van-tabs active="{{ active }}" animated swipeable bind:change="onTabChange">
+    <van-tab title="种族热门" name="{{ 1 }}">
+      <recommendRaceUser navHeight="{{ navHeight }}">
+        <view class="ranking-text">近2个月种族投稿收藏数排行</view>
+      </recommendRaceUser>
+    </van-tab>
+    <van-tab title="投稿排行" name="{{ 2 }}">
+      <userComponents url="user/recommendUser" extra="{{ { typeId: 1 } }}" navHeight="{{ navHeight }}" label="投稿数">
+        <view class="ranking-text">近2个月用户投稿数排行</view>
+      </userComponents>
+    </van-tab>
+    <van-tab title="涨粉排行" name="{{ 3 }}">
+      <userComponents url="user/recommendUser" extra="{{ { typeId: 2 } }}" navHeight="{{ navHeight }}" label="涨粉数">
+        <view class="ranking-text">近2个月用户涨粉数排行</view>
+      </userComponents>
+    </van-tab>
+  </van-tabs>
+</view>

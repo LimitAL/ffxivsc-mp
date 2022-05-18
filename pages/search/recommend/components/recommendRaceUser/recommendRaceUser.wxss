@@ -1,0 +1,31 @@
+/* pages/search/recommend/components/recommendRaceUser/recommendRaceUser.wxss */
+
+.content {
+  overflow-y: scroll;
+}
+
+.user {
+  position: relative;
+  margin: 0.15vw;
+  width: 33vw;
+  height: 33vw;
+}
+
+.user-avatar {
+  height: 100%;
+  width: 100%;
+}
+
+.user-info {
+  justify-content: flex-end;
+  padding-bottom: 5px;
+  align-items: center;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #00000033;
+  color: #fff;
+  text-shadow: 1px 1px 2px #333;
+}

@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "种族排名",
+  "usingComponents": {
+    "van-tab": "@vant/weapp/tab/index",
+    "van-tabs": "@vant/weapp/tabs/index",
+    "userComponents": "../recommend/components/userComponents/userComponents"
+  }
+}
