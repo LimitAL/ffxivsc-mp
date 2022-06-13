@@ -1,6 +1,6 @@
 /** app.wxss **/
 
-@import './styles/theme.wxss';
+@import '/styles/theme.wxss';
 /* @import './assets/font_2840125_doxp6jjwnu6/iconfont.wxss'; */
 
 page {

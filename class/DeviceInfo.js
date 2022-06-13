@@ -74,6 +74,10 @@ export class DeviceInfo {
         theme: this.theme,
       }
     });
+    wx.setTabBarStyle({
+      backgroundColor: this.theme === 'light' ? '#fff' : '#212121',
+      borderStyle: this.theme === 'light' ? 'black' : 'white'
+    });
   }
 
   // 用户主题模式切换回调

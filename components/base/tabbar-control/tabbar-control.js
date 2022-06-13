@@ -1,22 +1,23 @@
 // components/base/tabbar-control/tabbar-control.js
+const APP = getApp();
 Component({
-  /**
-   * 组件的属性列表
-   */
   properties: {
 
   },
 
-  /**
-   * 组件的初始数据
-   */
   data: {
+    appPlatform: '',
     actived: true
   },
 
-  /**
-   * 组件的方法列表
-   */
+  lifetimes: {
+    attached() {
+      this.setData({
+        appPlatform: APP.globalData.appPlatform
+      });
+    }
+  },
+
   methods: {
     handleTapSwitchTabBar() {
       this.data.actived ? wx.hideTabBar() : wx.showTabBar();

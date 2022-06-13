@@ -73,14 +73,14 @@
   "window": {
     "backgroundTextStyle": "light",
     "navigationBarTitleText": "ffxivsc",
-    "navigationBarBackgroundColor": "@navBgColor",
-    "navigationBarTextStyle": "@navTxtStyle"
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTextStyle": "black"
   },
   "tabBar": {
     "color": "#000000",
     "selectedColor": "#000000",
-    "backgroundColor": "@navBgColor",
-    "borderStyle": "@navTxtStyle",
+    "backgroundColor": "#fff",
+    "borderStyle": "black",
     "list": [{
       "pagePath": "pages/index/index",
       "text": "",

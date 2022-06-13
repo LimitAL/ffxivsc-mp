@@ -32,6 +32,7 @@
 .slogan-logo {
   margin: 20px 0;
   height: 100px;
+  width: 100px;
 }
 
 .slogn-sub-title,
