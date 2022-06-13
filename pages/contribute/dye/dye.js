@@ -80,6 +80,14 @@ Page({
     this.handleDyeConfirm(DYE);
   },
 
+  // 取消染色
+  handleTapDyeCancel() {
+    this.prevDataWrite({
+      colorName: '',
+      colorId: ''
+    });
+  },
+
   // 选定历史记录内染剂
   handleTapDyeOfHistory(e) {
     const DATASET = e.currentTarget.dataset;

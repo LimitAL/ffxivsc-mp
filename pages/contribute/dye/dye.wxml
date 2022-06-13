@@ -2,6 +2,9 @@
 <view class="container">
   <van-tabs id="tabs" swipeable animated sticky>
     <van-tab title="最近使用">
+      <van-cell title="松节油（取消染色）" is-link center bind:click="handleTapDyeCancel">
+        <view slot="icon" class="dye-icon" style="background-color: #ccc;"></view>
+      </van-cell>
       <van-cell wx:for="{{ history }}" wx:key="colorId" title="{{ item.colorName }}" is-link center data-index="{{ index }}" bind:click="handleTapDyeOfHistory">
         <view slot="icon" class="dye-icon" style="background-color: {{ item.colorCode }};"></view>
       </van-cell>
