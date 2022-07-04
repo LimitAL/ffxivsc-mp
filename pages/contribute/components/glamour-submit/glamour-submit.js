@@ -65,12 +65,19 @@ Component({
   },
   data: {
     show: false, // 摄影分类选择面板
-    actions: CHAKA_STYLE
+    actions: CHAKA_STYLE,
+    statement: false
   },
   lifetimes: {
     attached() {
       this.setData({
         actions: APP.globalData.config.chakaFormConfig.getSearchOptionsForSheetAction(),
+      });
+      wx.getStorage({
+        key: 'STATEMENT',
+        success: res => {
+          this.setData({ statement: res.data === 1 });
+        }
       });
     }
   },
@@ -260,7 +267,23 @@ Component({
         items[0].id = 0;
       }
       this.triggerEvent('imageChange', items);
+    },
+    handleSwitchStatement() {
+      if (this.data.statement) {
+        this.updateStatement(!this.data.statement);
+      } else {
+        wx.showModal({
+          content: '如投稿图片中使用了第三方插件，您的投稿可能无法通过审核，若情节严重将进行封号处理',
+          showCancel: false,
+          success: () => {
+            this.updateStatement(!this.data.statement);
+          }
+        });
+      }
+    },
+    updateStatement(statement) {
+      this.setData({ statement });
+      wx.setStorage({ key: 'STATEMENT', data: statement ? 1 : 0 });
     }
   }
-
 })

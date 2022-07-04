@@ -35,3 +35,9 @@
 .chaka-field {
   --cell-horizontal-padding: 0;
 }
+
+.statement {
+  margin-right: 10px;
+  font-size: 14px;
+  color: var(--text-color);
+}

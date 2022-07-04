@@ -32,6 +32,12 @@
       </wxp-drag>
     </view>
   </van-cell>
+  <van-cell use-label-slot border="{{ false }}" center bind:tap="handleSwitchStatement">
+    <view slot="label" class="flex-row flex-between">
+      <text class="statement">我的投稿图片没有使用第三方插件进行模型、动作或其他非游戏行为的修改</text>
+      <van-checkbox value="{{ statement }}"></van-checkbox>
+    </view>
+  </van-cell>
   <view class="btn">
     <block wx:if="{{ !editId || workType === 'glamour' }}">
       <van-button type="info" block round wx:if="{{ active === 0 }}" bindtap="handleClickNext">下一步</van-button>
