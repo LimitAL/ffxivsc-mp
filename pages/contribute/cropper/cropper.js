@@ -32,8 +32,9 @@ Page({
         success: res => {
           data.height = (res.height / res.width).toFixed(2) * data.width;
           if (data.height > APP.globalData.deviceInfo.windowHeight - 150) {
-            data.height = data.height * 0.8;
-            data.width = data.width * 0.8;
+            const baseNumber = (APP.globalData.deviceInfo.windowHeight - 150) / data.height;
+            data.height = data.height * baseNumber;
+            data.width = data.width * baseNumber;
           }
           this.generateInit(options, data);
         },

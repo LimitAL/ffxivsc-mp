@@ -92,7 +92,10 @@ Component({
         tip = '标题字数过少';
       }
       if (this.properties.images.filter(item => item.url).length === 0) {
-        tip = '至少需要上传一张投稿图片！'
+        tip = '至少需要上传一张投稿图片！';
+      }
+      if (!this.data.statement) {
+        tip = '请先同意、并勾选作品投稿声明';
       }
       if (tip) {
         return wx.showToast({
