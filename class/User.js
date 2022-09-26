@@ -1,5 +1,5 @@
 export class User {
-  avatar = "https://pic.imgdb.cn/item/6146a6092ab3f51d913425bd.png";
+  avatar = "https://pic.ffxivsc.cn/item/6146a6092ab3f51d913425bd.png";
   beCollectionNum = 0;
   beGreatNum = 0;
   characterName = null;

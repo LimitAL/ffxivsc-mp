@@ -99,7 +99,7 @@ Page({
             share: {
               title: '光之收藏家用户分享',
               content: '分享用户 - ' + res.data.name,
-              image_url: res.data.avatar || 'https://pic.imgdb.cn/item/5d46a63a451253d178528c79.jpg',
+              image_url: res.data.avatar || 'https://pic.ffxivsc.cn/item/5d46a63a451253d178528c79.jpg',
               h5_url: ''
             }
           });
@@ -182,7 +182,7 @@ Page({
   // 加载用户头像
   getAvatarImage(ctx, canvas, data) {
     getImageStream({
-      url: data.avatar || 'https://pic.imgdb.cn/item/5d46a63a451253d178528c79.jpg',
+      url: data.avatar || 'https://pic.ffxivsc.cn/item/5d46a63a451253d178528c79.jpg',
       uid: APP.globalData.userInfo.uid,
       token: APP.globalData.userInfo.token
     }).then(e => {
@@ -222,7 +222,7 @@ Page({
   getHeaderImage(ctx, canvas, data, cWidth) {
     let self = this;
     getImageStream({
-      url: data.headImageUrl || 'https://pic.imgdb.cn/item/614b0e032ab3f51d91bdeffc.png',
+      url: data.headImageUrl || 'https://pic.ffxivsc.cn/item/614b0e032ab3f51d91bdeffc.png',
       uid: APP.globalData.userInfo.uid,
       token: APP.globalData.userInfo.token
     }).then(e => {

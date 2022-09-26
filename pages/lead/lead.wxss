@@ -8,7 +8,7 @@
 }
 
 .container {
-  background-image: url(https://pic.imgdb.cn/item/6108a2e15132923bf8ac9963.png);
+  background-image: url(https://pic.ffxivsc.cn/item/6108a2e15132923bf8ac9963.png);
   background-size: 100% auto;
   animation: scrollBad 90s linear infinite;
 }
