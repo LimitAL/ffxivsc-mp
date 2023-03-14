@@ -88,6 +88,7 @@ Component({
     linkShow: false, // 道具关联弹窗
     linkItem: null, // 道具关联信息
     itemsContentHeight: 0, // 道具区高度
+    brightness: 100, // 图片亮度
   },
   startX: 0, // 手指初始坐标
   startY: 0,
@@ -546,6 +547,9 @@ Component({
       wx.navigateTo({
         url: '/pages/collectionActions/collectionActions?type=' + (this.properties.type === 'glamour' ? 1 : 2)
       });
+    },
+    onBrightnessChange(e) {
+      this.setData({ brightness: e.detail.value });
     },
     imageLoadError
   }

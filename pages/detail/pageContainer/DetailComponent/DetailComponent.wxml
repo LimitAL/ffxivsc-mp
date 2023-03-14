@@ -4,12 +4,16 @@
   <van-nav-bar title="{{ current + 1 }}/{{ data.glamourUrls.length || data.images.length }}" left-arrow bind:click-left="onClickLeft" bind:click-right="onClickRight" fixed border="{{ false }}" custom-class="vex-nav-bar" />
   <swiper class="swiper" indicator-dots current="{{ current }}" bindchange="handleSwiperChange" bindtap="multipleTap" bind:longpress="longTap" bindtouchstart="touchStart" bindtouchend="touchEnd" bindtouchcancel="handleTouchCancel">
     <swiper-item wx:if="{{ type === 'glamour' }}" class="swiper-item flex-col flex-align-center" wx:for="{{ data.glamourUrls }}" wx:key="index" data-index="{{ index }}">
-      <image class="image" src="{{ item }}" mode="{{ appPlatform === 'wechat' ? 'heightFix' : 'widthFix' }}" bind:error="imageLoadError" />
+      <image class="image" style="filter: brightness({{ brightness }}%); width: calc(100vh * 0.5625); height: 100vh" src="{{ item }}" bind:error="imageLoadError" />
     </swiper-item>
     <swiper-item wx:if="{{ type === 'chaka'}}" class="swiper-item flex-col flex-align-center" wx:for="{{ data.images }}" wx:key="index" data-index="{{ index }}">
-      <image class="image" src="{{ item.imageUrl }}" mode="aspectFit" bind:error="imageLoadError" />
+      <image class="image" style="filter: brightness({{ brightness }}%)" src="{{ item.imageUrl }}" mode="aspectFit" bind:error="imageLoadError" />
     </swiper-item>
   </swiper>
+
+  <view class="slider" style=" top: {{ menuBtnBottom + 30 }}px">
+    <van-slider value="{{ brightness }}" max="200" min="50" bar-height="24" custom-class="slider-custom" vertical bind:drag="onBrightnessChange" />
+  </view>
 
   <!-- 悬浮框 - 投稿 -->
   <view id="popup-area" class="popup-container flex-col" style="bottom: {{ bottom }}px" bindtouchmove="onTouchmove" bindtouchstart="onTouchStart" bindtouchend="onTouchEnd">
@@ -60,11 +64,11 @@
     <!-- 悬浮框 - 道具  -->
     <view class="popup-items flex-col flex-align-center" hidden="{{ popupHeight === 0 }}" style="bottom:  {{ 0 - itemsContentHeight }}px">
       <scroll-view class="popup-scroll-view" style="height: {{ itemsContentHeight }}px;" scroll-y>
-        <van-cell class="item-cell" custom-class="vex-cell-class" wx:for="{{ data.item }}" wx:key="category" title="{{ item.name }}" value="{{ item.label }}" data-index="{{ index }}" is-link center use-label-slot title-class="vex-cell-title-class" value-class="vex-cell-value-class" bind:click="handleClickItem">
-          <image slot="icon" class="item-icon" src="https://img.ffxivsc.cn/FFxivSCImage/zh/{{ item.name }}.png" lazy-load />
+        <van-cell class="item-cell" custom-class="vex-cell-class" wx:for="{{ data.itemNew }}" wx:key="category" title="{{ item.item.nameCN }}" value="{{ item.label }}" data-index="{{ index }}" is-link center use-label-slot title-class="vex-cell-title-class" value-class="vex-cell-value-class" bind:click="handleClickItem">
+          <image slot="icon" class="item-icon" src="{{ item.item.iconUrl }}" lazy-load />
           <view slot="label" class="flex-row flex-align-center" wx:if="{{ item.color }}">
-            <view class="color" style="background-color: {{ item.colorCode }};"></view>
-            <text>{{ item.color }}</text>
+            <view class="color" style="background-color: {{ item.color.colorCode }};"></view>
+            <text>{{ item.color.nameCN }}</text>
           </view>
         </van-cell>
         <view class="apple-safe-bottom"></view>

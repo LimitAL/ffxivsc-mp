@@ -26,7 +26,7 @@
 }
 
 .container::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
@@ -64,7 +64,7 @@
 .image {
   /* background-color: rgba(0, 0, 0, 0.5); */
   height: 100%;
-  width: 100%;
+  will-change: transform;
 }
 
 .avatar {
@@ -248,4 +248,17 @@
 .vex-cell-value-class {
   flex: auto;
   flex-shrink: 1;
+}
+
+.slider {
+  position: absolute;
+  right: 25px;
+  height: 200px;
+  border-radius: 14px;
+  opacity: 0.5;
+}
+
+.slider-custom {
+  /* overflow: hidden; */
+  /* background-color: rgba(255, 255, 255, 0.5); */
 }
