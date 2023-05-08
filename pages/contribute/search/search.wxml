@@ -4,7 +4,7 @@
   <ffxivsc-scroll-view class="scroll-view" immediateLoad="{{ false }}" headHeight="{{ 54 }}" finished="{{ finished }}" empty="{{ empty }}" bind:onload="handleGetData">
     <view class="block-content flex-col">
       <van-cell wx:for="{{ list }}" wx:key="itemId" title="{{ item.itemName }}" is-link center data-name="{{ item.itemName }}" data-id="{{ item.itemId }}" data-icon="{{ item.iconUrl }}" bind:click="handleTapItem">
-        <image slot="icon" class="item-icon" src="https://img.ffxivsc.cn/FFxivSCImage/zh/{{ item.itemName }}.png" lazy-load />
+        <image slot="icon" class="item-icon" src="{{ item.iconUrl }}" lazy-load />
       </van-cell>
     </view>
   </ffxivsc-scroll-view>
