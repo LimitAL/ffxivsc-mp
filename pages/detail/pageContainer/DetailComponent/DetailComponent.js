@@ -378,8 +378,7 @@ Component({
         break;
       case 'delete':
         wx.showModal({
-          title: '删除投稿',
-          content: '确定要删除此投稿吗？',
+          title: '删除投稿',          content: '确定要删除此投稿吗？（提示：删除后1小时内将不能发布内容相同的投稿）',
           success: res => {
             if (res.confirm) {
               api({
