@@ -1,11 +1,12 @@
 <!--pages/search/recommend/components/userComponents.wxml-->
+<wxs src="../../../../../utils/utils.wxs" module="utils" />
 <view class="content flex-col">
   <ffxivsc-scroll-view class="scroll-view" headHeight="{{ navHeight + 30 }}" bind:onload="handleGetData" finished="{{ finished }}" empty="{{ empty }}" immediateLoad="{{ false }}">
     <slot></slot>
     <view class="flex-col cell" wx:for="{{ list }}" wx:key="uid">
       <van-cell is-link title="{{ item.name }}" label="{{ label }}：{{ item.count }}" border="{{ false }}" center url="/pages/author/author?id={{ item.uid }}">
         <view class="li flex-row flex-align-center cell-left" slot="icon">
-          <image class="avatar" src="{{ item.avatar }}?w=200" lazy-load />
+          <image class="avatar" src="{{ utils.userAvatar(item.avatar) }}" lazy-load />
         </view>
       </van-cell>
       <scroll-view class="glamours-scroll-view" scroll-x enable-flex>
