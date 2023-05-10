@@ -1,5 +1,6 @@
 // pages/search/glamour/glamourComponent/glamourComponent.js
 import { api } from "../../../../../utils/http";
+import log from "../../../../../utils/log";
 const APP = getApp();
 
 Component({
@@ -60,7 +61,16 @@ Component({
 
     triggerRefresh() {
       const scroll = this.selectComponent('.scroll-view');
-      scroll.customRefresh();
+      if (!scroll) {
+        wx.showModal({
+          title: '刷新失败',
+          content: '无法正常刷新数据，请返回首页重试',
+          showCancel: false,
+        });
+        log.error('[搜索刷新故障]triggerRefresh', this.properties.key, JSON.stringify(this.data));
+      } else {
+        scroll.customRefresh();
+      }
     },
   }
 })
