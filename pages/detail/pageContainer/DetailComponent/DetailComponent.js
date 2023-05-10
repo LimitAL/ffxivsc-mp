@@ -378,7 +378,8 @@ Component({
         break;
       case 'delete':
         wx.showModal({
-          title: '删除投稿',          content: '确定要删除此投稿吗？（提示：删除后1小时内将不能发布内容相同的投稿）',
+          title: '删除投稿',
+          content: '确定要删除此投稿吗？（提示：删除后1小时内将不能发布内容相同的投稿）',
           success: res => {
             if (res.confirm) {
               api({
@@ -390,7 +391,11 @@ Component({
                   title: res.message || '操作完成',
                 });
                 setTimeout(() => {
-                  wx.navigateBack();
+                  wx.navigateBack({
+                    fail: wx.switchTab.bind(this, {
+                      url: '/pages/contribute/create/create'
+                    })
+                  });
                 }, 1500);
               });
             }
@@ -415,7 +420,8 @@ Component({
     },
     // 点击打开道具关联面板
     handleClickItem(e) {
-      const ITEM = this.data.data.item[e.currentTarget.dataset.index];
+      const ITEM = this.data.data.itemNew[e.currentTarget.dataset.index];
+      console.log(ITEM);
       this.setData({
         linkItem: ITEM,
         linkShow: true
