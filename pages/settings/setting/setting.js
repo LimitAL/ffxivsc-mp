@@ -54,6 +54,13 @@ Page({
     this.setData({ show: false });
   },
 
+  handleTapContact() {
+    wx.navigateToMiniProgram({
+      appId: 'wx9074de28009e1111',
+      path: 'pages/profile/profile?nickname=光之收藏幻化站'
+    });
+  },
+
   onShareAppMessage,
   onShareTimeline,
 })
