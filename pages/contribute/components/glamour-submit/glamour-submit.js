@@ -213,10 +213,10 @@ Component({
         glamourIds: this.properties.ids.join(',')
       }
       if (this.properties.editId) {
-        url = 'works/editChaka';
+        url = 'publish/editChaka';
         params.chakaId = this.properties.editId;
       } else {
-        url = 'works/createChaka';
+        url = 'publish/createChaka';
       }
       api({
         url,

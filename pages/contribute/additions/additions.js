@@ -120,11 +120,11 @@ Page({
     let url = '';
     if (this.options.draftId !== '0') {
       // 编辑草稿
-      url = 'works/editDraft';
+      url = 'publish/editDraft';
       params.draftId = this.options.draftId;
     } else {
       // 创建草稿
-      url = 'works/createDraft';
+      url = 'publish/createDraft';
     }
     api({
       url,
@@ -163,7 +163,7 @@ Page({
       params.draftId = this.options.draftId;
     } else {
       // 创建投稿
-      url = 'works/createGlamour';
+      url = 'publish/createGlamour';
     }
     api({
       url,
@@ -201,7 +201,7 @@ Page({
     });
     let params = this.getBaseParams();
     let url = '';
-    url = 'works/editGlamour';
+    url = 'publish/editGlamour';
     params.glamourId = this.data.workId;
     api({
       url,
