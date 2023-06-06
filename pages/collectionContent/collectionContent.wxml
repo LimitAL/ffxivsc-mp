@@ -23,7 +23,11 @@
       {{ type === 1 ? '幻化' : '摄影' }}收藏列表
     </view>
   </van-nav-bar>
-  <ffxivsc-scroll-view wx:if="{{ ready && type > 0 }}" class="scroll-view" headHeight="{{ headHeight }}" bind:onload="handleGetData" finished="{{ finished }}" empty="{{ empty }}">
+  <block wx:if="{{ !authorId }}">
+    <glamour-dropdown wx:if="{{ type === 1 }}" glamour-query="{{ glamourQuery }}" bind:change="handleGlamourDropdownChange" />
+    <chaka-dropdown wx:if="{{ type === 2 }}" scene-query="{{ sceneQuery }}" tag-label="{{ tagLabel }}" bind:change="handleChakaDropdownChange" bind:tapSelectTag="handleTapSelectTag" bind:clearTag="handleClearTag" />
+  </block>
+  <ffxivsc-scroll-view wx:if="{{ ready && type > 0 }}" id="scroll-view" class="scroll-view" headHeight="{{ headHeight }}" bind:onload="handleGetData" finished="{{ finished }}" empty="{{ empty }}">
     <view class="block-content flex-row">
       <block wx:for="{{ list }}" wx:key="chakaId">
         <view class="content-item" wx:if="{{ item }}" data-id="{{ item.chakaId || item.glamourId }}" data-collectionId="{{ item.collectionId }}" data-type="{{ type === 1 ? 'glamour' : 'chaka' }}" catchtap="handleTapItem">

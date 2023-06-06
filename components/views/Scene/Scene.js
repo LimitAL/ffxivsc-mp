@@ -104,7 +104,7 @@ Component({
         const CURRENT = this.getMinPosition(HEIGHTS);
         // console.log(item[KEY]);
         // console.log(CURRENT, JSON.stringify(this.heights), item[KEY].imageWidth, item[KEY].imageHeight);
-        if (!item) log.error('[摄影&关注加载]reloadView', 'forEach->item值为', item);
+        if (!item) return log.error('[摄影&关注加载]reloadView', 'forEach->item值为', item);
         const TargetKEY = item.images ? 'images' : item.coverImage ? 'coverImage' : 'coverUrl';
         if (TargetKEY === 'coverUrl') {
           item[TargetKEY] = getImageUrl(item[TargetKEY]);

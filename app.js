@@ -23,6 +23,7 @@ App({
     uploadUserInfo: appPlatform === 'wechat' // 自动上传用户信息，设为false取消上传，默认为false
   },
   globalData: {
+    baseUrl: 'https://app.ffxivsc.cn/',
     appPlatform,
     globalNotice: new Notice(),
     config: null,

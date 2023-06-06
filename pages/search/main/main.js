@@ -24,7 +24,7 @@ Page({
   },
 
   handleSearch() {
-    if (this.data.key.length === 0) {
+    if (this.data.key.trim().length === 0) {
       return wx.showToast({
         title: '至少输入一个字符',
         icon: 'none'
@@ -76,8 +76,12 @@ Page({
 
   handleSearchChange(e) {
     this.setData({
-      key: e.detail
-    })
+      key: e.detail.trim(),
+      // chakaList: [],
+      // glamourList: [],
+      // itemList: [],
+      // globalEmpty: true
+    });
   },
 
   handleCloseDirectDialog() {

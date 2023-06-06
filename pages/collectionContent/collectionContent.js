@@ -3,8 +3,8 @@ import Toast from '../../miniprogram_npm/@vant/weapp/toast/toast';
 import { onShareAppMessage, onShareTimeline } from "../../utils/commonPageFunc";
 import { getElemHeight } from '../../utils/util';
 import { api } from "../../utils/http";
-const APP = getApp();
 const KEY_MAP = ['', 'glamour', 'chaka']
+const APP = getApp();
 
 Page({
   data: {
@@ -21,7 +21,22 @@ Page({
     favorite: [],
     collectionPosition: 'center',
     show: false,
-    selectedItems: []
+    selectedItems: [],
+    glamourQuery: {
+      jobId: 0, // 职业ID
+      jobType: 0, // 职业类型
+      raceId: 0, // 种族ID
+      sexId: 0, // 性别ID
+      timeType: 0, // 时间排序方式 1二十四小时 2本周 3本月 默认0
+      sortType: 0, // 排序方式 0时间 1收藏 2点赞 默认0
+    },
+    sceneQuery: {
+      tagId: 0, // 标签ID
+      styleId: 0, // 主题ID
+      timeType: 0,
+      sortType: 0,
+    },
+    tagLabel: '标签',
   },
 
   type: 1,
@@ -50,7 +65,7 @@ Page({
     // 获取导航高度
     getElemHeight('#header', this).then(height => {
       this.setData({
-        headHeight: height,
+        headHeight: height + (this.data.authorId ? 0 : 40),
       });
     }).catch(() => {
       console.log('未登录');
@@ -64,19 +79,25 @@ Page({
       favoriteId: OPT.id,
       uid: APP.globalData.userInfo.uid,
       token: APP.globalData.userInfo.token
-    }, e.detail);
+    }, this.data.type === 1 ? this.data.glamourQuery : this.data.sceneQuery, e.detail);
     if (this.data.authorId) {
       url = 'collection/authorFavoriteCollectionList';
       data.authorId = this.data.authorId;
     } else {
-      url = 'collection/myFavoriteCollectionList';
+      data.authorId = APP.globalData.userInfo.uid;
+      if (this.data.type === 1) {
+        url = 'collection/getGlamourCollectionList';
+      } else {
+        url = 'collection/getChakaCollectionList';
+      }
     }
     api({
       url,
       data
     }).then(res => {
+      const REMOTE_DATA = this.data.authorId ? res.data[[KEY_MAP[this.data.type]]] : res.data;
       const LIST = [];
-      res.data[KEY_MAP[this.data.type]].list.forEach(item => {
+      REMOTE_DATA.list.forEach(item => {
         this.ad++;
         if (this.ad > this.data.AD_SPACE) {
           LIST.push(null);
@@ -86,8 +107,8 @@ Page({
       });
       this.setData({
         list: e.detail.page === 1 ? LIST : this.data.list.concat(LIST),
-        finished: res.data[KEY_MAP[this.data.type]].isLastPage,
-        empty: e.detail.page === 1 && res.data[KEY_MAP[this.data.type]].list.length === 0
+        finished: REMOTE_DATA.isLastPage,
+        empty: e.detail.page === 1 && REMOTE_DATA.list.length === 0
       }, () => {
         const scroll = this.selectComponent('.scroll-view');
         scroll.loadingFinished();
@@ -174,6 +195,43 @@ Page({
 
   handleSwitchShow() {
     this.setData({ show: !this.data.show });
+  },
+
+  // 切换标签事件
+  handleTapSelectTag() {
+    wx.navigateTo({
+      url: '/pages/selectTag/selectTag'
+    });
+  },
+
+  handleGlamourDropdownChange(e) {
+    this.setData({
+      glamourQuery: e.detail
+    });
+    this.triggerRefresh();
+  },
+
+  handleChakaDropdownChange(e) {
+    this.setData({
+      sceneQuery: e.detail
+    });
+    this.triggerRefresh();
+  },
+
+  setTag(tagId, tagLabel) {
+    this.setData({
+      'sceneQuery.tagId': tagId,
+      tagLabel: tagLabel
+    });
+    this.needRefresh = true;
+  },
+
+  handleClearTag() {
+    this.setData({
+      'sceneQuery.tagId': 0,
+      tagLabel: '标签'
+    });
+    this.triggerRefresh();
   },
 
   onShareAppMessage,
