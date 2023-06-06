@@ -42,7 +42,7 @@ Page({
   },
 
   onSelect(e) {
-    this.setData({ value: e.detail.value });
+    this.setData({ value: !e.detail.value });
     APP.globalData.localSetting.updateOriginalInWiFi(e.detail.value);
   },
 
