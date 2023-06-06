@@ -61,6 +61,20 @@ Page({
     });
   },
 
+  handleTapCopyGroupNo() {
+    wx.setClipboardData({
+      data: '538931770',
+      success: e => {
+        if (e.errMsg.indexOf('ok') > -1) {
+          wx.showToast({
+            title: '已复制',
+            icon: 'success'
+          });
+        }
+      }
+    })
+  },
+
   onShareAppMessage,
   onShareTimeline,
 })

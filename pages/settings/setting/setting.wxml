@@ -9,8 +9,8 @@
     <van-cell title="用户注册协议" isLink url="/pages/webview/webview?type=user_agreement" />
   </van-cell-group>
   <van-cell-group custom-class="vex-cell-group" bind:click="handleTapText">
-    <!-- <van-cell title="意见反馈" isLink bind:click="handleTapText" /> -->
     <van-cell title="版本" isLink value="{{ version }}" url="/pages/settings/version/version" />
+    <van-cell title="Bug反馈与内测尝鲜" value="群：538931770" isLink bind:click="handleTapCopyGroupNo" />
     <van-cell title="联系我们" isLink bind:click="handleTapContact" />
     <!-- <van-cell title="关于我们" isLink bind:click="handleTapText" /> -->
   </van-cell-group>
