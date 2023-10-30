@@ -6,7 +6,7 @@
     <van-tab title="粉丝" name="{{ 2 }}"></van-tab>
     <van-tab title="黑名单" name="{{ 3 }}" wx:if="{{ isSelf }}"></van-tab>
   </van-tabs>
-  <swiper style="height: calc(100vh - {{ headHeight }}px);" current="{{ page - 1 }}" bindchange="handleSwiperChange">
+  <swiper wx:if="{{ uid }}" style="height: calc(100vh - {{ headHeight }}px);" current="{{ page - 1 }}" bindchange="handleSwiperChange">
     <swiper-item>
       <ffxivsc-scroll-view class="scroll-view-fork" bind:onload="handleGetDataFork" finished="{{ fork.finished }}"
         empty="{{ fork.empty }}">

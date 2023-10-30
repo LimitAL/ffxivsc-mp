@@ -44,6 +44,11 @@ Component({
           }
         }
       })
+    },
+    handlePrevImage(e) {
+      wx.previewImage({
+        urls: [this.data.itemData.url]
+      })
     }
   }
 })

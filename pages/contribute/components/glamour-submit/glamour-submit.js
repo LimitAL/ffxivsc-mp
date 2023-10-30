@@ -128,6 +128,7 @@ Component({
         sourceType: ['album'],
         success: e => {
           if (e.errMsg.indexOf('ok') > -1 && e.tempFilePaths.length > 0) {
+            console.log('[图片上传]', e.tempFiles[0].size);
             wx.navigateTo({
               url: '/pages/contribute/cropper/cropper?url=' +
                 e.tempFilePaths[0] +

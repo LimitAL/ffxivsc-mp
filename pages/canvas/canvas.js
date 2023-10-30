@@ -1,7 +1,7 @@
 // pages/canvas/canvas.js
 import field from "../../configs/field";
 import log from '../../utils/log';
-import { api, getImageStream } from "../../utils/http";
+import { api } from "../../utils/http";
 
 const device = wx.getSystemInfoSync();
 const pWidth = device.screenWidth;
@@ -61,27 +61,27 @@ Page({
       key: field.SHARE_TEMPLATE,
       success: res => {
         if (res.errMsg.indexOf('ok') > -1) {
-          getImageStream({
-            url: res.data.images[0].imageUrl,
-            uid: APP.globalData.userInfo.uid,
-            token: APP.globalData.userInfo.token
-          }).then(e => {
-            const originImageUrl = res.data.images[0].imageUrl;
-            res.data.images[0].imageUrl = 'data:image/png;base64,' + wx.arrayBufferToBase64(e);
-            this.setData({
-              subject: res.data,
-              'share.title': res.data.title,
-              'share.content': res.data.description,
-              'share.image_url': originImageUrl
-            });
-            this.initWidget(res.data);
-          }).catch(() => {
-            wx.hideLoading();
-            wx.showModal({
-              content: 'getImage服务错误，请联系管理员',
-              showCancel: false
-            });
-          });
+          wx.downloadFile({
+            url: res.data.images[0].imageUrl.replace('pic.ffxivsc.cn', 'image-proxy.ffxivsc.cn'),
+            success: response => {
+              console.log('downloadFile', response)
+              this.setData({
+                subject: res.data,
+                'share.title': res.data.title,
+                'share.content': res.data.description,
+                'share.image_url': response.tempFilePath
+              });
+              this.initWidget(res.data);
+            },
+            fail: (e) => {
+              console.log('downloadFile fail', e);
+              wx.showModal({
+                content: 'getImage服务错误，请联系管理员',
+                showCancel: false
+              });
+              wx.hideLoading();
+            }
+          })
         } else {
           wx.showToast({ title: '分享模板生成失败', icon: 'none' });
           log.warn('[作品分享]分享模板生成失败3', res.errMsg);

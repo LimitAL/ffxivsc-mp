@@ -1,6 +1,6 @@
 // pages/canvasForUser/canvasForUser.js
 import field from "../../configs/field";
-import { getUserQRCodeStream, getImageStream } from "../../utils/http";
+import { getUserQRCodeStream } from "../../utils/http";
 import log from "../../utils/log";
 
 const APP = getApp();
@@ -181,81 +181,81 @@ Page({
 
   // 加载用户头像
   getAvatarImage(ctx, canvas, data) {
-    getImageStream({
-      url: data.avatar || 'https://pic.ffxivsc.cn/item/5d46a63a451253d178528c79.jpg',
-      uid: APP.globalData.userInfo.uid,
-      token: APP.globalData.userInfo.token
-    }).then(e => {
-      // 绘制
-      const avatarImg = canvas.createImage();
-      avatarImg.src = 'data:image/png;base64,' + wx.arrayBufferToBase64(e);
-      avatarImg.onload = function () {
-        // 创建图像矩形显示区
-        let avatarSize = pWidth / 3;
-        let startX = pWidth * 0.1;
+    wx.downloadFile({
+      url: (data.avatar || 'https://pic.ffxivsc.cn/item/5d46a63a451253d178528c79.jpg').replace('pic.ffxivsc.cn', 'image-proxy.ffxivsc.cn'),
+      success: response => {
+        // 绘制
+        const avatarImg = canvas.createImage();
+        avatarImg.src = response.tempFilePath;
+        avatarImg.onload = function () {
+          // 创建图像矩形显示区
+          let avatarSize = pWidth / 3;
+          let startX = pWidth * 0.1;
 
-        ctx.beginPath();
-        ctx.arc(startX + avatarSize / 2, pWidth * 0.1 + avatarSize / 2, pWidth / 6 + pWidth * 0.01, 0, Math.PI * 2);
-        ctx.fillStyle = "#dfdfdf";
-        ctx.fill();
-        ctx.closePath();
-        ctx.beginPath();
+          ctx.beginPath();
+          ctx.arc(startX + avatarSize / 2, pWidth * 0.1 + avatarSize / 2, pWidth / 6 + pWidth * 0.01, 0, Math.PI * 2);
+          ctx.fillStyle = "#dfdfdf";
+          ctx.fill();
+          ctx.closePath();
+          ctx.beginPath();
 
-        ctx.arc(startX + avatarSize / 2, pWidth * 0.1 + avatarSize / 2, pWidth / 6, 0, Math.PI * 2);
-        ctx.clip();
-        ctx.save();
-        ctx.drawImage(avatarImg, startX, pWidth * 0.1, avatarSize, avatarSize);
-        ctx.restore();
+          ctx.arc(startX + avatarSize / 2, pWidth * 0.1 + avatarSize / 2, pWidth / 6, 0, Math.PI * 2);
+          ctx.clip();
+          ctx.save();
+          ctx.drawImage(avatarImg, startX, pWidth * 0.1, avatarSize, avatarSize);
+          ctx.restore();
+          wx.hideLoading();
+        }
+      },
+      fail: (e) => {
         wx.hideLoading();
+        wx.showModal({
+          content: 'getImage服务错误，请联系管理员',
+          showCancel: false
+        });
+        log.error('[用户卡片分享]加载用户头像失败！', e);
       }
-    }).catch(e => {
-      wx.hideLoading();
-      wx.showModal({
-        content: 'getImage服务错误，请联系管理员',
-        showCancel: false
-      });
-      log.error('[用户卡片分享]加载用户头像失败！', e);
-    });
+    })
   },
 
   // 加载用户顶图
   getHeaderImage(ctx, canvas, data, cWidth) {
     let self = this;
-    getImageStream({
-      url: data.headImageUrl || 'https://pic.ffxivsc.cn/item/614b0e032ab3f51d91bdeffc.png',
-      uid: APP.globalData.userInfo.uid,
-      token: APP.globalData.userInfo.token
-    }).then(e => {
-      // 绘制
-      const headImage = canvas.createImage();
-      headImage.src = 'data:image/png;base64,' + wx.arrayBufferToBase64(e);
-      headImage.onload = function () {
-        // 创建图像不规则显示区
-        const RADIU = pWidth * 0.05;
-        const CANVAS_WIDTH = cWidth;
-        // 起始点
-        ctx.beginPath();
-        ctx.fillStyle = 'red';
-        ctx.moveTo(0, 0);
-        ctx.lineTo(0, pWidth * 0.35)
-        ctx.arcTo(0, pWidth * 0.25, pWidth * 0.25, pWidth * 0.25, RADIU);
-        ctx.lineTo(CANVAS_WIDTH - pWidth * 0.25, pWidth * 0.25);
-        ctx.arcTo(CANVAS_WIDTH, pWidth * 0.25, CANVAS_WIDTH, pWidth * 0.35, RADIU);
-        ctx.lineTo(CANVAS_WIDTH, 0);
-        ctx.closePath();
-        ctx.fillStyle = '#ccc';
-        ctx.fill();
-        ctx.save();
-        ctx.clip();
-        ctx.drawImage(headImage, 0, -(pWidth * 0.05), CANVAS_WIDTH, CANVAS_WIDTH / 16 * 7);
-        ctx.restore();
-        ctx.beginPath();
-        self.getAvatarImage(ctx, canvas, data);
+    wx.downloadFile({
+      url: (data.headImageUrl || 'https://pic.ffxivsc.cn/item/614b0e032ab3f51d91bdeffc.png').replace('pic.ffxivsc.cn', 'image-proxy.ffxivsc.cn'),
+      success: response => {
+        // 绘制
+        const headImage = canvas.createImage();
+        headImage.src = response.tempFilePath;
+        headImage.onload = function () {
+          // 创建图像不规则显示区
+          const RADIU = pWidth * 0.05;
+          const CANVAS_WIDTH = cWidth;
+          // 起始点
+          ctx.beginPath();
+          ctx.fillStyle = 'red';
+          ctx.moveTo(0, 0);
+          ctx.lineTo(0, pWidth * 0.35)
+          ctx.arcTo(0, pWidth * 0.25, pWidth * 0.25, pWidth * 0.25, RADIU);
+          ctx.lineTo(CANVAS_WIDTH - pWidth * 0.25, pWidth * 0.25);
+          ctx.arcTo(CANVAS_WIDTH, pWidth * 0.25, CANVAS_WIDTH, pWidth * 0.35, RADIU);
+          ctx.lineTo(CANVAS_WIDTH, 0);
+          ctx.closePath();
+          ctx.fillStyle = '#ccc';
+          ctx.fill();
+          ctx.save();
+          ctx.clip();
+          ctx.drawImage(headImage, 0, -(pWidth * 0.05), CANVAS_WIDTH, CANVAS_WIDTH / 16 * 7);
+          ctx.restore();
+          ctx.beginPath();
+          self.getAvatarImage(ctx, canvas, data);
+        }
+      },
+      fail: (e) => {
+        wx.hideLoading();
+        log.error('[用户卡片分享]加载用户顶图失败！', e);
       }
-    }).catch(e => {
-      wx.hideLoading();
-      log.error('[用户卡片分享]加载用户顶图失败！', e);
-    });
+    })
   },
 
   // 点选分享

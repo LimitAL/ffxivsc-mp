@@ -95,6 +95,7 @@ Page({
       title: '正在上传',
       mask: true
     });
+    console.log('[图片上传]接口', e.detail);
     upload({
       uid: APP.globalData.userInfo.uid,
       token: APP.globalData.userInfo.token,

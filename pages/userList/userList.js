@@ -4,10 +4,6 @@ import { api } from "../../utils/http";
 const APP = getApp();
 
 Page({
-
-  /**
-   * 页面的初始数据
-   */
   data: {
     headHeight: 30,
     uid: '',
