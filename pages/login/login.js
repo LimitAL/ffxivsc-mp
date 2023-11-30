@@ -12,13 +12,13 @@ Page({
   },
 
   onLoad() {
-    if (APP.globalData.envVersion === 'develop') {
-      this.setData({
-        account: 'ffxivsc',
-        password: 'ffxivsc',
-        checked: true
-      });
-    }
+    // if (APP.globalData.envVersion === 'develop') {
+    //   this.setData({
+    //     account: 'ffxivsc',
+    //     password: 'ffxivsc',
+    //     checked: true
+    //   });
+    // }
   },
 
   onShow() {
