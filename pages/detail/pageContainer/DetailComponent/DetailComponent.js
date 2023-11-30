@@ -311,7 +311,7 @@ Component({
     },
     // 投稿审核消息
     checkBackContent(data) {
-      if (data.uid === APP.globalData.userInfo.uid && data.backContent) {
+      if ((data.uid === APP.globalData.userInfo.uid || data.userId === APP.globalData.userInfo.uid) && data.backContent) {
         wx.showModal({
           title: '投稿审核未通过',
           content: data.backContent,
