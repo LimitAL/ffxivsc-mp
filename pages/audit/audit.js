@@ -32,14 +32,20 @@ Page({
       url: 'audit/auditList',
       data
     }).then(res => {
-      this.setData({
-        list: e.detail.page === 1 ? res.data[KEY_MAP[TYPE_ID]].list : this.data.list.concat(res.data[KEY_MAP[TYPE_ID]].list),
-        finished: res.data[KEY_MAP[TYPE_ID]].isLastPage,
-        empty: e.detail.page === 1 && res.data[KEY_MAP[TYPE_ID]].list.length === 0
-      }, () => {
+      const LIST_OBJ = res.data[KEY_MAP[TYPE_ID]]
+      if (LIST_OBJ) {
+        this.setData({
+          list: e.detail.page === 1 ? LIST_OBJ.list : this.data.list.concat(LIST_OBJ.list),
+          finished: LIST_OBJ.isLastPage,
+          empty: e.detail.page === 1 && LIST_OBJ.list.length === 0
+        }, () => {
+          const scroll = this.selectComponent('.scroll-view');
+          scroll.loadingFinished();
+        });
+      } else {
         const scroll = this.selectComponent('.scroll-view');
         scroll.loadingFinished();
-      });
+      }
     });
   },
 
