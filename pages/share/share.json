@@ -1,8 +1,0 @@
-{
-  "navigationBarTitleText": "分享",
-  "usingComponents": {
-    "wxml-to-canvas": "../../miniprogram_npm/wxml-to-canvas",
-    "van-share-sheet": "@vant/weapp/share-sheet/index",
-    "WB-shareButton": "/components/plugins/WB-shareButton/WB-shareButton"
-  }
-}

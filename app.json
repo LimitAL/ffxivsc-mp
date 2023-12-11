@@ -52,7 +52,6 @@
     "pages/contribute/dye/dye",
     "pages/selectTag/selectTag",
     "pages/lead/lead",
-    "pages/share/share",
     "pages/auditRules/auditRules",
     "pages/register/username/username",
     "pages/register/validate/validate",
