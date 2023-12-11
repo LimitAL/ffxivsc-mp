@@ -219,10 +219,17 @@ Page({
           wx.saveImageToPhotosAlbum({
             filePath: res.tempFilePath,
             success: res => {
-              res.errMsg.indexOf('ok') > -1 && wx.showToast({
-                title: '保存成功',
-                icon: 'success'
-              });
+              if (res.errMsg.indexOf('ok') > -1) {
+                wx.showToast({
+                  title: '保存成功',
+                  icon: 'success'
+                });
+              } else {
+                wx.hideLoading()
+              }
+            },
+            fail() {
+              wx.hideLoading()
             }
           });
         }

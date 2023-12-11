@@ -265,9 +265,25 @@ Page({
       this.selectComponent('#wb-share-button').click();
       break;
     case 3:
+      wx.showLoading({
+        title: '正在处理',
+      });
       this.canvasToTempFilePath(res => {
         wx.saveImageToPhotosAlbum({
-          filePath: res.tempFilePath
+          filePath: res.tempFilePath,
+          success: res => {
+            if (res.errMsg.indexOf('ok') > -1) {
+              wx.showToast({
+                title: '保存成功',
+                icon: 'success'
+              });
+            } else {
+              wx.hideLoading()
+            }
+          },
+          fail() {
+            wx.hideLoading()
+          }
         });
       });
       break;
