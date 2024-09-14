@@ -182,7 +182,7 @@ Page({
   // 加载用户头像
   getAvatarImage(ctx, canvas, data) {
     wx.downloadFile({
-      url: (data.avatar || 'https://pic.ffxivsc.cn/item/5d46a63a451253d178528c79.jpg').replace('pic.ffxivsc.cn', 'image-proxy.ffxivsc.cn'),
+      url: (data.avatar || 'https://pic.ffxivsc.cn/item/5d46a63a451253d178528c79.jpg').replace('http://', 'https://').replace('pic.ffxivsc.cn', 'image-proxy.ffxivsc.cn'),
       success: response => {
         // 绘制
         const avatarImg = canvas.createImage();
@@ -222,7 +222,7 @@ Page({
   getHeaderImage(ctx, canvas, data, cWidth) {
     let self = this;
     wx.downloadFile({
-      url: (data.headImageUrl || 'https://pic.ffxivsc.cn/item/614b0e032ab3f51d91bdeffc.png').replace('pic.ffxivsc.cn', 'image-proxy.ffxivsc.cn'),
+      url: (data.headImageUrl || 'https://pic.ffxivsc.cn/item/614b0e032ab3f51d91bdeffc.png').replace('http://', 'https://').replace('pic.ffxivsc.cn', 'image-proxy.ffxivsc.cn'),
       success: response => {
         // 绘制
         const headImage = canvas.createImage();

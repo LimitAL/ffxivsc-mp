@@ -67,7 +67,7 @@ Page({
 
           // 获取投稿图片
           wx.downloadFile({
-            url: res.data.glamourUrls[0].replace('pic.ffxivsc.cn', 'image-proxy.ffxivsc.cn'),
+            url: res.data.glamourUrls[0].replace('http://', 'https://').replace('pic.ffxivsc.cn', 'image-proxy.ffxivsc.cn'),
             success: response => {
               console.log('downloadFile', response)
               this.setData({
@@ -91,7 +91,7 @@ Page({
 
           // // 获取用户头像
           res.data.avatar && wx.downloadFile({
-            url: res.data.avatar.replace('pic.ffxivsc.cn', 'image-proxy.ffxivsc.cn') + '?w=200',
+            url: res.data.avatar.replace('http://', 'https://').replace('pic.ffxivsc.cn', 'image-proxy.ffxivsc.cn') + '?w=200',
             success: response => {
               this.avatar = response.tempFilePath;
               if (this.subject) {

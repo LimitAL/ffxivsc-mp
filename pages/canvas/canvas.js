@@ -62,7 +62,7 @@ Page({
       success: res => {
         if (res.errMsg.indexOf('ok') > -1) {
           wx.downloadFile({
-            url: res.data.images[0].imageUrl.replace('pic.ffxivsc.cn', 'image-proxy.ffxivsc.cn'),
+            url: res.data.images[0].imageUrl.replace('http://', 'https://').replace('pic.ffxivsc.cn', 'image-proxy.ffxivsc.cn'),
             success: response => {
               console.log('downloadFile', response)
               this.setData({
