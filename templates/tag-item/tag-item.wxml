@@ -1,6 +1,6 @@
 <template name="tag-item">
   <navigator class="content-item" url="/pages/chakaByTag/chakaByTag?id={{ tagId }}&text={{ tag }}&edit={{ isPrivate }}">
-    <van-image custom-class="vex-image template-tag-item-vex-image" image-class="vex-image-class" src="{{ cover.imageUrl }}?w=375" fit="cover"
+    <van-image custom-class="vex-image template-tag-item-vex-image" image-class="vex-image-class" src="{{ cover.imageUrl }}" fit="cover"
       width="244rpx" height="244rpx" />
     <view class="content-info-prev flex-row">
       <van-icon size="20px" name="diamond-o" wx:if="{{ isPrivate === 1 }}" />

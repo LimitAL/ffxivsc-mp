@@ -91,7 +91,7 @@ Page({
 
           // // 获取用户头像
           res.data.avatar && wx.downloadFile({
-            url: res.data.avatar.replace('http://', 'https://').replace('pic.ffxivsc.cn', 'image-proxy.ffxivsc.cn') + '?w=200',
+            url: res.data.avatar.replace('http://', 'https://').replace('pic.ffxivsc.cn', 'image-proxy.ffxivsc.cn') + '',
             success: response => {
               this.avatar = response.tempFilePath;
               if (this.subject) {

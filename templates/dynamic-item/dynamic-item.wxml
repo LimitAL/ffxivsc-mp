@@ -14,7 +14,7 @@
     <navigator class="dynamic-item-extra flex-row"
       url="/pages/detail/detail?id={{ worksId }}&type={{ type === 0 ? 'glamour' : 'chaka' }}">
       <view class="dynamic-item-extra-image">
-        <image class="dynamic-item-extra-image-asset" src="{{ cover }}?w=375" mode="aspectFill" lazy-load />
+        <image class="dynamic-item-extra-image-asset" src="{{ cover }}" mode="aspectFill" lazy-load />
       </view>
       <view class="dynamic-item-extra-wrapper flex-col">
         <text class="dynamic-item-extra-title">{{ title }}</text>

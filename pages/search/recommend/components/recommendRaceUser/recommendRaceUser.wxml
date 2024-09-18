@@ -11,7 +11,7 @@
       </view>
       <view class="block-content flex-row flex-between">
         <navigator class="user" wx:for="{{ item.users }}" wx:key="uid" url="/pages/author/author?id={{ item.uid }}">
-          <image class="user-avatar" src="{{ item.avatar }}?w=200" lazy-load />
+          <image class="user-avatar" src="{{ item.avatar }}" lazy-load />
           <view class="user-info flex-col">
             <text>{{ item.name }}</text>
             <text>获收藏数：{{ item.count }}次</text>
