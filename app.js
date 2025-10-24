@@ -77,6 +77,9 @@ App({
       }
     });
     this.globalData.config = new Config();
+
+    const menuInfo = wx.getMenuButtonBoundingClientRect()
+    this.globalData.sky_menu = menuInfo
   },
   localDataLoad() {
     // 冷启动本地数据加载

@@ -1,0 +1,11 @@
+<view class="sheet-container flex-col">
+  <view class="search-control">
+    <input model:value="{{ keyword }}" type="text" class="search-control-input" placeholder="输入装备名称搜索" bind:confirm="handleGetData" />
+  </view>
+  <scroll-view class="scroll-view" scroll-y type="list">
+    <view class="item-cell flex-row flex-align-center" wx:for="{{ list }}" :key="itemId" data-index="{{ index }}" bind:tap="handleTapItem">
+      <image class="item-cell-icon" src="{{ item.iconUrl }}" mode="widthFix"/>
+      <text>{{ item.itemName }}</text>
+    </view>
+  </scroll-view>
+</view>

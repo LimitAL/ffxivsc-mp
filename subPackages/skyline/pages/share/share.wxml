@@ -1,0 +1,153 @@
+<!--subPackages/skyline/pages/share/share.wxml 高位-->
+<view class="container flex-col flex-glow">
+  <!-- <navigation-bar title="模板生成"></navigation-bar> -->
+  <sky-navbar title="模板生成" shadow></sky-navbar>
+
+  <scroll-view class="scroll-view flex-col flex-glow" scroll-y>
+    <view class="scroll-view-content flex-col flex-align-center">
+      <view class="version-to-low" wx:if="{{ versionToLow < 0 }}">您当前使用的微信版本过低{{ version }}，本页面的某些功能可能会出现异常。</view>
+
+      <picker mode="selector" range="{{ RACE }}" bind:change="handleRacePickerChange">
+        <view class="cell flex-row flex-between">
+          <text>种族</text>
+          <text>{{ raceLabel }}</text>
+        </view>
+      </picker>
+      <picker mode="selector" range="{{ SEX }}" bind:change="handleSexPickerChange">
+        <view class="cell flex-row flex-between">
+          <text>性别</text>
+          <text>{{ sexLabel }}</text>
+        </view>
+      </picker>
+      <picker mode="multiSelector" range="{{ jobOptions }}" range-key="text" bind:columnchange="handleJobPickerColumnChange" bind:change="handleJobPickerChange">
+        <view class="cell flex-row flex-between">
+          <text>职业</text>
+          <text>{{ jobLabel }}</text>
+        </view>
+      </picker>
+
+      <view class="spacer" style="height: 10px;"></view>
+
+      <view class="field flex-row flex-align-center">
+        <text>标题</text>
+        <input class="field-control" type="text" model:value="{{ title }}" placeholder="在此处输入标题" />
+      </view>
+
+      <item-cell wx:for="{{ items }}" wx:key="categoryId" subject="{{ item }}" jobId="{{ jobId }}" sexId="{{ sexId }}" raceId="{{ raceId }}" dyes="{{ dyes }}" bind:itemChange="handleItemChange" bind:dyeChange="handleDyeChange"></item-cell>
+
+      <view class="spacer" style="height: 10px;"></view>
+
+      <view class="cell flex-row flex-between flex-align-center">
+        <text>道具栏右对齐</text>
+        <switch checked="{{ switch.right }}" data-key="right" bind:change="handleSwitchChange" />
+      </view>
+      <view class="cell flex-row flex-between flex-align-center">
+        <text>右侧显示染剂</text>
+        <switch checked="{{ switch.position }}" data-key="position" bind:change="handleSwitchChange" />
+      </view>
+      <view class="cell flex-row flex-between flex-align-center">
+        <text>无任何染剂的部位也显示占位</text>
+        <switch checked="{{ switch.placeholder }}" data-key="placeholder" bind:change="handleSwitchChange" />
+      </view>
+
+      <view class="version-to-low flex-row" style="margin-top: 10px;">
+        <text>您可以关注 微博</text>
+        <text style="color: #EA5D5C; font-weight: bold;">@光之收藏幻化站</text>
+        <text>和 小红书</text>
+        <text style="color: #FF2E4D; font-weight: bold;">@光之收藏家</text>
+        <text>进行私信投稿。</text>
+      </view>
+
+      <view class="tab flex-row" catch:tap="handleChangeTemplate">
+        <view class="tab-item {{ type === 1 ? 'tab-item-selected' : '' }}" data-type="1">模板1</view>
+        <view class="tab-item {{ type === 2 ? 'tab-item-selected' : '' }}" data-type="2">模板2</view>
+      </view>
+
+      <snapshot id="target" class="snapshot" mode="view">
+        <view class="snapshot-wrapper flex-col">
+          <view class="content flex-row">
+            <view class="glamour-image" catch:tap="handleTapImage">
+              <image class="glamour-image" src="{{ filePath }}" wx:if="{{ filePath }}" mode="widthFix" />
+              <view class="glamour-image glamour-image-upload flex-col flex-align-center" wx:else>
+                点击此处上传幻化图片
+              </view>
+            </view>
+            <!-- 模板1 - 开始 -->
+            <view class="glamour-info flex-col" wx:if="{{ type === 1 }}">
+              <text>-</text>
+              <view style="margin-top: 30px; font-size: 12px; width: 100%; text-align: right;">{{ title }}</view>
+              <text class="auther-name" style="margin: 5px 0;">@{{ name }}</text>
+              <view class="glamour-item-cell flex-row" style="justify-content: {{ switch.right ? 'flex-end' : 'flex-start' }};" wx:if="{{ item.name }}" wx:for="{{ items }}" wx:key="name">
+                <block wx:if="{{ !switch.position }}">
+                  <view class="glamour-item-cell-dye-wrapper flex-row flex-align-center" wx:if="{{ switch.placeholder || item.dye1 || item.dye2 }}" style="font-size: 7px; color: #666;">
+                    <view class="glamour-item-cell-dye">{{ item.dye1.name || ' ' }}</view>
+                    <view class="glamour-item-cell-dye">{{ item.dye2.name || ' ' }}</view>
+                  </view>
+                </block>
+                <text>{{ item.name }}</text>
+                <block wx:if="{{ switch.position }}">
+                  <view class="glamour-item-cell-dye-wrapper flex-row flex-align-center" wx:if="{{ switch.placeholder || item.dye1 || item.dye2 }}" style="font-size: 7px; color: #666;">
+                    <view class="glamour-item-cell-dye">{{ item.dye1.name || ' ' }}</view>
+                    <view class="glamour-item-cell-dye">{{ item.dye2.name || ' ' }}</view>
+                  </view>
+                </block>
+              </view>
+            </view>
+            <!-- 模板1 - 结束 -->
+
+            <!-- 模板2 - 开始 -->
+            <view class="glamour-info2 flex-col" wx:else>
+              <view class="flex-col flex-align-center" style="margin-top: 1px;">
+                <view class="glamour-info2-triangle"></view>
+              </view>
+              <view class="glamour-info2-block" style="margin-top: 20px;"></view>
+              <view class="flex-row flex-between">
+                <view class="flex-col">
+                  <text class="auther-name" style="margin: 5px 0;">{{ name }}</text>
+                  <text>{{ title }}</text>
+                  <text style="font-size: 6px;">FINAL FANTASY XIV www.ffxivsc.cn</text>
+                </view>
+                <view class="glamour-avatar">
+                  <image class="glamour-avatar" src="{{ avatar }}" />
+                </view>
+              </view>
+
+              <view class="glamour-info2-block" style="margin-top: 10px;"></view>
+
+              <view class="glamour-info2-content flex-col" style="flex-grow: 1;">
+                <view class="glamour-item-cell flex-row flex-align-center" style="justify-content: {{ switch.right ? 'flex-end' : 'flex-start' }};" wx:if="{{ item.name }}" wx:for="{{ items }}" wx:key="name">
+                  <block wx:if="{{ !switch.position }}">
+                    <view class="glamour-item-cell-dye-wrapper flex-row flex-align-center" wx:if="{{ switch.placeholder || item.dye1 || item.dye2 }}" style="font-size: 7px; color: #666;">
+                      <view class="glamour-item-cell-dye">{{ item.dye1.name || ' ' }}</view>
+                      <view class="glamour-item-cell-dye">{{ item.dye2.name || ' ' }}</view>
+                    </view>
+                  </block>
+                  <text>{{ item.name }}</text>
+                  <block wx:if="{{ switch.position }}">
+                    <view class="glamour-item-cell-dye-wrapper flex-row flex-align-center" wx:if="{{ switch.placeholder || item.dye1 || item.dye2 }}" style="font-size: 7px; color: #666;">
+                      <view class="glamour-item-cell-dye">{{ item.dye1.name || ' ' }}</view>
+                      <view class="glamour-item-cell-dye">{{ item.dye2.name || ' ' }}</view>
+                    </view>
+                  </block>
+                </view>
+              </view>
+
+              <view class="glamour-info2-block" style="margin-bottom: 10px;"></view>
+              <view style="text-align: right; font-size: 6px; margin-bottom: 5px;">{{ raceLabel }}-{{ sexLabel }}/{{ jobLabel }}</view>
+              <view class="flex-col flex-align-center" style="margin-bottom: 1px;">
+                <view class="glamour-info2-triangle2"></view>
+              </view>
+            </view>
+            <!-- 模板2 - 结束 -->
+
+
+          </view>
+          <text class="copyright">FINAL FANTASY XIV © 2010 - 2021 SQUARE ENIX CO., LTD. All Rights Reserved.该模板由光之收藏家(重生之境)生成</text>
+        </view>
+      </snapshot>
+
+      <button class="append-item-button" type="button" catch:tap="handleTapSave">保存图片</button>
+
+    </view>
+  </scroll-view>
+</view>

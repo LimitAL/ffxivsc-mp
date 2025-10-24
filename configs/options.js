@@ -293,12 +293,27 @@ export const JOB_BY_SUBMIT = [{
     type: 2,
     classJob: '白魔法师 学者 占星术士',
   }, {
-    text: '远程魔法通用',
+    text: '制敌职业通用',
+    id: 10,
+    type: 2,
+    classJob: '龙骑士 钐镰客'
+  }, {
+    text: '强袭职业通用',
+    id: 11,
+    type: 2,
+    classJob: '武僧 武士'
+  }, {
+    text: '游击职业通用',
+    id: 12,
+    type: 2,
+    classJob: '忍者 蝰蛇剑士'
+  }, {
+    text: '咏咒职业通用',
     id: 4,
     type: 2,
     classJob: '黑魔法师 召唤师 赤魔法师 青魔法师',
   }, {
-    text: '远程物理通用',
+    text: '精准职业通用',
     id: 5,
     type: 2,
     classJob: '吟游诗人 机工士 舞者',
@@ -396,6 +411,11 @@ export const JOB_BY_SUBMIT = [{
     id: 103209,
     type: 4,
     classJob: '钐镰客',
+  }, {
+    text: '蝰蛇剑士',
+    id: 103210,
+    type: 4,
+    classJob: '蝰蛇剑士',
   }]
 }, {
   text: '远程物理职业',
@@ -432,6 +452,11 @@ export const JOB_BY_SUBMIT = [{
     id: 105306,
     type: 4,
     classJob: '赤魔法师',
+  }, {
+    text: '绘灵法师',
+    id: 105308,
+    type: 4,
+    classJob: '绘灵法师',
   }, {
     text: '青魔法师',
     id: 105307,

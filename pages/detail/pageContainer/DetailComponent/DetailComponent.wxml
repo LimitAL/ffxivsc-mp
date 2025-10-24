@@ -101,11 +101,11 @@
     <text>{{ data.shareNumber }}</text>
   </view>
   <!-- 编辑 -->
-  <view class="popup-right-action flex-col flex-align-center" wx:if="{{ data.forkStatus === -1 }}" catchtap="handleActions">
+  <!-- <view class="popup-right-action flex-col flex-align-center" wx:if="{{ data.forkStatus === -1 }}" catchtap="handleActions">
     <van-icon name="edit" size="30px" />
-  </view>
+  </view> -->
   <!-- 举报 -->
-  <navigator class="popup-right-action flex-col flex-align-center" wx:else url="/pages/reports/report/report?type={{ type === 'glamour' ? 1 : 2 }}&targetId={{ data.glamourId || data.chakaId }}">
+  <navigator class="popup-right-action flex-col flex-align-center" wx:if="{{ data.forkStatus !== -1 }}" url="/pages/reports/report/report?type={{ type === 'glamour' ? 1 : 2 }}&targetId={{ data.glamourId || data.chakaId }}">
     <van-icon name="warn-o" size="30px" />
   </navigator>
   <view class="apple-safe-bottom"></view>

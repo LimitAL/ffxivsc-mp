@@ -1,8 +1,31 @@
 {
-  "setting": {},
+  "setting": {
+    "skylineRenderEnable": true
+  },
   "condition": {
     "miniprogram": {
       "list": [
+        {
+          "name": "pages/comingSoon/comingSoon",
+          "pathName": "pages/comingSoon/comingSoon",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "S编辑装备",
+          "pathName": "subPackages/skyline/pages/item/item",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "S分享模板生成",
+          "pathName": "subPackages/skyline/pages/share/share",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
         {
           "name": "pages/register/validate/validate",
           "pathName": "pages/register/validate/validate",
@@ -286,5 +309,6 @@
       ]
     }
   },
-  "description": "项目私有配置文件。此文件中的内容将覆盖 project.config.json 中的相同字段。项目的改动优先同步到此文件中。详见文档：https://developers.weixin.qq.com/miniprogram/dev/devtools/projectconfig.html"
+  "description": "项目私有配置文件。此文件中的内容将覆盖 project.config.json 中的相同字段。项目的改动优先同步到此文件中。详见文档：https://developers.weixin.qq.com/miniprogram/dev/devtools/projectconfig.html",
+  "libVersion": "3.6.3"
 }

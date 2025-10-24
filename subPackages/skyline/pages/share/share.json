@@ -1,0 +1,9 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "sky-navbar": "../../components/sky-navbar/sky-navbar",
+    "navigation-bar": "../../components/navigation-bar/navigation-bar",
+    "item-cell": "../../components/item-cell/item-cell"
+  },
+  "renderer": "skyline"
+}

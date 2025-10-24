@@ -1,0 +1,35 @@
+page {
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    rgb(236 238 252 / 95%),
+    rgb(225 227 253 / 95%),
+    rgb(236 238 252 / 95%)
+  );
+}
+
+.content {
+  padding: 15px;
+  text-indent: 2em;
+  font-size: 16px;
+  color: #613ed7;
+  width: calc(100vw - 30px);
+}
+
+.local-button {
+  /* border: 1px solid ; */
+  text-indent: 0;
+  padding: 10px;
+  border-radius: 28px;
+  text-align: center;
+  background-color: #a796ff;
+  color: #fff;
+}
+
+.local-button-hover {
+  opacity: .8;
+}
+
+text {
+  margin: 15px 0;
+}

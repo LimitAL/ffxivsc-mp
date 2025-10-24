@@ -1,0 +1,31 @@
+<view class="item-cell flex-row flex-align-center">
+  <view class="item-cell-info flex-row flex-align-center" catch:tap="handleTapItem">
+    <text class="item-cell-category">{{ subject.category }}</text>
+    <view class="item-cell-icon" wx:if="{{ !subject.icons }}"></view>
+    <image class="item-cell-icon" wx:else src="{{ subject.icons }}" mode="widthFix" />
+    <text class="item-cell-name">
+      <text wx:if="{{ subject.name }}">{{ subject.name }}</text>
+      <text wx:else style="color: #999">(请设置此部位装备)</text>
+    </text>
+  </view>
+  <view class="item-cell-dyes flex-col">
+    <picker mode="multiSelector" value="{{ value }}" range="{{ dyesRange }}" range-key="colorName" data-position="0" bind:columnchange="handleDyePickerColumnChange" bind:change="handleDyePickerChange">
+      <view class="item-cell-dye flex-row flex-align-center">
+        <view class="item-cell-dye-example" style="background-color: {{ subject.dye1.value }}"></view>
+        <text class="item-cell-dye-name" wx:if="{{ subject.dye1 }}">{{ subject.dye1.name }}</text>
+        <text class="item-cell-dye-name item-cell-dye-name-empty" wx:else>（设置染剂1）</text>
+        <image class="item-cell-dye-clear-icon" wx:if="{{ subject.dye1 }}" src="/subPackages/skyline/images/icons/clear.svg" mode="widthFix" data-position="0" catch:tap="handleTapClearDye" />
+      </view>
+    </picker>
+
+    <picker mode="multiSelector" value="{{ value }}" range="{{ dyesRange }}" range-key="colorName" data-position="1" bind:columnchange="handleDyePickerColumnChange" bind:change="handleDyePickerChange">
+      <view class="item-cell-dye flex-row flex-align-center">
+        <view class="item-cell-dye-example" style="background-color: {{ subject.dye2.value }}"></view>
+        <text class="item-cell-dye-name" wx:if="{{ subject.dye2 }}">{{ subject.dye2.name }}</text>
+        <text class="item-cell-dye-name item-cell-dye-name-empty" wx:else>（设置染剂2）</text>
+        <image class="item-cell-dye-clear-icon" wx:if="{{ subject.dye2 }}" src="/subPackages/skyline/images/icons/clear.svg" mode="widthFix" data-position="1" catch:tap="handleTapClearDye" />
+      </view>
+    </picker>
+
+  </view>
+</view>

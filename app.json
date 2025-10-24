@@ -67,8 +67,17 @@
     "pages/canvasForGlamour/canvasForGlamour",
     "pages/canvasForUser/canvasForUser",
     "pages/webview/webview",
-    "pages/test/test"
+    "pages/test/test",
+    "pages/comingSoon/comingSoon"
   ],
+  "subPackages": [{
+    "root": "subPackages/skyline",
+    "pages": [
+      "pages/share/share",
+      "pages/item/item",
+      "pages/dye/dye"
+    ]
+  }],
   "window": {
     "backgroundTextStyle": "light",
     "navigationBarTitleText": "ffxivsc",
@@ -91,7 +100,7 @@
       "iconPath": "/images/tabbar/tag.png",
       "selectedIconPath": "/images/tabbar/tagSelected.png"
     }, {
-      "pagePath": "pages/contribute/create/create",
+      "pagePath": "pages/comingSoon/comingSoon",
       "text": "",
       "iconPath": "/images/tabbar/contribute.png",
       "selectedIconPath": "/images/tabbar/contributeSelected.png"
@@ -114,5 +123,14 @@
   "darkmode": true,
   "themeLocation": "configs/theme.json",
   "lazyCodeLoading": "requiredComponents",
-  "sitemapLocation": "sitemap.json"
+  "sitemapLocation": "sitemap.json",
+  "rendererOptions": {
+    "skyline": {
+      "defaultDisplayBlock": true,
+      "disableABTest": true,
+      "sdkVersionBegin": "3.0.0",
+      "sdkVersionEnd": "15.255.255"
+    }
+  },
+  "componentFramework": "glass-easel"
 }
